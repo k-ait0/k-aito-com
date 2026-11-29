@@ -1,0 +1,118 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202203.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202205.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202207.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202209.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202211.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202301.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202303.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202305.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202307.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202309.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202311.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/news/uploads/J-REITjp_marketoverview_list_20261030.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta24_34_reference.csv",
+      "rows": 34,
+      "bytes": 5210,
+      "sha256": "db343a1a0c7dc362e7fbfb9f525c7adcef157ab5effab131b5706ef979c16595"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_24_combined_61.csv",
+      "rows": 61,
+      "bytes": 9401,
+      "sha256": "aa984c5538d73281c2cb422bd2d43090c23ed6f8463c20cc6d66b1200c63265d"
+    }
+  ],
+  "qa": {
+    "prior_delta23_sha256_matched": true,
+    "prior_overlap_months": 6,
+    "exact_matches": 6,
+    "conflicts": 0,
+    "source_page_images_checked": 12,
+    "unique_months_delta": 34,
+    "unique_months_combined": 61,
+    "new_vs_delta23": 28
+  },
+  "coverage": {
+    "delta_periods": [
+      "2022-01..2023-10",
+      "2025-11..2026-10"
+    ],
+    "combined_continuous_periods": [
+      "2022-01..2024-05",
+      "2025-11..2026-10"
+    ],
+    "combined_additional_2025_03": true,
+    "inventory_based_continuous": "2022-01..2026-10",
+    "inventory_based_months": 58,
+    "physical_missing_within_inventory_span": 16,
+    "missing_periods": [
+      "2024-06..2025-02",
+      "2025-04..2025-10"
+    ],
+    "prior_JPX_26_csv_not_available": true
+  },
+  "limitations": "Earlier inventory includes JPX months that are not physically merged. New vs delta23 is not necessarily net new vs all historic files. Original PDF bytes and usage rights not authenticated. No interpolation, no US REIT observations, no canonical approval.",
+  "storage": "conversation attachments; raw values not pushed",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
