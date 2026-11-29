@@ -10,7 +10,7 @@
     rebalance_mode:'リバランス方式',rebalance_interval_months:'実施間隔',rebalance_threshold:'配分の乖離'
   });
   const fieldIds=Object.keys(labels);
-  let lastTimeline=null,serial=0;
+  let lastTimeline=null,serial=0,lifeSerial=0;
   const assetFields=[
     ['id','資産ID','text',null,null,null],['label','資産名','text',null,null,null],
     ['initial_yen','初期保有額（円）','number',0,100000000000,1],
@@ -68,12 +68,57 @@
     $('rebalance-interval-wrap').hidden=$('rebalance_mode').value!=='PERIODIC';
     $('rebalance-threshold-wrap').hidden=$('rebalance_mode').value!=='THRESHOLD';
   }
+  const lifeFields={
+    pension:[['label','受取名称','text'],['start','開始月（何か月目）','number'],['end','終了月（含む）','number'],['monthly_yen','月額（円）','money']],
+    event:[['label','収支名称','text'],['offset','発生月（何か月目）','number'],['kind','収支区分','select'],['amount_yen','金額（円）','money']]
+  };
+  const lifeContainer=type=>type==='pension'?'pensions':'one_time_events';
+  const lifeButton=type=>type==='pension'?'add-pension':'add-event';
+  const lifeLimit=type=>type==='pension'?20:500;
+  function lifeSnapshot(type){
+    return [...$(lifeContainer(type)).querySelectorAll('.life-row')].map(row=>({id:row.dataset.itemId,...Object.fromEntries(lifeFields[type].map(([k])=>[k,row.querySelector('[data-key="'+k+'"]').value]))}));
+  }
+  function renderLife(type,items){
+    const container=$(lifeContainer(type));container.replaceChildren();
+    if(!items.length)container.appendChild(node('p','hint','登録なし'));
+    items.forEach((item,i)=>{
+      const row=node('fieldset','asset-row life-row');row.dataset.itemId=item.id;
+      row.appendChild(node('legend',null,(type==='pension'?'定期受取 ':'臨時収支 ')+(i+1)));
+      for(let j=0;j<lifeFields[type].length;j+=2){
+        const pair=node('div','field two');
+        for(const [key,label,kind] of lifeFields[type].slice(j,j+2)){
+          const wrap=node('div'),el=node(kind==='select'?'select':'input');
+          el.id=type+'_'+i+'_'+key;el.dataset.key=key;el.dataset.label=label;el.required=true;
+          if(kind==='select'){for(const [val,txt] of [['EXPENSE','支出'],['INCOME','収入']]){const option=node('option',null,txt);option.value=val;el.appendChild(option);}}
+          else if(kind==='text'){el.type='text';el.maxLength=40;}
+          else {el.type='number';el.step=1;el.min=kind==='money'?0:1;el.max=kind==='money'?100000000000:360;el.inputMode='numeric';}
+          el.value=item[key]??'';
+          const l=node('label',null,label);l.htmlFor=el.id;wrap.append(l,el);pair.appendChild(wrap);
+        }row.appendChild(pair);
+      }
+      const remove=node('button','remove-asset remove-life','削除');remove.type='button';remove.setAttribute('aria-label',(type==='pension'?'定期受取 ':'臨時収支 ')+(i+1)+' を削除');
+      remove.addEventListener('click',()=>{const rows=lifeSnapshot(type);rows.splice(i,1);renderLife(type,rows);markDirty();$(lifeButton(type)).focus();});
+      row.appendChild(remove);container.appendChild(row);
+    });
+    $(lifeButton(type)).disabled=items.length>=lifeLimit(type);
+  }
+  function addLife(type){
+    const items=lifeSnapshot(type);if(items.length>=lifeLimit(type))return;
+    const n=++lifeSerial,years=Number($('horizon_years').value),end=Number.isInteger(years)&&years>=1&&years<=30?years*12:12;
+    items.push(type==='pension'?{id:'P'+n,label:'年金 '+n,start:Math.min(121,end),end,monthly_yen:150000}:{id:'E'+n,label:'臨時収支 '+n,offset:1,kind:'EXPENSE',amount_yen:0});
+    renderLife(type,items);markDirty();$(type+'_'+(items.length-1)+'_label').focus();
+  }
+  function lifeConfig(){
+    const pensions=lifeSnapshot('pension').map((p,i)=>({id:p.id,label:p.label,start_offset_months:value('pension_'+i+'_start')-1,end_offset_exclusive:value('pension_'+i+'_end'),monthly_yen:value('pension_'+i+'_monthly_yen')}));
+    const one_time_events=lifeSnapshot('event').map((e,i)=>({id:e.id,label:e.label,offset_months:value('event_'+i+'_offset')-1,kind:e.kind,amount_yen:value('event_'+i+'_amount_yen')}));
+    return {pensions,one_time_events};
+  }
   function config(){
     const assets=snapshotAssets().map((a,i)=>({id:a.id,label:a.label,initial_yen:value('asset_'+i+'_initial_yen'),target_weight:value('asset_'+i+'_target_weight')/100,annual_return_pct:value('asset_'+i+'_annual_return_pct'),shock_annual_return_pct:value('asset_'+i+'_shock_annual_return_pct')}));
     const mode=$('rebalance_mode').value,rebalance={mode};
     if(mode==='PERIODIC')rebalance.interval_months=value('rebalance_interval_months');
     if(mode==='THRESHOLD')rebalance.threshold=value('rebalance_threshold')/100;
-    return {portfolio:{assets,rebalance},cashflow_plan:{monthly_contribution_yen:value('monthly_contribution_yen'),monthly_living_yen:value('monthly_living_yen'),pensions:[],one_time_events:[]},
+    return {portfolio:{assets,rebalance},cashflow_plan:{monthly_contribution_yen:value('monthly_contribution_yen'),monthly_living_yen:value('monthly_living_yen'),...lifeConfig()},
       horizon_years:value('horizon_years'),annual_cpi_pct:value('annual_cpi_pct'),cashflow_timing:$('cashflow_timing').value,stress_profile:$('stress_profile').value};
   }
   const NS='http://www.w3.org/2000/svg';
@@ -85,6 +130,7 @@
     $('fixed-final').textContent='—';
     $('cpi-final').textContent='—';
     $('holdings').textContent='未計算';
+    $('life-summary').textContent='未計算';
     lastTimeline=null;
   }
   function graph(points){
@@ -133,6 +179,17 @@
     d.appendChild(detail('CPI連動・累積買付側リバランス額',money(result.cpi_linked.total_turnover_yen)));
     d.appendChild(detail('固定・最初の残高ゼロ月',result.fixed.first_zero_balance_month||'なし'));
     d.appendChild(detail('CPI連動・最初の残高ゼロ月',result.cpi_linked.first_zero_balance_month||'なし'));
+    const life=$('life-summary');life.replaceChildren();
+    const plan=result.config.cashflow_plan;
+    if(!plan.pensions.length&&!plan.one_time_events.length)life.appendChild(node('p','hint','年金・臨時収支の登録なし'));
+    for(const p of plan.pensions){
+      const row=node('article','holding-row');row.appendChild(node('h4',null,p.label));
+      row.append(detail('受給期間',(p.start_offset_months+1)+'〜'+p.end_offset_exclusive+'か月目'),detail('毎月の受取（名目）',money(p.monthly_yen)));life.appendChild(row);
+    }
+    for(const e of plan.one_time_events){
+      const row=node('article','holding-row');row.appendChild(node('h4',null,e.label));
+      row.append(detail('発生月',(e.offset_months+1)+'か月目'),detail(e.kind==='INCOME'?'臨時収入（名目）':'臨時支出（名目）',money(e.amount_yen)));life.appendChild(row);
+    }
     const holdings=$('holdings');holdings.replaceChildren();
     for(const a of result.config.portfolio.assets){
       const row=node('article','holding-row');row.appendChild(node('h4',null,a.label+' / '+a.id));
@@ -176,6 +233,9 @@
   $('scenario-form').addEventListener('input',markDirty);
   $('scenario-form').addEventListener('change',markDirty);
   $('add-asset').addEventListener('click',()=>{const rows=snapshotAssets();if(rows.length>=12)return;rows.push(newAsset());renderAssets(rows);markDirty();$('asset_'+(rows.length-1)+'_label').focus();});
+  $('add-pension').addEventListener('click',()=>addLife('pension'));
+  $('add-event').addEventListener('click',()=>addLife('event'));
+  renderLife('pension',[]);renderLife('event',[]);
   renderAssets(core.DEFAULT_CONFIG.portfolio.assets.map(a=>({...a,target_weight:a.target_weight*100})));
   updateRebalance();
   if(typeof window.addEventListener==='function'){
