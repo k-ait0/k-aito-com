@@ -131,6 +131,7 @@
     $('cpi-final').textContent='—';
     $('holdings').textContent='未計算';
     $('life-summary').textContent='未計算';
+    $('annual-table').replaceChildren();$('annual-details').hidden=true;
     lastTimeline=null;
   }
   function graph(points){
@@ -177,6 +178,8 @@
     d.appendChild(detail('CPI連動・リバランス実施回数',result.cpi_linked.rebalance_count+'回'));
     d.appendChild(detail('固定・累積買付側リバランス額',money(result.fixed.total_turnover_yen)));
     d.appendChild(detail('CPI連動・累積買付側リバランス額',money(result.cpi_linked.total_turnover_yen)));
+    d.appendChild(detail('固定・最初の資金不足月',result.fixed.first_shortfall_month||'なし'));
+    d.appendChild(detail('CPI連動・最初の資金不足月',result.cpi_linked.first_shortfall_month||'なし'));
     d.appendChild(detail('固定・最初の残高ゼロ月',result.fixed.first_zero_balance_month||'なし'));
     d.appendChild(detail('CPI連動・最初の残高ゼロ月',result.cpi_linked.first_zero_balance_month||'なし'));
     const life=$('life-summary');life.replaceChildren();
@@ -197,7 +200,9 @@
       holdings.appendChild(row);
     }
     lastTimeline=result.timeline;
+    annualTable(result.timeline);
     graph(result.timeline);
+    appStatus('計算済み・結果を確認できます');
     document.body.setAttribute('data-preview-status','READY');
   }
   let rollingResult=null,compareResult=null,saved=[],scenarioSerial=0;
@@ -241,7 +246,7 @@
       for(const x of ['開始順','最終残高','不足月数','未払総額'])hr.appendChild(node('th',null,x));thead.appendChild(hr);table.appendChild(thead);
       const body=node('tbody');q.windows.forEach((w,i)=>{const tr=node('tr');for(const x of [String(i+1),money(w.ending_assets_yen),String(w.shortfall_months),money(w.total_unfunded_yen)])tr.appendChild(node('td',null,x));body.appendChild(tr);});table.appendChild(body);$('rolling-windows').appendChild(table);$('rolling-window-details').hidden=false;
       drawRolling();
-    }catch(e){clearRolling('入力または計算エラー');$('rolling-error').textContent=String(e.message||e);const el=$(e.fieldId);if(el){el.setAttribute('aria-invalid','true');el.focus();}}
+    }catch(e){clearRolling('入力または計算エラー');$('rolling-error').textContent=String(e.message||e);const el=$(e.fieldId);if(el){if($('panel-settings').contains(el))$('error-msg').textContent=String(e.message||e);focusError(e);}}
   }
   function renderSaved(){
     const prev=$('baseline-id').value,box=$('saved-scenarios');box.replaceChildren();$('baseline-id').replaceChildren();
@@ -282,8 +287,34 @@
       }drawCompare();
     }catch(e){clearCompare('比較条件エラー');$('compare-error').textContent=String(e.message||e);}
   }
+  const tabs=['settings','results','compare'];
+  function openTab(name,focus=false){
+    if(!tabs.includes(name))return;
+    for(const t of tabs){const active=t===name,button=$('tab-'+t);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;$('panel-'+t).hidden=!active;}
+    if(focus)$('tab-'+name).focus();
+    if(name==='results'&&lastTimeline){graph(lastTimeline);drawRolling();}
+    if(name==='compare')drawCompare();
+  }
+  function focusError(e,fallback){
+    const target=$(e.fieldId)||$(fallback);
+    if(!target)return;
+    const settings=$('panel-settings');
+    if(settings.contains(target))openTab('settings');
+    else if($('panel-results').contains(target))openTab('results');
+    else if($('panel-compare').contains(target))openTab('compare');
+    target.setAttribute('aria-invalid','true');target.focus();
+  }
+  function appStatus(message){$('app-status').textContent='合成データ専用｜'+message;}
+  function annualTable(points){
+    const table=node('table','data-table'),head=node('thead'),row=node('tr');
+    for(const name of ['経過年','固定生活費','CPI連動生活費']){const th=node('th',null,name);th.scope='col';row.appendChild(th);}
+    head.appendChild(row);table.appendChild(head);
+    const body=node('tbody');for(const p of points){const tr=node('tr');for(const value of [p.offset_year+'年',money(p.fixed_yen),money(p.cpi_yen)])tr.appendChild(node('td',null,value));body.appendChild(tr);}table.appendChild(body);
+    $('annual-table').replaceChildren(table);$('annual-details').hidden=false;
+  }
   function markDirty(){
     clearRolling('条件変更後の再計算待ち');
+    appStatus('条件変更済み・再計算が必要です');
     updateTotals();updateRebalance();
     for(const el of document.querySelectorAll('[aria-invalid="true"]'))el.setAttribute('aria-invalid','false');
     if(document.body.getAttribute('data-preview-status')==='STALE')return;
@@ -297,9 +328,10 @@
     clearRolling();
     $('error-msg').textContent='';
     for(const el of document.querySelectorAll('[aria-invalid="true"]'))el.setAttribute('aria-invalid','false');
-    try{const result=core.calculateMvpScenario(config());render(result);}
+    try{const result=core.calculateMvpScenario(config());render(result);return true;}
     catch(e){
       document.body.setAttribute('data-preview-status','ERROR');
+      appStatus('入力または計算エラー');
       wipe();
       $('result-state').textContent='入力エラー：前回の計算結果は表示していません';
       $('balance-chart').setAttribute('aria-label','入力エラーのためグラフは非表示');
@@ -310,10 +342,10 @@
         $(invalid).setAttribute('aria-invalid','true');
         if(typeof $(invalid).focus==='function')$(invalid).focus();
       }
-      $('error-msg').textContent=message.replace(/^([a-z_]+)(?= は)/,id=>labels[id]||id);
+      $('error-msg').textContent=message.replace(/^([a-z_]+)(?= は)/,id=>labels[id]||id);return false;
     }
   }
-  $('scenario-form').addEventListener('submit',e=>{e.preventDefault();execute();});
+  $('scenario-form').addEventListener('submit',e=>{e.preventDefault();if(execute())openTab('results',true);});
   $('scenario-form').addEventListener('input',markDirty);
   $('scenario-form').addEventListener('change',markDirty);
   $('add-asset').addEventListener('click',()=>{const rows=snapshotAssets();if(rows.length>=12)return;rows.push(newAsset());renderAssets(rows);markDirty();$('asset_'+(rows.length-1)+'_label').focus();});
@@ -329,6 +361,16 @@
   $('baseline-id').addEventListener('change',()=>clearCompare('基準変更後の再計算待ち'));
   $('compare-expense-mode').addEventListener('change',drawCompare);
   renderSaved();
+  for(const name of tabs){
+    const tab=$('tab-'+name);tab.addEventListener('click',()=>openTab(name));
+    tab.addEventListener('keydown',e=>{
+      const i=tabs.indexOf(name),n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(n!==null){e.preventDefault();openTab(tabs[n],true);}
+    });
+  }
+  $('edit-settings').addEventListener('click',()=>openTab('settings',true));
+  $('compare-edit').addEventListener('click',()=>openTab('settings',true));
+  $('go-compare').addEventListener('click',()=>openTab('compare',true));
   if(typeof window.addEventListener==='function'){
     window.addEventListener('resize',()=>{if(lastTimeline)graph(lastTimeline);drawRolling();drawCompare();});
   }
