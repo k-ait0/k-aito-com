@@ -1,0 +1,149 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "month": "2024-06",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202407.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "month": "2024-07",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202408.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2024-08",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/0cb5ded87502f1e5010ce68ca0efc5b7f73dade9.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2024-09",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202410.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "month": "2024-10",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202411.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2024-11",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202412.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2024-12",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202501.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "month": "2025-01",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202502.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "month": "2025-02",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202503.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2025-04",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202505.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "month": "2025-05",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202506.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2025-06",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202507.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "month": "2025-07",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202508.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "month": "2025-08",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202509.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "month": "2025-09",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202510.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "month": "2025-10",
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202511.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta25_16_reference.csv",
+      "rows": 16,
+      "bytes": 2482,
+      "sha256": "e90ba189d1184762d20ad8fbc572ed13820ccc43f941ff81d2ac771231807218"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_25_combined_77.csv",
+      "rows": 77,
+      "bytes": 11799,
+      "sha256": "0d6e8306e0921807b097206bd602cae1f63bd5f974ef58a0133eec6f64c9e2a0"
+    },
+    {
+      "name": "TSE_REIT_TR_delta25_QA.csv",
+      "rows": 16,
+      "bytes": 735,
+      "sha256": "af2539dfecad552eddee4224a1339f6d0840d6db4034292dacb35d64fc29d580"
+    }
+  ],
+  "qa": {
+    "previous_combined_sha256_matched": true,
+    "source_page_images_checked": 16,
+    "new_months_relative_to_previous_combined": 16,
+    "overlap": 0,
+    "unique_merged_months": 77,
+    "monthly_return_checks": 16,
+    "pass_0_01_pp": 16,
+    "max_abs_diff_pp": 0.00496528
+  },
+  "coverage": {
+    "physical_continuous": "2022-01..2026-10",
+    "months": 58,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_unique_levels": 77,
+    "physical_missing_native_span": 207
+  },
+  "limitations": "16 months re-acquired from ARES, not net-new versus previous inventory. Old JPX file not recovered; no direct old-JPX value reconciliation. Pre-2022 continuous extension not performed. Original PDF bytes and usage rights pending; no interpolation or canonical acceptance.",
+  "storage": "conversation attachments; raw values not pushed",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
