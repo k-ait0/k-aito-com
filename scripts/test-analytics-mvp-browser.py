@@ -24,6 +24,7 @@ with sync_playwright() as p:
             assert page.locator("body").get_attribute("data-preview-status")=="STALE"
             assert page.locator("#fixed-final").inner_text()=="—"
             assert page.locator("#holdings").inner_text()=="未計算"
+            assert page.locator("#life-summary").inner_text()=="未計算"
             assert page.locator("#balance-chart polyline").count()==0
         def run():
             page.locator("#run-button").click()
@@ -66,11 +67,65 @@ with sync_playwright() as p:
         run();ready()
         assert page.locator(".holding-row").count()==3
         assert page.locator("#balance-chart polyline").count()==2
+        # Exact life-plan fixture: 24 months, 0% return/CPI, total 1M,
+        # 500k one-time income, 200k expense, 12*100k pension, 24*100k living.
+        page.locator("#horizon_years").fill("2")
+        for i,amount in enumerate(("600000","300000","100000")):
+            page.locator(f"#asset_{i}_initial_yen").fill(amount)
+            page.locator(f"#asset_{i}_annual_return_pct").fill("0")
+        page.locator("#annual_cpi_pct").fill("0")
+        page.locator("#monthly_living_yen").fill("100000")
+        page.locator("#add-pension").click()
+        page.locator("#pension_0_start").fill("13")
+        page.locator("#pension_0_end").fill("24")
+        page.locator("#pension_0_monthly_yen").fill("100000")
+        page.locator("#add-event").click()
+        page.locator("#event_0_label").fill("臨時収入")
+        page.locator("#event_0_kind").select_option("INCOME")
+        page.locator("#event_0_offset").fill("1")
+        page.locator("#event_0_amount_yen").fill("500000")
+        page.locator("#add-event").click()
+        page.locator("#event_1_label").fill("修繕費")
+        page.locator("#event_1_offset").fill("7")
+        page.locator("#event_1_amount_yen").fill("200000")
+        stale()
+        for timing in ("MONTH_START","MONTH_END"):
+            page.locator("#cashflow_timing").select_option(timing)
+            run();ready()
+            assert page.locator("#fixed-final").inner_text()=="100,000 円"
+            assert page.locator("#cpi-final").inner_text()=="100,000 円"
+            assert page.locator("#life-summary .holding-row").count()==3
+            assert "13〜24か月目" in page.locator("#life-summary").inner_text()
+        # End month is inclusive in UI; 25 exceeds the 24-month horizon.
+        page.locator("#pension_0_end").fill("25")
+        run()
+        assert page.locator("body").get_attribute("data-preview-status")=="ERROR"
+        assert page.evaluate("document.activeElement.id")=="pension_0_end"
+        assert page.locator("#life-summary").inner_text()=="未計算"
+        page.locator("#pension_0_end").fill("24")
+        page.locator("#event_1_offset").fill("25")
+        run()
+        assert page.locator("body").get_attribute("data-preview-status")=="ERROR"
+        assert page.evaluate("document.activeElement.id")=="event_1_offset"
+        page.locator("#event_1_offset").fill("7")
+        page.locator("#one_time_events .remove-life").last.click()
+        stale();run();ready()
+        assert page.locator("#fixed-final").inner_text()=="300,000 円"
+        page.locator("#add-pension").click()
+        assert page.locator("#pensions .life-row").count()==2
+        assert page.locator("#pension_0_start").input_value()=="13"
+        page.locator("#pensions .remove-life").last.click()
+        assert page.locator("#pensions .life-row").count()==1
+        run();ready()
+        assert page.locator("#fixed-final").inner_text()=="300,000 円"
+        page.locator("#pensions .remove-life").click()
+        stale();run();ready()
+        assert page.locator("#fixed-final").inner_text()=="0 円"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
         if width in (375,1280):page.screenshot(path=str(OUT/f"mvp-{width}.png"),full_page=True)
         assert not errors,errors
         assert not requests,requests
-        checks.append({"width":width,"status":"PASS","network_requests":len(requests),"page_errors":len(errors),"asset_add_remove":True,"weight_validation_focus":True,"rebalance":True,"stale_clears":True})
+        checks.append({"width":width,"status":"PASS","network_requests":len(requests),"page_errors":len(errors),"asset_add_remove":True,"weight_validation_focus":True,"rebalance":True,"stale_clears":True,"life_plan_exact_yen_both_timings":True,"life_plan_invalid_focus":True,"life_plan_add_remove":True})
         context.close()
     # Full boundary: all 12 rows, add disabled, 1 row minimum, duplicate ID failure.
     ctx=browser.new_context(viewport={"width":1280,"height":900},offline=True)
