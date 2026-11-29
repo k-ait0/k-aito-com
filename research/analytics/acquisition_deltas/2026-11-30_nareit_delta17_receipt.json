@@ -1,0 +1,59 @@
+{
+  "schema": "KAITO_NAREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "source": "https://www.reit.com/sites/default/files/reitwatch/RW1005.pdf",
+  "classification": "PUBLISHER_RENDERED_REFERENCE",
+  "series": [
+    {
+      "name": "FTSE_NAREIT_EQUITY_REIT",
+      "measure": "INDEX_LEVEL_YEAR_END",
+      "start": "1971-12",
+      "end": "2009-12",
+      "rows": 39,
+      "pdf_page_1_based": 24
+    },
+    {
+      "name": "FTSE_NAREIT_EQUITY_REIT",
+      "measure": "MONTHLY_TOTAL_RETURN_PERCENT",
+      "start": "2009-11",
+      "end": "2010-04",
+      "rows": 6,
+      "pdf_page_1_based": 17
+    },
+    {
+      "name": "FTSE_NAREIT_ALL_REIT",
+      "measure": "MONTHLY_TOTAL_RETURN_PERCENT",
+      "start": "2009-12",
+      "end": "2010-04",
+      "rows": 5,
+      "pdf_page_1_based": 10
+    }
+  ],
+  "file": {
+    "name": "Nareit_REITWatch_201005_50_reference.csv",
+    "rows": 50,
+    "bytes": 7750,
+    "sha256": "c38302a182e6b07bc02df9c917c3fda9c858375d90c9672c8dc370533c45bca3"
+  },
+  "qa": {
+    "page_images_checked": true,
+    "unique_series_measure_period": true,
+    "monthly_equity_overlap_two_tables": 5,
+    "all_five_match": true,
+    "ytd_2010_equity_compounded_pct": 17.651856643147077,
+    "reported_equity_ytd_pct": 17.66,
+    "ytd_2010_all_compounded_pct": 16.786826275565137,
+    "reported_all_ytd_pct": 16.79,
+    "prior_candidate_overlap_not_reconciled": true
+  },
+  "limitations": [
+    "Annual levels are not monthly observations. No series splicing. No net-new count relative to all prior candidates claimed.",
+    "Official monthly workbook https://www.reit.com/sites/default/files/returns/MonthlyHistoricalReturns.xls identified, web reader unsupported XLS, container DNS failure. SMTRI J-REIT history public source identified but no numeric extraction this pass. Alternative GitHub raw Nareit CSV path returned 404.",
+    "Original PDF bytes and usage rights not authenticated."
+  ],
+  "storage": "conversation attachment",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
