@@ -18,6 +18,10 @@ with sync_playwright() as p:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:requests.append(r.url) if r.url.startswith(("http:","https:")) else None)
         page.goto(HTML.as_uri())
+        def go(name):
+            page.locator('#tab-'+name).click()
+            assert page.locator('#panel-'+name).is_visible()
+            assert page.locator('#tab-'+name).get_attribute('aria-selected')=='true'
         def ready():
             assert page.locator("body").get_attribute("data-preview-status")=="READY",page.locator("#error-msg").inner_text()
         def stale():
@@ -26,14 +30,29 @@ with sync_playwright() as p:
             assert page.locator("#holdings").inner_text()=="未計算"
             assert page.locator("#life-summary").inner_text()=="未計算"
             assert page.locator("#balance-chart polyline").count()==0
+            assert page.locator("#annual-table tbody tr").count()==0
         def run():
+            go("settings")
             page.locator("#run-button").click()
+            if page.locator("body").get_attribute("data-preview-status")=="READY":
+                assert page.locator("#panel-results").is_visible()
+                assert page.locator("#annual-table tbody tr").count()==int(page.locator("#horizon_years").input_value())+1
+                go("settings")
         ready()
+        page.locator("#tab-settings").focus()
+        page.keyboard.press("ArrowRight")
+        assert page.locator("#panel-results").is_visible()
+        assert page.evaluate("document.activeElement.id")=="tab-results"
+        page.keyboard.press("End")
+        assert page.locator("#panel-compare").is_visible()
+        page.keyboard.press("Home")
+        assert page.locator("#panel-settings").is_visible()
         assert page.locator(".asset-row").count()==3
         assert page.locator(".holding-row").count()==3
         assert page.locator("#assets_weight_sum").get_attribute("data-balanced")=="true"
         assert page.evaluate("window.KAitoAnalyticsMvpBridge.calculateMvpScenario().cpi_cross_engine_concordance")=="PASS"
         # Keep positive final balances so a changed portfolio is observably different.
+        go("settings")
         page.locator("#monthly_living_yen").fill("20000")
         stale();run();ready()
         initial=page.locator("#fixed-final").inner_text()
@@ -125,6 +144,7 @@ with sync_playwright() as p:
         page.locator("#monthly_living_yen").fill("10000")
         page.locator("#stress_profile").select_option("YEAR1_SHOCK")
         run();ready()
+        go("results")
         page.locator("#rolling_window_count").fill("6")
         page.locator("#run-rolling").click()
         assert "合成 6件" in page.locator("#rolling-state").inner_text()
@@ -142,6 +162,7 @@ with sync_playwright() as p:
         page.locator("#rolling_expense_mode").select_option("FIXED")
         page.locator("#run-rolling").click()
         assert "固定名目生活費" in page.locator("#rolling-state").inner_text()
+        go("compare")
         page.locator("#scenario-label").fill("節約案")
         page.locator("#save-scenario").click()
         assert page.locator("#saved-scenarios .saved-row").count()==1
@@ -150,6 +171,7 @@ with sync_playwright() as p:
         stale()
         assert page.locator("#rolling-summary .detail").count()==0
         assert page.locator("#rolling-chart polyline").count()==0
+        go("compare")
         page.locator("#scenario-label").fill("通常案")
         page.locator("#save-scenario").click()
         assert page.locator("#saved-scenarios .saved-row").count()==2
@@ -161,7 +183,9 @@ with sync_playwright() as p:
         assert "0 円" in page.locator("#compare-summary .holding-row").last.inner_text()
         page.locator("#compare-expense-mode").select_option("FIXED")
         assert page.locator("#compare-chart polyline").count()==2
+        go("settings")
         page.locator("#annual_cpi_pct").fill("1")
+        go("compare")
         page.locator("#save-scenario").click()
         page.locator("#run-compare").click()
         assert "一致" in page.locator("#compare-error").inner_text()
@@ -169,15 +193,21 @@ with sync_playwright() as p:
         page.locator("#saved-scenarios .remove-asset").last.click()
         page.locator("#run-compare").click()
         assert page.locator("#compare-chart polyline").count()==2
+        go("settings")
         page.locator("#annual_cpi_pct").fill("0")
         run();ready()
+        go("results")
         page.locator("#run-rolling").click()
         assert page.locator("#rolling-chart polyline").count()==1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
-        if width in (375,1280):page.screenshot(path=str(OUT/f"mvp-{width}.png"),full_page=True)
+        if width in (375,1280):
+            for tab in ("results","compare","settings"):
+                go(tab)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,tab)
+                page.screenshot(path=str(OUT/f"mvp-{width}-{tab}.png"),full_page=True)
         assert not errors,errors
         assert not requests,requests
-        checks.append({"width":width,"status":"PASS","network_requests":len(requests),"page_errors":len(errors),"asset_add_remove":True,"weight_validation_focus":True,"rebalance":True,"stale_clears":True,"life_plan_exact_yen_both_timings":True,"life_plan_invalid_focus":True,"life_plan_add_remove":True,"rolling_ui":True,"scenario_compare_ui":True,"market_mismatch_rejected":True})
+        checks.append({"width":width,"status":"PASS","network_requests":len(requests),"page_errors":len(errors),"asset_add_remove":True,"weight_validation_focus":True,"rebalance":True,"stale_clears":True,"life_plan_exact_yen_both_timings":True,"life_plan_invalid_focus":True,"life_plan_add_remove":True,"rolling_ui":True,"scenario_compare_ui":True,"market_mismatch_rejected":True,"accessible_tabs":True,"annual_table":True})
         context.close()
     # Full boundary: all 12 rows, add disabled, 1 row minimum, duplicate ID failure.
     ctx=browser.new_context(viewport={"width":1280,"height":900},offline=True)
