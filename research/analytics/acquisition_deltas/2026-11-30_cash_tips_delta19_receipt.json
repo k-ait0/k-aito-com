@@ -1,0 +1,59 @@
+{
+  "schema": "KAITO_CASH_TIPS_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "files": [
+    {
+      "name": "VIPSX_200006_200312_43_quarantine.csv",
+      "rows": 43,
+      "bytes": 5137,
+      "sha256": "3c3d0474b5d1820f2431e3085f1bf59314a198c624fc0fe3951152afdf228eaf",
+      "source": "https://www.digrin.com/stocks/detail/VIPSX/price",
+      "series": "VIPSX",
+      "currency": "USD",
+      "classification": "THIRD_PARTY_ROUNDED_FUND_PRICE_PROXY",
+      "period": "2000-06..2003-12",
+      "qa": {
+        "adjusted_price_july2000_return_pct": -22.61410788381743,
+        "unadjusted_price_july2000_return_pct": 0.796812749003984,
+        "flag": "inception anomaly unresolved; no correction",
+        "calendar_year_implied_return_pct": {
+          "2001": 7.653061224489796,
+          "2002": 16.587677725118482,
+          "2003": 8.130081300813009
+        }
+      }
+    },
+    {
+      "name": "VIPSX_202101_202610_70_rounded_returns.csv",
+      "rows": 70,
+      "bytes": 6023,
+      "sha256": "4795aa45a1c8849d338ff8788e74c8da4128a342a51d7ac27e3f0f81439c164f",
+      "source": "https://portfolioslab.com/symbol/VIPSX",
+      "classification": "THIRD_PARTY_ROUNDED_FUND_RETURN",
+      "period": "2021-01..2026-10",
+      "currency": "USD",
+      "partial_november_excluded": true
+    }
+  ],
+  "cash": {
+    "new_rows": 0,
+    "source_lead": "https://corporate.quick.co.jp/data-factory/product/data045/",
+    "series": "TONA Index",
+    "base_date": "2017-06-14",
+    "delivery": "QUICK API",
+    "prior_jst_bill_rate": "1966..2020 already captured; not counted again",
+    "limitations": "No historical TONA index levels acquired; no calculated proxy inserted."
+  },
+  "tips_monthly_index_csv": {
+    "url": "https://saferate.com/treasury/indices/returns/monthly.csv",
+    "status": "unsupported content-type via web reader",
+    "backtest_before": "2026-09-30",
+    "source_terms": "https://saferate.com/treasury/indices"
+  },
+  "limitations": "113 new fund-reference months across distinct measures; not official TIPS benchmark, not spliced into TIP; source values rounded; no independent monthly QA or rights clearance. Cash target not fulfilled.",
+  "storage": "conversation attachments",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
