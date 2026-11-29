@@ -1,0 +1,70 @@
+{
+  "schema": "KAITO_BPI_WGBI_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "files": [
+    {
+      "name": "NOMURA_BPI_20261130_delta18_4.csv",
+      "rows": 4,
+      "bytes": 645,
+      "sha256": "cff77fd49fb4ddeee93eec239771301a98ee2b4219e76c479fc5916c0e9810d1",
+      "classification": "PUBLISHER_RENDERED_REFERENCE",
+      "periods": [
+        "2026-08",
+        "2026-09"
+      ],
+      "series": [
+        "NOMURA_BPI_OVERALL",
+        "NOMURA_BPI_GOVERNMENT"
+      ],
+      "sources": [
+        "https://www.nfrc.co.jp/SMI/jp/bpi/docs/mon/BPI202609.pdf",
+        "https://www.nfrc.co.jp/SMI/jp/bpi/docs/mon/BPI202610.pdf"
+      ],
+      "page_1_based": 3,
+      "qa": {
+        "page_images_checked": true,
+        "august_two_reports_equal": true,
+        "september_summary_and_end_row_equal": true,
+        "unique_series_month": true,
+        "prior_file_not_available_for_direct_merge": true
+      }
+    },
+    {
+      "name": "FTSE_WGBI_exUS_20261130_3_annual_reference.csv",
+      "rows": 3,
+      "bytes": 528,
+      "sha256": "cb333594c5b307b63f0e50c0ad83f7f5c5b1839f52f683a8c13dfbc145123eaf",
+      "classification": "SEC_FILED_ISSUER_REFERENCE",
+      "period": "2018..2020",
+      "currency": "USD",
+      "hedged": false,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1474103/000119312519122730/d712289d497k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1474103/000168386320007911/f4891d1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1474103/000119312521145985/d131357d497k.htm"
+      ],
+      "limitations": "Annual rounded benchmark returns only; same reporting fund; WGBI ex-US may include non-developed countries and does not establish exact developed ex-US coverage. No monthly values reconstructed."
+    }
+  ],
+  "coverage": {
+    "bpi_inventory_based_months_per_series": 32,
+    "start": "2024-03",
+    "end": "2026-10",
+    "gaps": 0,
+    "merged_csv_created": false
+  },
+  "failed_sources": [
+    "BPI202403.pdf",
+    "BPI202303.pdf",
+    "BPI202203.pdf",
+    "BPI202103.pdf",
+    "BPI202611.pdf",
+    "https://www.dir.co.jp/InfoManage/dbi/download/dl-indexme.csv (unsupported content type)"
+  ],
+  "limitations": "Prior BPI coverage inferred from inventory, no direct old CSV merge; original PDF bytes, independent verification and usage rights pending. No long monthly ex-US WGBI obtained.",
+  "storage": "conversation attachments",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
