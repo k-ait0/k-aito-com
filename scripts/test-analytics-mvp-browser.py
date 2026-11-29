@@ -32,6 +32,9 @@ with sync_playwright() as p:
         assert page.locator(".holding-row").count()==3
         assert page.locator("#assets_weight_sum").get_attribute("data-balanced")=="true"
         assert page.evaluate("window.KAitoAnalyticsMvpBridge.calculateMvpScenario().cpi_cross_engine_concordance")=="PASS"
+        # Keep positive final balances so a changed portfolio is observably different.
+        page.locator("#monthly_living_yen").fill("20000")
+        stale();run();ready()
         initial=page.locator("#fixed-final").inner_text()
         page.locator("#asset_0_target_weight").fill("59")
         stale();run()
