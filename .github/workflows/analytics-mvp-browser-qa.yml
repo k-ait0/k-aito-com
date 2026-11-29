@@ -50,7 +50,7 @@ jobs:
       - name: Upload accepted standalone app
         uses: actions/upload-artifact@v4
         with:
-          name: K_Aito_Analytics_App_A03
+          name: K_Aito_Analytics_App_A04
           path: research/analytics/K_Aito_Analytics_App.html
           retention-days: 14
           if-no-files-found: error
@@ -58,7 +58,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: analytics-mvp-A03-browser-evidence
+          name: analytics-mvp-A04-browser-evidence
           path: mvp-qa/
           retention-days: 14
           if-no-files-found: warn
