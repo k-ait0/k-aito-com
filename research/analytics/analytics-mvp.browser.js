@@ -200,7 +200,90 @@
     graph(result.timeline);
     document.body.setAttribute('data-preview-status','READY');
   }
+  let rollingResult=null,compareResult=null,saved=[],scenarioSerial=0;
+  const colors=['#345b91','#0f8b8d','#a65828','#7854a6','#ba476d','#586f27','#6d6456','#187dba'];
+  function clearRolling(message='未計算'){
+    rollingResult=null;$('rolling-state').textContent=message;$('rolling-summary').replaceChildren();$('rolling-chart').replaceChildren();
+    $('rolling-chart').setAttribute('aria-label','開始月別最終残高（未計算）');$('rolling-window-details').hidden=true;$('rolling-windows').replaceChildren();$('rolling-error').textContent='';
+    $('rolling_window_count').setAttribute('aria-invalid','false');
+  }
+  function clearCompare(message='保存条件を比較してください'){
+    compareResult=null;$('compare-state').textContent=message;$('compare-summary').replaceChildren();$('compare-chart').replaceChildren();$('compare-legend').replaceChildren();$('compare-error').textContent='';
+    $('compare-chart').setAttribute('aria-label','シナリオ別資産推移（未計算）');
+  }
+  function chartLines(root,series,xlabels,description){
+    root.replaceChildren();const mobile=window.innerWidth<=500,w=mobile?340:800,h=mobile?230:290,l=mobile?72:85,r=16,t=18,b=35;
+    root.setAttribute('viewBox','0 0 '+w+' '+h);
+    const max=Math.max(1,...series.flatMap(s=>s.values))*1.05,n=xlabels.length;
+    const x=i=>l+i/Math.max(1,n-1)*(w-l-r),y=v=>h-b-v/max*(h-t-b);
+    for(let i=0;i<=4;i++){
+      const val=max*i/4,yy=y(val);
+      root.append(svg('line',{x1:l,y1:yy,x2:w-r,y2:yy,stroke:'#e5edf5'}),svg('text',{x:2,y:yy+4,fill:'#52657a','font-size':mobile?12:13},val>=1e8?(val/1e8).toFixed(1)+'億':Math.round(val/1e4)+'万'));
+    }
+    for(const s of series)root.appendChild(svg('polyline',{points:s.values.map((v,i)=>x(i).toFixed(2)+','+y(v).toFixed(2)).join(' '),stroke:s.color,'stroke-width':mobile?2.3:2.8,fill:'none','stroke-linejoin':'round'}));
+    for(const i of new Set([0,Math.floor((n-1)/2),n-1]))root.appendChild(svg('text',{x:x(i),y:h-10,'text-anchor':i===n-1?'end':i===0?'start':'middle',fill:'#52657a','font-size':mobile?12:13},xlabels[i]));
+    root.setAttribute('aria-label',description);
+  }
+  function drawRolling(){
+    if(!rollingResult)return;const q=rollingResult;
+    chartLines($('rolling-chart'),[{values:q.windows.map(w=>w.ending_assets_yen),color:colors[0]}],q.windows.map((_,i)=>String(i+1)+'件目'),'合成ローリングの開始月別最終残高。最悪 '+money(q.ending_assets_stats_yen.worst)+'、最良 '+money(q.ending_assets_stats_yen.best));
+  }
+  function runRolling(){
+    clearRolling();
+    try{
+      const c=config(),n=value('rolling_window_count');
+      const q=core.runMvpSyntheticRolling(c,{window_count:n,use_cpi:$('rolling_expense_mode').value==='CPI'});
+      rollingResult=q;
+      $('rolling-state').textContent='合成 '+q.complete_windows+'件｜'+(q.expense_mode==='FIXED_NOMINAL'?'固定名目生活費':'合成CPI連動')+'｜将来確率ではありません';
+      const s=q.ending_assets_stats_yen,box=$('rolling-summary');
+      box.append(detail('資金不足なしの件数',q.funded_windows+' / '+q.complete_windows),detail('資金不足なしの割合',(q.demo_funded_fraction*100).toFixed(1)+'%'),detail('最終残高・中央値',money(s.median)),detail('最終残高・下位10%点',money(s.p10)),detail('最悪ケース',money(s.worst)),detail('最良ケース',money(s.best)));
+      const table=node('table','data-table'),thead=node('thead'),hr=node('tr');
+      for(const x of ['開始順','最終残高','不足月数','未払総額'])hr.appendChild(node('th',null,x));thead.appendChild(hr);table.appendChild(thead);
+      const body=node('tbody');q.windows.forEach((w,i)=>{const tr=node('tr');for(const x of [String(i+1),money(w.ending_assets_yen),String(w.shortfall_months),money(w.total_unfunded_yen)])tr.appendChild(node('td',null,x));body.appendChild(tr);});table.appendChild(body);$('rolling-windows').appendChild(table);$('rolling-window-details').hidden=false;
+      drawRolling();
+    }catch(e){clearRolling('入力または計算エラー');$('rolling-error').textContent=String(e.message||e);const el=$(e.fieldId);if(el){el.setAttribute('aria-invalid','true');el.focus();}}
+  }
+  function renderSaved(){
+    const prev=$('baseline-id').value,box=$('saved-scenarios');box.replaceChildren();$('baseline-id').replaceChildren();
+    if(!saved.length)box.appendChild(node('p','hint','保存条件なし'));
+    saved.forEach(s=>{
+      const row=node('article','saved-row');const text=node('div');text.append(node('strong',null,s.label),node('p','hint',s.config.horizon_years+'年・'+s.config.portfolio.assets.length+'資産・生活費 '+money(s.config.cashflow_plan.monthly_living_yen)));
+      const remove=node('button','remove-asset','削除');remove.type='button';remove.setAttribute('aria-label',s.label+' を削除');remove.addEventListener('click',()=>{saved=saved.filter(x=>x.id!==s.id);renderSaved();clearCompare();$('save-scenario').focus();});
+      row.append(text,remove);box.appendChild(row);const opt=node('option',null,s.label);opt.value=s.id;$('baseline-id').appendChild(opt);
+    });
+    if(saved.some(s=>s.id===prev))$('baseline-id').value=prev;
+    $('run-compare').disabled=saved.length<2;$('save-scenario').disabled=saved.length>=8;
+  }
+  function saveScenario(){
+    $('compare-error').textContent='';
+    try{
+      if(saved.length>=8)throw Error('比較条件は最大8件です');
+      const raw=config();core.validateMvpConfig(raw);
+      const label=$('scenario-label').value.trim();if(!label||label.length>80)throw Object.assign(Error('条件名を1〜80文字で入力してください'),{fieldId:'scenario-label'});
+      saved.push({id:'S'+(++scenarioSerial),label,config:JSON.parse(JSON.stringify(raw))});
+      renderSaved();clearCompare(saved.length<2?'さらに条件を保存してください':'保存条件を比較してください');$('scenario-label').value='条件'+(scenarioSerial+1);
+    }catch(e){$('compare-error').textContent=String(e.message||e);const el=$(e.fieldId);if(el){el.setAttribute('aria-invalid','true');el.focus();}}
+  }
+  function drawCompare(){
+    if(!compareResult)return;const q=compareResult,k=$('compare-expense-mode').value==='CPI'?'cpi_yen':'fixed_yen';
+    chartLines($('compare-chart'),q.summaries.map((s,i)=>({values:q.timeline.map(p=>p.scenarios[s.id][k]),color:colors[i]})),q.timeline.map(p=>p.offset_year+'年'),'保存した'+q.scenario_count+'条件の年次資産残高比較');
+    const legend=$('compare-legend');legend.replaceChildren();q.summaries.forEach((s,i)=>{const span=node('span',null,(i+1)+'. '+s.label);span.className='legend-'+i;legend.appendChild(span);});
+  }
+  function runCompare(){
+    clearCompare();
+    try{
+      const q=core.compareMvpScenarios({scenarios:saved,baseline_id:$('baseline-id').value});compareResult=q;
+      $('compare-state').textContent=q.scenario_count+'条件｜同一合成市場・期間｜基準：'+q.summaries.find(s=>s.id===q.baseline_id).label;
+      for(const s of q.summaries){
+        const row=node('article','holding-row');row.appendChild(node('h4',null,s.label+(s.id===q.baseline_id?'（基準）':'')));
+        for(const [k,txt] of [['fixed','固定'],['cpi_linked','CPI連動']]){
+          const v=s[k];row.append(detail(txt+'・最終残高',money(v.ending_assets_yen)),detail(txt+'・基準との差',money(v.delta_ending_assets_yen)),detail(txt+'・不足月数',v.shortfall_months+'か月'),detail(txt+'・未払総額',money(v.total_unfunded_yen)));
+        }$('compare-summary').appendChild(row);
+      }drawCompare();
+    }catch(e){clearCompare('比較条件エラー');$('compare-error').textContent=String(e.message||e);}
+  }
   function markDirty(){
+    clearRolling('条件変更後の再計算待ち');
     updateTotals();updateRebalance();
     for(const el of document.querySelectorAll('[aria-invalid="true"]'))el.setAttribute('aria-invalid','false');
     if(document.body.getAttribute('data-preview-status')==='STALE')return;
@@ -211,6 +294,7 @@
     $('error-msg').textContent='';
   }
   function execute(){
+    clearRolling();
     $('error-msg').textContent='';
     for(const el of document.querySelectorAll('[aria-invalid="true"]'))el.setAttribute('aria-invalid','false');
     try{const result=core.calculateMvpScenario(config());render(result);}
@@ -238,8 +322,15 @@
   renderLife('pension',[]);renderLife('event',[]);
   renderAssets(core.DEFAULT_CONFIG.portfolio.assets.map(a=>({...a,target_weight:a.target_weight*100})));
   updateRebalance();
+  $('run-rolling').addEventListener('click',runRolling);
+  for(const id of ['rolling_window_count','rolling_expense_mode'])$(id).addEventListener('input',()=>clearRolling('ローリング条件変更後の再計算待ち'));
+  $('save-scenario').addEventListener('click',saveScenario);
+  $('run-compare').addEventListener('click',runCompare);
+  $('baseline-id').addEventListener('change',()=>clearCompare('基準変更後の再計算待ち'));
+  $('compare-expense-mode').addEventListener('change',drawCompare);
+  renderSaved();
   if(typeof window.addEventListener==='function'){
-    window.addEventListener('resize',()=>{if(lastTimeline)graph(lastTimeline);});
+    window.addEventListener('resize',()=>{if(lastTimeline)graph(lastTimeline);drawRolling();drawCompare();});
   }
   execute();
 })();
