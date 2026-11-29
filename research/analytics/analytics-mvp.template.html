@@ -14,6 +14,7 @@
   <div class="research" role="status">MVP開発版・合成データ専用</div>
   <p class="intro">最大12資産の運用条件・リバランスを設定し、固定生活費と合成CPI連動生活費を比較します。実際の市場データ・日本CPI・税金・手数料は使用しません。</p>
 </header>
+<nav class="shell app-nav" aria-label="画面移動"><a href="#params-heading">条件設定</a><a href="#results-heading">分析結果</a><a href="#compare-heading">シナリオ比較</a></nav>
 <main class="shell layout">
   <section class="panel inputs" aria-labelledby="params-heading">
     <div class="section-heading"><span class="step">01</span><h2 id="params-heading">試算条件</h2></div>
@@ -61,15 +62,40 @@
     <div class="cards"><article class="metric"><div class="metric-name"><span class="dot fixed"></span>固定生活費</div><strong id="fixed-final">—</strong><small>試算期間終了時の資産残高</small></article><article class="metric"><div class="metric-name"><span class="dot indexed"></span>CPI連動生活費</div><strong id="cpi-final">—</strong><small>試算期間終了時の資産残高</small></article></div>
     <div class="graph-head"><h3>資産残高の推移</h3><div class="key"><span><i class="dot fixed"></i>固定</span><span><i class="dot indexed"></i>CPI連動</span></div></div>
     <svg id="balance-chart" role="img" aria-label="資産残高の年次推移（未計算）" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet"></svg>
-    <div class="details" id="details" aria-live="polite">左の条件を設定して「計算して比較」を押してください。</div>
+    <div class="details" id="details" aria-live="polite">左の条件を設定して「計算実行」を押してください。</div>
     <h3 class="subheading">生活設計の設定内容</h3>
     <div id="life-summary" class="holdings" aria-live="polite">未計算</div>
     <h3 class="subheading">資産別の最終残高</h3>
     <div id="holdings" class="holdings" aria-live="polite">未計算</div>
     <div class="audit" id="audit-state">独立台帳監査：未実行</div>
+    <section class="analysis-section" aria-labelledby="rolling-heading">
+      <h3 id="rolling-heading">合成ローリング分析</h3>
+      <p class="hint">同一の仮定市場系列で開始月をずらして比較します。実市場の履歴・将来の成功確率ではありません。固定年率では結果がほぼ同じになる場合があります。</p>
+      <div class="field two"><div><label for="rolling_window_count">開始月の件数</label><input id="rolling_window_count" type="number" min="2" max="120" step="1" value="24"></div><div><label for="rolling_expense_mode">生活費の条件</label><select id="rolling_expense_mode"><option value="CPI">合成CPI連動</option><option value="FIXED">固定名目額</option></select></div></div>
+      <button type="button" id="run-rolling">ローリング分析実行</button>
+      <p class="error" id="rolling-error" role="alert"></p>
+      <div id="rolling-state" class="flag" aria-live="polite">未計算</div>
+      <div id="rolling-summary" class="details"></div>
+      <svg id="rolling-chart" class="analysis-chart" role="img" aria-label="開始月別最終残高（未計算）" viewBox="0 0 340 220"></svg>
+      <details id="rolling-window-details" hidden><summary>開始月別の詳細</summary><div id="rolling-windows" class="table-wrap"></div></details>
+    </section>
+  </section>
+  <section class="panel compare-panel" aria-labelledby="compare-heading">
+    <div class="section-heading"><span class="step">03</span><h2 id="compare-heading">シナリオ比較</h2></div>
+    <p class="hint">条件を最大8件、ブラウザのメモリ内に保存できます。同じ期間・資産ID・年率・ショック・物価条件で、配分・収支・決済・リバランスを比較します。再読込すると保存条件は消えます。</p>
+    <div class="field"><label for="scenario-label">比較条件の名前</label><input id="scenario-label" maxlength="80" value="条件1"></div>
+    <button type="button" id="save-scenario" class="secondary-button">現在の条件を保存</button>
+    <div id="saved-scenarios" class="holdings" aria-live="polite"></div>
+    <div class="field two"><div><label for="baseline-id">比較の基準</label><select id="baseline-id"></select></div><div><label for="compare-expense-mode">グラフの生活費条件</label><select id="compare-expense-mode"><option value="CPI">合成CPI連動</option><option value="FIXED">固定名目額</option></select></div></div>
+    <button type="button" id="run-compare" disabled>保存条件を比較</button>
+    <p id="compare-error" class="error" role="alert"></p>
+    <div id="compare-state" class="flag" aria-live="polite">2件以上の条件を保存してください</div>
+    <div id="compare-summary" class="holdings"></div>
+    <svg id="compare-chart" class="analysis-chart" role="img" aria-label="シナリオ別資産推移（未計算）" viewBox="0 0 340 220"></svg>
+    <div id="compare-legend" class="chart-legend"></div>
   </section>
 </main>
-<footer class="shell foot">MVP開発中・研究専用・本番未承認｜期間中の実測リターン・将来確率・税引後残高を表示するものではありません。ローカルで動作し、入力値は外部送信しません。ローリング・複数シナリオ比較の画面は後続工程です。</footer>
+<footer class="shell foot">MVP開発中・研究専用・本番未承認｜期間中の実測リターン・将来確率・税引後残高を表示するものではありません。ローカルで動作し、入力値は外部送信しません。合成ローリングの結果は、将来確率ではありません。</footer>
 <script>__JS__</script>
 </body>
 </html>
