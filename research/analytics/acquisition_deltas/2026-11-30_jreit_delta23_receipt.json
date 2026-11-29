@@ -1,0 +1,106 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "url": "https://fund.www.mizuhobank.co.jp/webasp/pdf/monthly/2004051801_M_202604.pdf",
+      "page_1_based": 2,
+      "publisher": "Daiwa AM",
+      "image_checked": true
+    },
+    {
+      "url": "https://fund.www.mizuhobank.co.jp/webasp/pdf/monthly/2004051801_M_202605.pdf",
+      "page_1_based": 2,
+      "publisher": "Daiwa AM",
+      "image_checked": true
+    },
+    {
+      "url": "https://fund.www.mizuhobank.co.jp/webasp/pdf/monthly/2004051801_M_202606.pdf",
+      "page_1_based": 2,
+      "publisher": "Daiwa AM",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202401.pdf",
+      "page_1_based": 7,
+      "publisher": "ARES",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202402.pdf",
+      "page_1_based": 3,
+      "publisher": "ARES",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202403.pdf",
+      "page_1_based": 2,
+      "publisher": "ARES",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202405.pdf",
+      "page_1_based": 4,
+      "publisher": "ARES",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202406.pdf",
+      "page_1_based": 4,
+      "publisher": "ARES",
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta23_33_reference.csv",
+      "rows": 33,
+      "bytes": 5217,
+      "sha256": "f7d9b34c6e6f31e3830791000d957c6a88c682c6f1c40cbb9a5adb94ac4ffe57"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_QA.csv",
+      "rows": 5,
+      "bytes": 342,
+      "sha256": "4d83e0a0fc2574a7a6c4344840c976cca1b76e7a3fc1e1609bae5ac7661cd128"
+    }
+  ],
+  "coverage": {
+    "fiscal_year_end_2003_to_2026": 24,
+    "additional_months": [
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-04",
+      "2024-05",
+      "2026-04",
+      "2026-05",
+      "2026-06"
+    ],
+    "continuous": [
+      "2023-11..2024-05",
+      "2026-03..2026-06"
+    ],
+    "prior_inventory_based_jpx_continuous_extension": "2023-11..2026-06; July/August 2026 gap remains; Sep/Oct previously recorded; no physical merge of JPX file"
+  },
+  "qa": {
+    "daiwa_24_fiscal_year_end_values_match_three_page_images": true,
+    "prior_ares_candidate_overlap": 1,
+    "prior_ares_overlap_equal": true,
+    "monthly_return_checks": 5,
+    "pass_0_01_pp": 5,
+    "max_abs_difference_pp": 0.00329350115755175,
+    "unique_months": 33,
+    "prior_jpx_raw_csv_not_present": true
+  },
+  "limitations": "Annual-end observations are sparse month-end levels, no interpolation. Prior JPX 26 months recorded in inventory, direct raw file comparison unavailable; overlapping dates not counted as independently verified net-new. Nareit official workbook download failed DNS; no new US REIT observations. Original PDF bytes and JPX usage rights not verified. Not canonical.",
+  "storage": "conversation attachments; no raw numeric values uploaded",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
