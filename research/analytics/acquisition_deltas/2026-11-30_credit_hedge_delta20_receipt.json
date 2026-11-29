@@ -1,0 +1,72 @@
+{
+  "schema": "KAITO_CREDIT_HEDGE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "credit": {
+    "source": "https://github.com/kvasilopoulos/econdata/blob/main/data-raw/gz2012/ebp.csv",
+    "source_blob_sha": "1175abcfb93c1f2a8b3edbe2312b3cda8d1fe938",
+    "publisher_original_url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv",
+    "classification": "THIRD_PARTY_REVISED_VINTAGE_CANDIDATE",
+    "file": {
+      "name": "GZ_EBP_643_months_1286_values_candidate.csv",
+      "rows": 643,
+      "numeric_observations": 1286,
+      "bytes": 65354,
+      "sha256": "5889c3903ec93c8c301b951e78ef5c419042fa2f78e10e298f6c9eb79d2ed76f",
+      "fnv1a32": "7e15baae",
+      "transfer_format": "month,gz_spread fixed four decimals,ebp fixed four decimals,LF"
+    },
+    "coverage": {
+      "start": "1973-01",
+      "end": "2026-07",
+      "months": 643,
+      "unique": 643,
+      "missing": 0,
+      "finite": true
+    },
+    "qa": {
+      "normalized_transfer_match": true,
+      "old_vintage_source": "https://github.com/gboehl/projectlib/blob/main/qe_bgs/data/sources/ebp_csv.csv",
+      "old_vintage_blob_sha": "592f78a46bf93cf1c7142b452564e0d2a4ee2cbe",
+      "old_vintage_months": 567,
+      "comparison_tolerance_pp": 0.01,
+      "gz_within_tolerance": 73,
+      "ebp_within_tolerance": 83,
+      "gz_max_difference_pp": 0.47686824600000044,
+      "ebp_max_difference_pp": 0.28497843840484727,
+      "conclusion": "Old vintage mismatch; revised whole-history model data; no splice and not independent authentication"
+    },
+    "latest_source_lead": "https://www.ckeconomics.com/series/ds/gz-corporate-credit-spread",
+    "latest_period_reported": "2026-10",
+    "latest_download_status": "403 forbidden",
+    "official_original_acquired": false,
+    "rights_verified": false,
+    "moody_series": {
+      "urls": [
+        "https://fred.stlouisfed.org/data/AAA10YM",
+        "https://fred.stlouisfed.org/data/BAA10YM"
+      ],
+      "published_coverage": "1953-04..2026-10",
+      "status": "DO_NOT_COPY_WITHOUT_PERMISSION",
+      "rows_saved": 0
+    }
+  },
+  "hedge": {
+    "rows_saved": 0,
+    "source_leads": [
+      "https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou_market_261117_04.pdf",
+      "https://onlinelibrary.wiley.com/doi/10.1111/jofi.13190",
+      "https://www.investing.com/currencies/usd-jpy-forward-rates"
+    ],
+    "notes": "Daiwa AM report describes 1m and 3m forward-based costs 2020-11-30..2026-11-16, charts only, numeric monthly data not extracted. Pricing Currency Risks describes G10 daily spot/one-month forwards 1976-01-01..2020-05-31, replication code lead only. No chart digitization or interest differential substitution accepted."
+  },
+  "limitations": [
+    "1973-01..2026-07 mirror is rounded to 4 decimals; source vintage not independently dated, current FRB original not acquired. August–October remain missing; Japanese credit spread and historical FX hedge costs remain unacquired.",
+    "Direct raw GitHub DNS failed; connector extraction and normalized transfer checksum verified.",
+    "No new source observation accepted as canonical."
+  ],
+  "storage": "conversation attachment",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
