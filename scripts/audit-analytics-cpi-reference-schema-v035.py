@@ -13,6 +13,7 @@ from pathlib import Path
 import stat
 import sys
 import os
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 PIN_SHA="c5893ac45a0f124277d92c2ec286451be15ce0b7d5bbc84152e4f4226cedbce2"
@@ -32,12 +33,18 @@ def verify_csv(file, *, expected_sha=PIN_SHA, expected_bytes=PIN_BYTES):
         text=raw.decode("shift_jis",errors="strict")
     if "202501" not in text or "202607" not in text:
         raise ValueError("Required source anchors missing")
-    physical_lines=text.splitlines()
-    if len(physical_lines)!=28:
-        raise ValueError("Unexpected 2025 3dp snapshot physical line count")
+    # The acquisition tool counts CRLF/LF/CR-separated segments, including
+    # the empty segment after the final newline. The authenticated real file
+    # has 28 segments, but only 27 physical lines and 27 CSV records.
+    acquisition_segments=re.split(r"\r\n|\n|\r",text)
+    if len(acquisition_segments)!=28 or acquisition_segments[-1]!="":
+        raise ValueError("Unexpected acquisition line count or final line ending")
+    physical_lines=acquisition_segments[:-1]
+    if any(not line.strip() for line in physical_lines):
+        raise ValueError("Unexpected empty physical line")
     rows=list(csv.reader(io.StringIO(text, newline=""),strict=True))
-    if len(rows)!=28:
-        raise ValueError("Embedded multiline CSV fields need manual review")
+    if len(rows)!=27 or len(rows)!=len(physical_lines):
+        raise ValueError("Unexpected CSV record count or multiline CSV field")
     widths=[len(row) for row in rows]
     if not widths or any(x==0 or x>100000 for x in widths):
         raise ValueError("Unsafe or empty CSV rows")
@@ -49,6 +56,8 @@ def verify_csv(file, *, expected_sha=PIN_SHA, expected_bytes=PIN_BYTES):
         "source_sha256":hashlib.sha256(raw).hexdigest(),
         "source_bytes":len(raw),
         "encoding":"cp932_or_shift_jis",
+        "acquisition_line_segment_count":len(acquisition_segments),
+        "terminal_line_ending_present":True,
         "physical_line_count":len(physical_lines),
         "parsed_csv_row_count":len(rows),
         "columns_by_row":widths,
