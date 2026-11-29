@@ -1,7 +1,7 @@
 {
   "schema": "KAITO_ANALYTICS_DATA_ACQUISITION_INVENTORY_V1",
   "inventory_date_jst": "2026-11-20",
-  "inventory_cutoff": "2026-11-30 JST (delta14: seven GEM columns inspected, 1407 levels in three separate candidate series saved; prior cutoffs retained)",
+  "inventory_cutoff": "2026-11-30 JST (delta15: 425 quarantined MSCI EM candidate levels; 883 IMI/World levels inspected only; earlier cutoffs retained)",
   "research_only": true,
   "strict_scope": "DATA_ACQUISITION_SOURCE_AUTHENTICATION_NORMALIZATION_QA_AND_DATA_RIGHTS_ONLY",
   "excluded": "UI_CALCULATION_CORE_SIMULATION_PRODUCTION_RELEASE",
@@ -67,7 +67,7 @@
       "name": "世界株",
       "source": "MSCI",
       "state": "PARTIAL_MONTHLY_ACADEMIC_MIRROR_PLUS_PRIOR_REFERENCE",
-      "missing_or_gates": "MSCI ACWI and World net USD annual 2012..2025 each 14 reference observations; monthly series not acquired, rights pending.; JST R6 country-level annual candidate panel 1966..2020, 16 countries with complete equity and government bond returns. Not the target global equity/developed ex-US bond index; no aggregate created or accepted.; Fama/French DEV market excess/RF monthly mirror 1990-07..2026-07 433 months, USD academic research candidate, no canonical benchmark equivalence; official ZIP and vintage QA remain pending.; MSCI EAFE USD total-return archival mirror 1969-12..2010-06, 487 levels (486 derived monthly returns); not ACWI; gross/net convention, rights and official source verification pending.; Curvo-labelled ACWI mirror 425 monthly levels 1987-12..2023-04, currency/return convention unconfirmed; annual comparison differs from official EUR net, quarantined.; 2026-11-30 delta14: GEM unspliced MSCI World ex USA 565 and ACWI ex USA 349 monthly level candidates saved; 1969-12..2016-12 and 1987-12..2016-12 respectively, source transfer checksums match, not all-world including US; official provider originals and independent value QA pending.",
+      "missing_or_gates": "MSCI ACWI and World net USD annual 2012..2025 each 14 reference observations; monthly series not acquired, rights pending.; JST R6 country-level annual candidate panel 1966..2020, 16 countries with complete equity and government bond returns. Not the target global equity/developed ex-US bond index; no aggregate created or accepted.; Fama/French DEV market excess/RF monthly mirror 1990-07..2026-07 433 months, USD academic research candidate, no canonical benchmark equivalence; official ZIP and vintage QA remain pending.; MSCI EAFE USD total-return archival mirror 1969-12..2010-06, 487 levels (486 derived monthly returns); not ACWI; gross/net convention, rights and official source verification pending.; Curvo-labelled ACWI mirror 425 monthly levels 1987-12..2023-04, currency/return convention unconfirmed; annual comparison differs from official EUR net, quarantined.; 2026-11-30 delta14: GEM unspliced MSCI World ex USA 565 and ACWI ex USA 349 monthly level candidates saved; 1969-12..2016-12 and 1987-12..2016-12 respectively, source transfer checksums match, not all-world including US; official provider originals and independent value QA pending.; 2026-11-30 delta15: MSCI World mirror 533 contiguous monthly levels 1978-12..2023-04 inspected; no separate CSV and no canonical acceptance.",
       "complete_60y_accepted": false,
       "receipt_path": "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
       "additional_receipt_paths": [
@@ -75,7 +75,8 @@
         "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json",
         "research/analytics/acquisition_deltas/2026-11-25_archival_monthly_tr_reit_bond_eafe_receipt.json",
         "research/analytics/acquisition_deltas/2026-11-26_curvo_quarantine_bpi_oct_reference_receipt.json",
-        "research/analytics/acquisition_deltas/2026-11-30_gem_multiseries_delta14_receipt.json"
+        "research/analytics/acquisition_deltas/2026-11-30_gem_multiseries_delta14_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_msci_em_delta15_receipt.json"
       ]
     },
     {
@@ -151,11 +152,12 @@
       "name": "新興国株",
       "source": "MSCI",
       "state": "PARTIAL_MONTHLY_ACADEMIC_MIRROR_PLUS_PRIOR_REFERENCE",
-      "missing_or_gates": "MSCI EM net USD 14 annual values 2012..2025 as factsheet reference, rights and monthly history pending.; Fama/French EM market excess/RF monthly mirror 1989-07..2026-06 444 months, USD academic research candidate, no canonical benchmark equivalence; official ZIP and vintage QA remain pending.",
+      "missing_or_gates": "MSCI EM net USD 14 annual values 2012..2025 as factsheet reference, rights and monthly history pending.; Fama/French EM market excess/RF monthly mirror 1989-07..2026-06 444 months, USD academic research candidate, no canonical benchmark equivalence; official ZIP and vintage QA remain pending.; 2026-11-30 delta15: 425 contiguous standard MSCI EM mirror monthly levels 1987-12..2023-04 saved, transfer checksum matched; 2012..2022 annual comparison EUR net 0/11 and gross 1/11 within 0.01 pp, maximum deviations 1.075 and 0.735 pp. Quarantined; currency/return convention unresolved. MSCI EM IMI 350 monthly values inspected, not separately saved. May 2023 onward standard EM missing.",
       "complete_60y_accepted": false,
       "receipt_path": "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
       "additional_receipt_paths": [
-        "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json"
+        "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_msci_em_delta15_receipt.json"
       ]
     },
     {
