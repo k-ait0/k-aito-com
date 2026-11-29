@@ -11,12 +11,12 @@
 <body>
 <header class="shell top">
   <div class="brand"><span class="brand-mark">K.</span><div><div class="eyebrow">K. AITO ANALYTICS / PRIVATE RESEARCH</div><h1>資産・生活費シミュレーター</h1></div></div>
-  <div class="research" role="status">MVP開発版・合成データ専用</div>
+  <div class="research">MVP開発版・合成データ専用</div>
   <p class="intro">最大12資産の運用条件・リバランスを設定し、固定生活費と合成CPI連動生活費を比較します。実際の市場データ・日本CPI・税金・手数料は使用しません。</p>
 </header>
-<nav class="shell app-nav" aria-label="画面移動"><a href="#params-heading">条件設定</a><a href="#results-heading">分析結果</a><a href="#compare-heading">シナリオ比較</a></nav>
+<nav class="shell app-nav" aria-label="分析画面"><div class="tab-list" role="tablist" aria-label="分析画面"><button type="button" id="tab-settings" role="tab" aria-controls="panel-settings" aria-selected="true">条件設定</button><button type="button" id="tab-results" role="tab" aria-controls="panel-results" aria-selected="false" tabindex="-1">分析結果</button><button type="button" id="tab-compare" role="tab" aria-controls="panel-compare" aria-selected="false" tabindex="-1">シナリオ比較</button></div><p id="app-status" role="status" class="hint">合成データ専用</p></nav>
 <main class="shell layout">
-  <section class="panel inputs" aria-labelledby="params-heading">
+  <section class="panel inputs" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings">
     <div class="section-heading"><span class="step">01</span><h2 id="params-heading">試算条件</h2></div>
     <form id="scenario-form" novalidate>
       <section class="asset-section" aria-labelledby="assets-heading">
@@ -56,13 +56,15 @@
       <p class="error" id="error-msg" role="alert" aria-live="polite"></p>
     </form>
   </section>
-  <section class="panel results" aria-labelledby="results-heading">
+  <section class="panel results" id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
     <div class="section-heading"><span class="step">02</span><h2 id="results-heading">計算結果</h2></div>
+    <div class="panel-actions"><button type="button" id="edit-settings" class="secondary-button">条件を編集</button><button type="button" id="go-compare" class="secondary-button">比較条件を保存・比較</button></div>
     <div class="flag" id="result-state">計算結果は仮定値に基づくデモです</div>
     <div class="cards"><article class="metric"><div class="metric-name"><span class="dot fixed"></span>固定生活費</div><strong id="fixed-final">—</strong><small>試算期間終了時の資産残高</small></article><article class="metric"><div class="metric-name"><span class="dot indexed"></span>CPI連動生活費</div><strong id="cpi-final">—</strong><small>試算期間終了時の資産残高</small></article></div>
     <div class="graph-head"><h3>資産残高の推移</h3><div class="key"><span><i class="dot fixed"></i>固定</span><span><i class="dot indexed"></i>CPI連動</span></div></div>
     <svg id="balance-chart" role="img" aria-label="資産残高の年次推移（未計算）" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet"></svg>
-    <div class="details" id="details" aria-live="polite">左の条件を設定して「計算実行」を押してください。</div>
+    <details id="annual-details" hidden><summary>年次残高の詳細（円）</summary><div id="annual-table" class="table-wrap"></div></details>
+    <div class="details" id="details" aria-live="polite">条件設定で「計算実行」を押してください。</div>
     <h3 class="subheading">生活設計の設定内容</h3>
     <div id="life-summary" class="holdings" aria-live="polite">未計算</div>
     <h3 class="subheading">資産別の最終残高</h3>
@@ -80,8 +82,9 @@
       <details id="rolling-window-details" hidden><summary>開始月別の詳細</summary><div id="rolling-windows" class="table-wrap"></div></details>
     </section>
   </section>
-  <section class="panel compare-panel" aria-labelledby="compare-heading">
+  <section class="panel compare-panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
     <div class="section-heading"><span class="step">03</span><h2 id="compare-heading">シナリオ比較</h2></div>
+    <div class="panel-actions"><button type="button" id="compare-edit" class="secondary-button">条件設定に戻る</button></div>
     <p class="hint">条件を最大8件、ブラウザのメモリ内に保存できます。同じ期間・資産ID・年率・ショック・物価条件で、配分・収支・決済・リバランスを比較します。再読込すると保存条件は消えます。</p>
     <div class="field"><label for="scenario-label">比較条件の名前</label><input id="scenario-label" maxlength="80" value="条件1"></div>
     <button type="button" id="save-scenario" class="secondary-button">現在の条件を保存</button>
