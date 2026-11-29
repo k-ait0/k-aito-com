@@ -53,13 +53,14 @@
       "cpi_reference_physical_lines": 27,
       "cpi_reference_parsed_csv_records": 27,
       "cpi_inventory_initial_run": "HOLD_DUE_TO_LINE_COUNT_BUG",
-      "cpi_inventory_fixed_run": "PENDING_OWNER_RETEST",
+      "cpi_inventory_fixed_run": "PASS_OWNER_REPORTED_LOCAL_LOG",
       "remaining_handoff_blockers": [
         "SHILLER_PRIVATE_ORIGINAL_NOT_SUPPLIED",
         "SOURCE_PROVENANCE_MANIFEST_NOT_SUPPLIED",
         "PINNED_SOURCE_REGISTRY_NOT_SUPPLIED"
       ],
-      "evidence_basis": "Owner-reported PowerShell output; no plaintext or key supplied."
+      "evidence_basis": "Owner-reported PowerShell output; no plaintext or key supplied.",
+      "cpi_inventory_fixed_status": "CPI_V035_PINNED_CSV_SCHEMA_INVENTORY_WRITTEN"
     }
   },
   "gates": [
@@ -80,8 +81,8 @@
     },
     {
       "id": "B04",
-      "status": "NOT_COMPLETE",
-      "note": "Pinned bytes match; 27 parsed records, 28 acquisition segments. Fixed line-count defect; local rerun, column mapping and independent numerical audit pending."
+      "status": "PARTIAL",
+      "note": "Owner-reported Windows retest PASS after line-count fix; pinned SHA and CSV shape verified. Headline column mapping, independent numerical audit and historical vintage remain unapproved."
     },
     {
       "id": "B05",
