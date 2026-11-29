@@ -59,7 +59,7 @@ with sync_playwright() as p:
         run();ready()
         assert page.locator(".holding-row").count()==4
         assert page.locator("#fixed-final").inner_text()!=initial
-        page.locator(".remove-asset").last.click()
+        page.locator("#assets .remove-asset").last.click()
         stale()
         page.locator("#asset_0_target_weight").fill("60")
         page.locator("#rebalance_mode").select_option("NONE")
@@ -121,11 +121,63 @@ with sync_playwright() as p:
         page.locator("#pensions .remove-life").click()
         stale();run();ready()
         assert page.locator("#fixed-final").inner_text()=="0 円"
+        # Rolling and comparison: use funded paths with different cashflows.
+        page.locator("#monthly_living_yen").fill("10000")
+        page.locator("#stress_profile").select_option("YEAR1_SHOCK")
+        run();ready()
+        page.locator("#rolling_window_count").fill("6")
+        page.locator("#run-rolling").click()
+        assert "合成 6件" in page.locator("#rolling-state").inner_text()
+        assert page.locator("#rolling-summary .detail").count()==6
+        assert page.locator("#rolling-windows tbody tr").count()==6
+        assert page.locator("#rolling-chart polyline").count()==1
+        page.locator("#rolling-window-details summary").click()
+        assert page.locator("#rolling-windows").is_visible()
+        page.locator("#rolling_window_count").fill("1")
+        page.locator("#run-rolling").click()
+        assert page.locator("#rolling-error").inner_text()
+        assert page.evaluate("document.activeElement.id")=="rolling_window_count"
+        assert page.locator("#rolling-chart polyline").count()==0
+        page.locator("#rolling_window_count").fill("6")
+        page.locator("#rolling_expense_mode").select_option("FIXED")
+        page.locator("#run-rolling").click()
+        assert "固定名目生活費" in page.locator("#rolling-state").inner_text()
+        page.locator("#scenario-label").fill("節約案")
+        page.locator("#save-scenario").click()
+        assert page.locator("#saved-scenarios .saved-row").count()==1
+        assert page.locator("#run-compare").is_disabled()
+        page.locator("#monthly_living_yen").fill("20000")
+        stale()
+        assert page.locator("#rolling-summary .detail").count()==0
+        assert page.locator("#rolling-chart polyline").count()==0
+        page.locator("#scenario-label").fill("通常案")
+        page.locator("#save-scenario").click()
+        assert page.locator("#saved-scenarios .saved-row").count()==2
+        page.locator("#baseline-id").select_option("S2")
+        page.locator("#run-compare").click()
+        assert "基準：通常案" in page.locator("#compare-state").inner_text(),page.locator("#compare-error").inner_text()
+        assert page.locator("#compare-summary .holding-row").count()==2
+        assert page.locator("#compare-chart polyline").count()==2
+        assert "0 円" in page.locator("#compare-summary .holding-row").last.inner_text()
+        page.locator("#compare-expense-mode").select_option("FIXED")
+        assert page.locator("#compare-chart polyline").count()==2
+        page.locator("#annual_cpi_pct").fill("1")
+        page.locator("#save-scenario").click()
+        page.locator("#run-compare").click()
+        assert "一致" in page.locator("#compare-error").inner_text()
+        assert page.locator("#compare-chart polyline").count()==0
+        page.locator("#saved-scenarios .remove-asset").last.click()
+        page.locator("#run-compare").click()
+        assert page.locator("#compare-chart polyline").count()==2
+        page.locator("#annual_cpi_pct").fill("0")
+        run();ready()
+        page.locator("#run-rolling").click()
+        assert page.locator("#rolling-chart polyline").count()==1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
         if width in (375,1280):page.screenshot(path=str(OUT/f"mvp-{width}.png"),full_page=True)
         assert not errors,errors
         assert not requests,requests
-        checks.append({"width":width,"status":"PASS","network_requests":len(requests),"page_errors":len(errors),"asset_add_remove":True,"weight_validation_focus":True,"rebalance":True,"stale_clears":True,"life_plan_exact_yen_both_timings":True,"life_plan_invalid_focus":True,"life_plan_add_remove":True})
+        checks.append({"width":width,"status":"PASS","network_requests":len(requests),"page_errors":len(errors),"asset_add_remove":True,"weight_validation_focus":True,"rebalance":True,"stale_clears":True,"life_plan_exact_yen_both_timings":True,"life_plan_invalid_focus":True,"life_plan_add_remove":True,"rolling_ui":True,"scenario_compare_ui":True,"market_mismatch_rejected":True})
         context.close()
     # Full boundary: all 12 rows, add disabled, 1 row minimum, duplicate ID failure.
     ctx=browser.new_context(viewport={"width":1280,"height":900},offline=True)
@@ -143,7 +195,7 @@ with sync_playwright() as p:
     assert page.locator(".holding-row").count()==12
     for _ in range(11):page.locator(".remove-asset").last.click()
     assert page.locator(".asset-row").count()==1
-    assert page.locator(".remove-asset").is_disabled()
+    assert page.locator("#assets .remove-asset").is_disabled()
     checks.append({"status":"PASS","asset_limits":"1..12","duplicate_id_focus":True})
     ctx.close();browser.close()
 (OUT/"browser-results.json").write_text(json.dumps(checks,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
