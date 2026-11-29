@@ -39,6 +39,18 @@
       <div class="field two"><div><label for="horizon_years">試算期間</label><input id="horizon_years" type="number" min="1" max="30" step="1" value="20" required></div><div><label for="cashflow_timing">収支の決済時点</label><select id="cashflow_timing"><option value="MONTH_START">月初</option><option value="MONTH_END">月末</option></select></div></div>
       <div class="field"><label for="annual_cpi_pct">仮定する年率CPI変動 <small>%</small></label><input id="annual_cpi_pct" type="number" min="-20" max="50" step="0.1" value="2" required></div>
       <div class="field"><label for="stress_profile">市場シナリオ</label><select id="stress_profile"><option value="FLAT_RATE">毎年同じ年率</option><option value="YEAR1_SHOCK">初年度ショック（資産別に指定）</option></select><p class="hint">すべて仮定値です。資産別のショック年率は初年度に適用します。</p></div>
+      <section class="asset-section" aria-labelledby="pension-heading">
+        <h3 id="pension-heading">年金・定期受取</h3>
+        <p class="hint">試算開始から何か月目に受給するかを指定します。1か月目が試算開始月。終了月も受給します。年金額は名目固定です。</p>
+        <div id="pensions" role="group" aria-label="年金一覧" tabindex="-1"></div>
+        <button type="button" id="add-pension" class="secondary-button">＋ 年金・定期受取を追加</button>
+      </section>
+      <section class="asset-section" aria-labelledby="event-heading">
+        <h3 id="event-heading">臨時収入・支出</h3>
+        <p class="hint">住宅購入・修繕・退職金など、特定の月の収支を設定できます。金額は名目固定です。</p>
+        <div id="one_time_events" role="group" aria-label="臨時収支一覧" tabindex="-1"></div>
+        <button type="button" id="add-event" class="secondary-button">＋ 臨時収支を追加</button>
+      </section>
       <button id="run-button" type="submit">計算実行</button>
       <p class="error" id="error-msg" role="alert" aria-live="polite"></p>
     </form>
@@ -50,12 +62,14 @@
     <div class="graph-head"><h3>資産残高の推移</h3><div class="key"><span><i class="dot fixed"></i>固定</span><span><i class="dot indexed"></i>CPI連動</span></div></div>
     <svg id="balance-chart" role="img" aria-label="資産残高の年次推移（未計算）" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet"></svg>
     <div class="details" id="details" aria-live="polite">左の条件を設定して「計算して比較」を押してください。</div>
+    <h3 class="subheading">生活設計の設定内容</h3>
+    <div id="life-summary" class="holdings" aria-live="polite">未計算</div>
     <h3 class="subheading">資産別の最終残高</h3>
     <div id="holdings" class="holdings" aria-live="polite">未計算</div>
     <div class="audit" id="audit-state">独立台帳監査：未実行</div>
   </section>
 </main>
-<footer class="shell foot">MVP開発中・研究専用・本番未承認｜期間中の実測リターン・将来確率・税引後残高を表示するものではありません。ローカルで動作し、入力値は外部送信しません。年金・臨時収支・ローリング・複数シナリオ比較の画面は後続工程です。</footer>
+<footer class="shell foot">MVP開発中・研究専用・本番未承認｜期間中の実測リターン・将来確率・税引後残高を表示するものではありません。ローカルで動作し、入力値は外部送信しません。ローリング・複数シナリオ比較の画面は後続工程です。</footer>
 <script>__JS__</script>
 </body>
 </html>
