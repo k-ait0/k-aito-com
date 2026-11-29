@@ -1,0 +1,83 @@
+{
+  "schema": "KAITO_MSCI_EM_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "source_repository": "https://github.com/NandayDev/MSCI-Historical-Data",
+  "series": [
+    {
+      "name": "MSCI Emerging Markets",
+      "path": "curvo/MSCI Emerging Markets.csv",
+      "blob_sha": "c1984050fe18f98afc71623dfc30eeb62a94dc5f",
+      "start": "1987-12",
+      "end": "2023-04",
+      "rows": 425,
+      "fnv1a32": "749736a1",
+      "saved": true
+    },
+    {
+      "name": "MSCI Emerging Markets IMI",
+      "path": "curvo/MSCI Emerging Markets IMI.csv",
+      "blob_sha": "ffe172b1f8eaac0bf38f92b194007e3ea16ec144",
+      "start": "1994-05",
+      "end": "2023-06",
+      "rows": 350,
+      "fnv1a32": "1d71077d",
+      "saved": false
+    },
+    {
+      "name": "MSCI World",
+      "path": "curvo/MSCI World.csv",
+      "blob_sha": "37a200975381fb1a06d74fb45cb9c946a76df823",
+      "start": "1978-12",
+      "end": "2023-04",
+      "rows": 533,
+      "fnv1a32": "26631375",
+      "saved": false
+    }
+  ],
+  "files": [
+    {
+      "name": "MSCI_EM_425_quarantine.csv",
+      "rows": 425,
+      "bytes": 55941,
+      "sha256": "18203c10d70ee51a98809958e0b2849cd7ac873ccc340052271491dc4af15556"
+    },
+    {
+      "name": "MSCI_EM_annual_QA_11.csv",
+      "rows": 11,
+      "bytes": 918,
+      "sha256": "d31b0a55061fb83bd1afa9ab0bea9a0992887bc1e3fa027e0c83ccd8d81bd161"
+    }
+  ],
+  "qa": {
+    "all_three_series_positive_unique_contiguous": true,
+    "standard_em_transfer_match": true,
+    "transfer_format": "month,level fixed 4 decimals,LF",
+    "annual_comparison_period": "2012..2022",
+    "tolerance_pp": 0.01,
+    "eur_net": {
+      "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-eur-net.pdf",
+      "pass": 0,
+      "total": 11,
+      "max_abs_diff_pp": 1.0746739181368676
+    },
+    "eur_gross": {
+      "url": "https://www.msci.com/documents/10199/24d5baf3-d8ad-4280-adbf-f727a9cfa4b4",
+      "pass": 1,
+      "total": 11,
+      "max_abs_diff_pp": 0.7346739181368678
+    },
+    "annual_tables_image_text_match": true,
+    "source_vintage_warning": "PDF rendered page June 2026 differs from extracted text vintage March/October 2026; annual values used match between views."
+  },
+  "limitations": [
+    "Currency and return convention not independently established; standard EM quarantined.",
+    "IMI and World read and checked but no local CSV saved; prior GEM four unsaved columns remain unsaved, raw download attempt failed.",
+    "MSCI standard index launched June 1988; prelaunch backtest distinct from observed index history.",
+    "May 2023 onward absent for standard EM; provider raw original and usage rights pending."
+  ],
+  "storage": "conversation attachments",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
