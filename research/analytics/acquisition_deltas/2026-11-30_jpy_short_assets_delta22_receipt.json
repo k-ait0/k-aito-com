@@ -1,0 +1,62 @@
+{
+  "schema": "KAITO_JPY_SHORT_ASSETS_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "file": {
+    "name": "JPY_short_assets_delta22_112_reference.csv",
+    "rows": 112,
+    "bytes": 22180,
+    "sha256": "8b53bb0f82e6ab42e77e6bbe40eb947f297f778927309ddd63de814202d8ae55",
+    "storage": "conversation attachment"
+  },
+  "sources": [
+    {
+      "url": "https://fund.monex.co.jp/detail/0231I01A?scale=monthly&type=list",
+      "series": "DC_JP_SHORT_BOND_FUND_0231I01A",
+      "period": "2023-11..2026-10",
+      "rows": 72,
+      "measures": [
+        "NAV_JPY",
+        "NAV_CHANGE_PCT"
+      ],
+      "classification": "BROKER_PUBLISHED_FUND_NAV_PROXY"
+    },
+    {
+      "url": "https://www.pfa.or.jp/activity/tokei/tokei01.html",
+      "period": "2026-04..2026-10",
+      "series": [
+        "JP_COLLATERALIZED_CALL_ON",
+        "NOMURA_BPI",
+        "TOPIX_TR",
+        "FTSE_WGBI_PFA",
+        "MSCI_KOKUSAI_GROSS"
+      ],
+      "rows": 35,
+      "classification": "INSTITUTION_PUBLISHED_REFERENCE"
+    },
+    {
+      "url": "https://www.gpif.go.jp/operation/annual_report_2019_q4_jp3.pdf",
+      "page_1_based": 16,
+      "series": "GPIF_SHORT_ASSETS",
+      "period": "FY2019",
+      "rows": 5,
+      "classification": "PUBLIC_PENSION_PORTFOLIO_REFERENCE"
+    }
+  ],
+  "qa": {
+    "unique_period_frequency_series_measure": 112,
+    "nav_change_checks": 35,
+    "nav_change_max_abs_difference_pp": 0.004953948657652361,
+    "nav_change_pass": 35,
+    "gpif_annual_reported_pct": -0.04,
+    "gpif_quarters_compounded_pct": -0.040005999599945774,
+    "gpif_page_image_checked": true,
+    "independent_publisher_original_authentication": false
+  },
+  "limitations": [
+    "Not 112 unique monthly periods or confirmed net-new target-index observations; 72 fund values are two measures of 36 months, GPIF five observations comprise four quarters and one fiscal year. Fund NAV is not cash TR; distributions not assumed. GPIF short-assets currency composition unverified; no direct cash index substitution. PFA collateralized call rate is annualized monthly average, not realized return. WGBI country exclusions not specified, Kokusai excludes Japan. TONA long-term index not obtained. Source rights and original bytes pending. No synthetic fill, no canonical acceptance."
+  ],
+  "raw_values_published": false,
+  "canonical": false,
+  "main_engine_ui_production_changed": false
+}
