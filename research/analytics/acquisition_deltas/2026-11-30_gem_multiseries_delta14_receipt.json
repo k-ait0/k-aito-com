@@ -1,0 +1,102 @@
+{
+  "schema": "KAITO_GEM_MULTISERIES_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "source": {
+    "url": "https://github.com/alexjansenhome/GEM/blob/master/msci_all_gross.csv",
+    "blob_sha": "8a4e6d51f0f2d7f5318a1fc2340568455d09d148",
+    "classification": "THIRD_PARTY_MIRROR_UNVERIFIED"
+  },
+  "series": [
+    {
+      "name": "MSCI USA",
+      "rows": 565,
+      "start": "1969-12",
+      "end": "2016-12",
+      "fnv1a32": "31d741ff",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": false
+    },
+    {
+      "name": "MSCI World ex USA",
+      "rows": 565,
+      "start": "1969-12",
+      "end": "2016-12",
+      "fnv1a32": "85288dab",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": true
+    },
+    {
+      "name": "MSCI ACWI ex USA",
+      "rows": 349,
+      "start": "1987-12",
+      "end": "2016-12",
+      "fnv1a32": "7994b348",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": true
+    },
+    {
+      "name": "AGG",
+      "rows": 493,
+      "start": "1975-12",
+      "end": "2016-12",
+      "fnv1a32": "21444632",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": true
+    },
+    {
+      "name": "Ibbotson Mid-Treasuries",
+      "rows": 361,
+      "start": "1969-12",
+      "end": "1999-12",
+      "fnv1a32": "2d0f9837",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": false
+    },
+    {
+      "name": "Ibbotson Mid-Corporate Bonds",
+      "rows": 361,
+      "start": "1969-12",
+      "end": "1999-12",
+      "fnv1a32": "1009769d",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": false
+    },
+    {
+      "name": "Ibbotson 30 day Treas Bills",
+      "rows": 517,
+      "start": "1969-12",
+      "end": "2012-12",
+      "fnv1a32": "7e5b0cc6",
+      "missing_months": 0,
+      "positive_level": true,
+      "saved_as_local_csv": false
+    }
+  ],
+  "file": {
+    "name": "GEM_3_series_1407_candidate.csv",
+    "rows": 1407,
+    "bytes": 145260,
+    "sha256": "5d37bf2643b76d18a56591fd9f9d30699279b29b61676b01bbdbe45cdef6fb30",
+    "storage": "conversation attachment",
+    "source_to_local_fnv_matches": "3/3",
+    "transfer_format": "month,number normalized without unnecessary trailing zeros,LF"
+  },
+  "limitations": [
+    "3211 positive month-series observations inspected, 1407 persisted to local candidate CSV; remaining 1804 inspected only, not saved separately. Not net-new deduplicated observations across existing candidates.",
+    "MSCI ex-USA indices do not equal all-world including USA or standalone emerging markets. USD gross convention reported by source provenance, not independently authenticated.",
+    "AGG column has Morningstar header; secondary provenance describes Bloomberg US Aggregate TR, original provider and instrument identity not independently confirmed.",
+    "Downstream provenance documents three damaged observations in cash leg (1990-11,1991-11,1992-11); raw cash column not accepted, no interpolated or spliced columns used.",
+    "Independent numeric comparison, publisher raw bytes, usage rights and canonical acceptance pending."
+  ],
+  "secondary_provenance": "https://github.com/Petitmarius/Backtest_Strategies/blob/main/data/SOURCES.md",
+  "raw_values_published": false,
+  "canonical": false,
+  "main_engine_ui_production_changed": false
+}
