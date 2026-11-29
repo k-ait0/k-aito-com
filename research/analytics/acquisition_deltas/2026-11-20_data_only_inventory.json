@@ -1,7 +1,7 @@
 {
   "schema": "KAITO_ANALYTICS_DATA_ACQUISITION_INVENTORY_V1",
   "inventory_date_jst": "2026-11-20",
-  "inventory_cutoff": "2026-11-30 JST (delta20: 1286 GZ/EBP mirror observations saved, FX hedge cost source leads only; all prior cutoffs retained)",
+  "inventory_cutoff": "2026-11-30 JST (delta21: eight USDJPY hedge estimate references saved; continuous tenor-defined series outstanding; prior cutoffs retained)",
   "research_only": true,
   "strict_scope": "DATA_ACQUISITION_SOURCE_AUTHENTICATION_NORMALIZATION_QA_AND_DATA_RIGHTS_ONLY",
   "excluded": "UI_CALCULATION_CORE_SIMULATION_PRODUCTION_RELEASE",
@@ -275,12 +275,17 @@
     },
     {
       "category": "HEDGE_COST",
-      "state": "SOURCE_IDENTIFIED_NO_NUMERIC_MONTHLY_CAPTURE",
+      "state": "PARTIAL_8_PUBLISHER_MARKET_ESTIMATE_REFERENCES_TENOR_UNVERIFIED",
       "records": [
-        "2026-11-30 delta20: Daiwa AM November 2026 forward-based 1m/3m annualized hedge cost charts, and G10 1976–2020 academic forward-rate replication lead identified; no numeric series extracted. No interest differential substitution."
+        "2026-11-30 delta20: Daiwa AM November 2026 forward-based 1m/3m annualized hedge cost charts, and G10 1976–2020 academic forward-rate replication lead identified; no numeric series extracted. No interest differential substitution.",
+        "2026-11-30 delta21: eight USDJPY annualized market-based hedge cost estimates from Bayview fund reports, 2025-03..09 contiguous and 2026-04 separate, PDF page images verified, private CSV; quote date and tenor not explicit. BOJ historical 3-month forward spread methodology verified but API inaccessible; Datastream replication repository explicitly excludes licensed data."
       ],
-      "missing": "為替ヘッジ費用の長期観測系列と出典; historical actual forward and spot quotations, maturity/date alignment, usage rights.",
-      "receipt_path": "research/analytics/acquisition_deltas/2026-11-30_credit_hedge_delta20_receipt.json"
+      "missing": "為替ヘッジ費用の長期観測系列と出典; historical actual forward and spot quotations, maturity/date alignment, usage rights.; long continuous hedge series with authenticated tenor/quotation, actual spot and forward observations; 8 reference observations do not satisfy target.",
+      "receipt_path": "research/analytics/acquisition_deltas/2026-11-30_credit_hedge_delta20_receipt.json",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-30_credit_hedge_delta20_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_hedge_reference_delta21_receipt.json"
+      ]
     },
     {
       "category": "CREDIT_SPREAD",
