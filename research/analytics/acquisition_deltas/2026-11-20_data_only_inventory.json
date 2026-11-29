@@ -1,7 +1,7 @@
 {
   "schema": "KAITO_ANALYTICS_DATA_ACQUISITION_INVENTORY_V1",
   "inventory_date_jst": "2026-11-20",
-  "inventory_cutoff": "2026-11-30 JST (delta16: all 2687 previously inspected but unsaved levels persisted; six source-normalized checksums match; no new source observations; earlier cutoffs retained)",
+  "inventory_cutoff": "2026-11-30 JST (delta17: 50 official Nareit reference observations, annual/monthly distinct; previous cutoffs retained)",
   "research_only": true,
   "strict_scope": "DATA_ACQUISITION_SOURCE_AUTHENTICATION_NORMALIZATION_QA_AND_DATA_RIGHTS_ONLY",
   "excluded": "UI_CALCULATION_CORE_SIMULATION_PRODUCTION_RELEASE",
@@ -141,14 +141,15 @@
       "name": "REIT",
       "source": "JPX",
       "state": "PARTIAL_JP_AND_US_TR_PUBLISHED_REFERENCES_PLUS_ARCHIVAL_MIRROR",
-      "missing_or_gates": "J-REIT TR、指数開始前の60年実績は存在しない; FTSE Nareit All REITs USD archival mirror 1975-12..2010-06, 415 levels (414 derived monthly returns); 21 annual year-end index values match official report text; US research candidate only; JPX J-REIT TR still missing.; 2026-11-26: TSE REIT TR 26 month-end published reference levels (2024-06..2026-05, 2026-09/10); Nareit All REITs TR 13 levels (2021..2025 year-end, 2026-03..10 monthly). Japan PDF text only; Nareit rendered vintages differ and five overlapping year-end levels match. SMTRI alternative long history file located but download blocked.; VNQ third-party USD adjusted-price monthly proxy 2004-09..2026-06 262 levels/261 derived returns, two-mirror comparison 89 returns; not Nareit benchmark or J-REIT; no splice.; 2026-11-28 six ARES-reported TSE REIT TR levels (2011-12, 2012-01/03/09/11/12) saved separately as text-only candidates. PDF page images of numerical tables unavailable in current pass; not merged or canonically accepted.; 2026-11-28 delta09: six rounded annual J-REIT TR reference returns 2018, 2019, 2021..2023, 2025 in JPX-hosted analyst interviews; not monthly levels; no merge, prior overlap not exhaustively reconciled.",
+      "missing_or_gates": "J-REIT TR、指数開始前の60年実績は存在しない; FTSE Nareit All REITs USD archival mirror 1975-12..2010-06, 415 levels (414 derived monthly returns); 21 annual year-end index values match official report text; US research candidate only; JPX J-REIT TR still missing.; 2026-11-26: TSE REIT TR 26 month-end published reference levels (2024-06..2026-05, 2026-09/10); Nareit All REITs TR 13 levels (2021..2025 year-end, 2026-03..10 monthly). Japan PDF text only; Nareit rendered vintages differ and five overlapping year-end levels match. SMTRI alternative long history file located but download blocked.; VNQ third-party USD adjusted-price monthly proxy 2004-09..2026-06 262 levels/261 derived returns, two-mirror comparison 89 returns; not Nareit benchmark or J-REIT; no splice.; 2026-11-28 six ARES-reported TSE REIT TR levels (2011-12, 2012-01/03/09/11/12) saved separately as text-only candidates. PDF page images of numerical tables unavailable in current pass; not merged or canonically accepted.; 2026-11-28 delta09: six rounded annual J-REIT TR reference returns 2018, 2019, 2021..2023, 2025 in JPX-hosted analyst interviews; not monthly levels; no merge, prior overlap not exhaustively reconciled.; 2026-11-30 delta17: Nareit official REITWatch May 2010, 39 Equity REIT year-end total index levels 1971..2009, six Equity monthly returns Nov 2009..Apr 2010 and five All REIT monthly returns Dec 2009..Apr 2010 saved. Five Equity monthly overlaps match; 2010 YTD differences under 0.01 pp. Distinct series and measures; prior overlap not reconciled. Official 1972..2026 XLS fetch unsupported/DNS failure; J-REIT SMTRI source no new values. Original bytes and rights pending.",
       "complete_60y_accepted": false,
       "additional_receipt_paths": [
         "research/analytics/acquisition_deltas/2026-11-25_archival_monthly_tr_reit_bond_eafe_receipt.json",
         "research/analytics/acquisition_deltas/2026-11-26_reit_tr_reference_receipt.json",
         "research/analytics/acquisition_deltas/2026-11-26_tip_vnq_monthly_adjusted_price_receipt.json",
         "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta07_receipt.json",
-        "research/analytics/acquisition_deltas/2026-11-28_us_equity_reit_reference_delta09_receipt.json"
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_reit_reference_delta09_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_nareit_delta17_receipt.json"
       ]
     },
     {
