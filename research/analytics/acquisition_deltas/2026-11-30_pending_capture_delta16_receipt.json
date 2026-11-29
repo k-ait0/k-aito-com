@@ -1,0 +1,119 @@
+{
+  "schema": "KAITO_PENDING_CAPTURE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "classification": "QUARANTINED_THIRD_PARTY_MIRROR",
+  "source_gem": {
+    "url": "https://github.com/alexjansenhome/GEM/blob/master/msci_all_gross.csv",
+    "blob_sha": "8a4e6d51f0f2d7f5318a1fc2340568455d09d148",
+    "series": [
+      {
+        "name": "MSCI USA",
+        "rows": 565,
+        "start": "1969-12",
+        "end": "2016-12",
+        "fnv1a32": "31d741ff",
+        "missing": 0
+      },
+      {
+        "name": "Ibbotson Mid-Treasuries",
+        "rows": 361,
+        "start": "1969-12",
+        "end": "1999-12",
+        "fnv1a32": "2d0f9837",
+        "missing": 0
+      },
+      {
+        "name": "Ibbotson Mid-Corporate Bonds",
+        "rows": 361,
+        "start": "1969-12",
+        "end": "1999-12",
+        "fnv1a32": "1009769d",
+        "missing": 0
+      },
+      {
+        "name": "Ibbotson 30 day Treas Bills",
+        "rows": 517,
+        "start": "1969-12",
+        "end": "2012-12",
+        "fnv1a32": "7e5b0cc6",
+        "missing": 0
+      }
+    ],
+    "transfer_format": "month,number normalized without unnecessary trailing zeros,LF; numeric values exactly preserved"
+  },
+  "source_curvo": {
+    "repository": "https://github.com/NandayDev/MSCI-Historical-Data",
+    "series": [
+      {
+        "name": "MSCI EM IMI",
+        "path": "curvo/MSCI Emerging Markets IMI.csv",
+        "blob_sha": "ffe172b1f8eaac0bf38f92b194007e3ea16ec144",
+        "rows": 350,
+        "start": "1994-05",
+        "end": "2023-06",
+        "fnv1a32": "1d71077d",
+        "missing": 0
+      },
+      {
+        "name": "MSCI World",
+        "path": "curvo/MSCI World.csv",
+        "blob_sha": "37a200975381fb1a06d74fb45cb9c946a76df823",
+        "rows": 533,
+        "start": "1978-12",
+        "end": "2023-04",
+        "fnv1a32": "26631375",
+        "missing": 0
+      }
+    ],
+    "transfer_format": "month,level fixed four decimal places,LF; rounded normalized capture, not byte-identical original"
+  },
+  "files": [
+    {
+      "name": "GEM_remaining_4_series_1804_quarantine.csv",
+      "rows": 1804,
+      "bytes": 324253,
+      "sha256": "589659b22d1abaaaeef867581fdc6dc6d89bcdc8353550325284d7b5db7e991c"
+    },
+    {
+      "name": "GEM_cash_anomalies_6.csv",
+      "rows": 6,
+      "bytes": 502,
+      "sha256": "feb0bb5f6a35572ec85bcb99832f6679e2425d637f8239d86c957ba40fd90063"
+    },
+    {
+      "name": "Curvo_EM_IMI_World_883_quarantine.csv",
+      "rows": 883,
+      "bytes": 229855,
+      "sha256": "fee4b6e549c05d2a331c124cc06e3efa776ba0169c068d145b4f2a53f7bf4ae8"
+    }
+  ],
+  "qa": {
+    "source_to_local_checksum_pass": 6,
+    "total_series": 6,
+    "positive_levels": true,
+    "missing_months": 0,
+    "unique_series_month": true,
+    "cash_anomalous_levels": [
+      "1990-11",
+      "1991-11",
+      "1992-11"
+    ],
+    "cash_adjacent_return_flags": 6,
+    "interpolation": false,
+    "source_data_corrected": false,
+    "original_provider_authentication": false
+  },
+  "coverage": {
+    "pending_delta14_saved": 1804,
+    "pending_delta15_saved": 883,
+    "remaining_previous_unsaved": 0,
+    "total_saved_this_pass": 2687,
+    "net_new_source_observations": 0
+  },
+  "limitations": "Previously inspected values now locally preserved; not new market observations. Curvo normalized to four decimal places. Source currency, return convention, original provider authentication, independent comparison and usage rights remain pending. Direct raw GitHub download failed DNS in container, connector source blob and normalized checksums used instead. No new REIT or other market data in this pass.",
+  "storage": "conversation attachments",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
