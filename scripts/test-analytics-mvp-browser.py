@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Actual Chromium file:// MVP UI acceptance; synthetic assumptions only."""
 import json
+from time import perf_counter
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -227,6 +228,58 @@ with sync_playwright() as p:
     assert page.locator(".asset-row").count()==1
     assert page.locator("#assets .remove-asset").is_disabled()
     checks.append({"status":"PASS","asset_limits":"1..12","duplicate_id_focus":True})
+    ctx.close()
+    # Worst supported market dimension and comparison count, measured in real Chromium.
+    ctx=browser.new_context(viewport={"width":1280,"height":900},offline=True)
+    page=ctx.new_page();errors=[];requests=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.on("request",lambda r:requests.append(r.url) if r.url.startswith(("http:","https:")) else None)
+    page.goto(HTML.as_uri())
+    for _ in range(9):page.locator("#add-asset").click()
+    # Integer percentages sum exactly 100; all twelve assets have nonzero exposure.
+    for i in range(12):
+        page.locator(f"#asset_{i}_target_weight").fill("12" if i==0 else "8")
+        page.locator(f"#asset_{i}_initial_yen").fill("800000")
+        page.locator(f"#asset_{i}_annual_return_pct").fill("2")
+        page.locator(f"#asset_{i}_shock_annual_return_pct").fill("-10")
+    page.locator("#horizon_years").fill("30")
+    page.locator("#monthly_living_yen").fill("10000")
+    page.locator("#stress_profile").select_option("YEAR1_SHOCK")
+    page.locator("#add-pension").click()
+    page.locator("#pension_0_start").fill("121")
+    page.locator("#pension_0_end").fill("360")
+    page.locator("#pension_0_monthly_yen").fill("20000")
+    page.locator("#add-event").click()
+    page.locator("#event_0_offset").fill("60")
+    page.locator("#event_0_amount_yen").fill("100000")
+    start=perf_counter();page.locator("#run-button").click()
+    assert page.locator("#panel-results").is_visible(),page.locator("#error-msg").inner_text()
+    single_ms=round((perf_counter()-start)*1000)
+    assert page.locator("#annual-table tbody tr").count()==31
+    page.locator("#rolling_window_count").fill("120")
+    start=perf_counter();page.locator("#run-rolling").click()
+    assert "合成 120件" in page.locator("#rolling-state").inner_text(),page.locator("#rolling-error").inner_text()
+    rolling_ms=round((perf_counter()-start)*1000)
+    assert page.locator("#rolling-windows tbody tr").count()==120
+    for i in range(8):
+        page.locator("#tab-settings").click()
+        page.locator("#monthly_contribution_yen").fill(str(i*1000))
+        page.locator("#tab-compare").click()
+        page.locator("#save-scenario").click()
+    assert page.locator("#saved-scenarios .saved-row").count()==8
+    assert page.locator("#save-scenario").is_disabled()
+    page.locator("#baseline-id").select_option("S8")
+    start=perf_counter();page.locator("#run-compare").click()
+    assert page.locator("#compare-chart polyline").count()==8,page.locator("#compare-error").inner_text()
+    compare_ms=round((perf_counter()-start)*1000)
+    assert page.locator("#compare-summary .holding-row").count()==8
+    # Switching graph mode does not recompute or erase the saved scenarios.
+    page.locator("#compare-expense-mode").select_option("FIXED")
+    assert page.locator("#compare-chart polyline").count()==8
+    assert not errors,errors
+    assert not requests,requests
+    checks.append({"status":"PASS","browser_max_dimension":{"assets":12,"years":30,"rolling_windows":120,"scenarios":8,"pensions":1,"events":1},"wall_ms":{"single_ui":single_ms,"rolling_ui":rolling_ms,"compare_ui":compare_ms},"network_requests":len(requests),"page_errors":len(errors),"measurement":"Chromium headless CI, Playwright click + rendered DOM, not owner device"})
+    page.screenshot(path=str(OUT/"mvp-1280-max-compare.png"),full_page=True)
     ctx.close();browser.close()
 (OUT/"browser-results.json").write_text(json.dumps(checks,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps(checks,ensure_ascii=False))
