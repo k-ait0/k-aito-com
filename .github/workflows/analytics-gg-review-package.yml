@@ -1,0 +1,183 @@
+name: Analytics GG review package (read-only source snapshot)
+on:
+  push:
+    branches: [analytics-gg-review-package-20261130]
+    paths: ['.github/workflows/analytics-gg-review-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d7953f880ce163fc0ea1ad021b362bd3198ce609
+          path: current
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 246594654870f7fab073b24b74833621a65e2e3d
+          path: legacy
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build allowlisted review snapshot and manifest
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, shutil
+          out=pathlib.Path('review')
+          out.mkdir()
+          root=pathlib.Path('current')
+          sha='d7953f880ce163fc0ea1ad021b362bd3198ce609'
+          legacy_sha='246594654870f7fab073b24b74833621a65e2e3d'
+          records=[]
+          allowed_ext={'.md','.json','.cjs','.js','.css','.html','.py','.yml','.yaml'}
+          def add(src,rel,commit):
+              data=src.read_bytes()
+              if re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED |DSA )?PRIVATE KEY-----\s*\r?\n[A-Za-z0-9+/]{32,}',data):
+                  raise ValueError(f'Unexpected private key material: {rel}')
+              if re.search(rb'C:\\Users\\A-cub',data,re.I):
+                  raise ValueError(f'Unexpected owner-specific path: {rel}')
+              target=out/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(data)
+              records.append({'path':str(rel),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'source_commit':commit})
+          for name in subprocess.check_output(['git','-C',str(root),'ls-files','-z']).decode().split('\0'):
+              if not name: continue
+              p=pathlib.Path(name)
+              include=(name.startswith('lib/analytics/') or name.startswith('lab/analytics/') or name.startswith('research/analytics/') or name.startswith('docs/ANALYTICS_') or (name.startswith('scripts/') and 'analytics' in p.name) or name.startswith('.github/workflows/analytics-'))
+              if include and p.suffix in allowed_ext:
+                  add(root/p,pathlib.Path('source')/p,sha)
+              elif name=='research/analytics/bls_private_bundle_public_key_20261111.pem':
+                  # Public RSA key only; needed by existing regression tests.
+                  data=(root/p).read_bytes()
+                  assert data.startswith(b'-----BEGIN PUBLIC KEY-----') and b'PRIVATE KEY' not in data
+                  add(root/p,pathlib.Path('source')/p,sha)
+          registry=pathlib.Path('research/analytics/source_registry.v0.2.json')
+          add(pathlib.Path('legacy')/registry,pathlib.Path('legacy_reference')/registry,legacy_sha)
+          (out/'00_README_GG.md').write_text("""# K. Aito Analytics — GG第三者レビュー依頼
+          基準日：2026-11-30 JST。研究開発版 v0.35（本番非公開）。
+          対象GitHub: k-ait0/k-aito-com
+          基準コミット: d7953f880ce163fc0ea1ad021b362bd3198ce609
+          
+          ## 目的
+          データ復元・監査に偏った開発を本来の製品開発に戻す。既存成果を最大限活用し、実データ待ちで止めず、操作可能な資産運用・生活設計・過去市場分析ツールとして完成させたい。GGには既存実装のレビュー、設計・実装・QAの欠陥、開発優先順位と完成に必要な最小タスクの具体化を依頼する。新しい監査ツールやデータ収集を無制限に増やす提案ではなく、製品の完成を最優先とする。
+          
+          ## まず読んでほしいファイル
+          - 01_CURRENT_STATUS_AND_PLAN.md: 現状、未完了、開発の分離方針
+          - 02_REVIEW_QUESTIONS.md: レビュー依頼、回答形式
+          - source/docs/ANALYTICS_PORTFOLIO_LIFECYCLE_INTEGRATION_V0_7.md: 複数資産・生活設計Core
+          - source/docs/ANALYTICS_V034_UI_ACCEPTANCE.md: 現在のUIと受入
+          - source/docs/ANALYTICS_V035_GATES.json: 最新ゲート台帳
+          - source/research/analytics/K_Aito_Analytics_Offline_Preview_v032.html: ブラウザで直接起動できる合成データ専用UI（ファイル名v032、内容v034）
+          - source/lib/analytics/: 計算Core、アダプタ、監査
+          - source/lab/analytics/: 旧研究プレビュー（統合版と混同しない）
+          - source/scripts/test-analytics-*: 回帰テスト、UIテスト
+          - legacy_reference/: 旧正本registry（現ブランチ未配置。新規ソース採用承認ではない）
+          - 03_SOURCE_MANIFEST.json: 収録ファイルのコミット・SHA256
+          
+          ## 重要な境界
+          合成データのテスト合格と、実市場の数値・出典・権利の検証は異なる。秘密鍵、暗号化原本、復号済みデータ、個人PCパスは収録しない。公開RSA鍵のみ、既存テスト互換のため同梱する。本番公開・投資判断・データ再配布は未承認。GGへの外部送信は行っていない。レビュー結果には推測と確認済みの事実を区別すること。
+          """.replace('\n          ','\n'),encoding='utf-8')
+          (out/'01_CURRENT_STATUS_AND_PLAN.md').write_text("""# 現状と今後の開発方針
+          ## 目的・スコープ
+          資産運用・積立・取り崩し・生活費・年金・臨時収支・複数資産の配分と比較を一つの操作環境で分析。名目/実質、円建て、履歴ベースの開始月別ローリング比較を区別する。資産12クラスの長期TRを最終目標とするが、初期版は利用可能な系列で段階的に提供する。税・手数料・制度対応は別途仕様化し、未実装を明示する。
+          
+          ## 実装状況（仕様・実装ファイルから整理）
+          |機能|Core|現行オフラインUI|
+          |---|---|---|
+          |初期資産・積立・取り崩し|あり|あり|
+          |固定生活費/CPI連動生活費|あり|合成比較あり|
+          |月初/月末決済|あり|あり|
+          |残高/不足/未払・年次グラフ|あり|基本表示あり|
+          |複数資産1〜12・配分・リバランス|あり|未統合|
+          |年金・臨時収支・可変月次CF|あり|未統合|
+          |ローリング・開始月別比較|あり|現行UI未統合（旧研究プレビューは別）|
+          |最大8シナリオ比較|あり|未統合|
+          |実データ入力・円建て計算|研究アダプタあり|未接続|
+          |税・手数料・口座・借入|未完了|未完了|
+          |既存Webサイトとの統合|未完了|未完了|
+          
+          ## QA実績（過去の実行記録）
+          - v0.34 Chromium実ブラウザ E2E 19/19、ネットワーク漏出/ページ例外0、320〜390/1280px検査。https://github.com/k-ait0/k-aito-com/actions/runs/44223466195
+          - v0.35 Node回帰920検出、917 PASS・3 SKIP・0 FAIL。合成暗号化原本検査14/14、CPI構造12/12。https://github.com/k-ait0/k-aito-com/actions/runs/46294711410
+          - 2026-11-30 所有者Windows報告：暗号化6件を復号・ハッシュ照合。復元44ファイル、旧6入力の4正本一致。Fed正規化候補は固定SHA一致、2000-01〜2026-10の322か月（未ステージ）。CPI参照CSVは167310 bytes・ハッシュ一致、末尾改行由来の27行/28区切り誤判定を修正し実機再試験成功。列マッピング・数値監査・取得時点再現は未完了。
+          - 旧Shiller原本不足。AnalyticsPrivate/Downloadsの一致探索は0件。Documents結果未報告。旧正本を改変しない。新規の独立研究系列採用は未承認の提案。
+          - 正本registryは旧歴史ブランチにあり、manifest手渡しは未完。実市場JPY E2E、手動UI受入、Web統合、データ公開権、本番承認は未完。
+          
+          ## 本体とデータの並行開発（提案）
+          A: 本体（最優先）— Core/UI機能差分を確定→ポートフォリオ設定→生活設計→比較/ローリング→グラフ/結果→非公開Web統合・実機受入。合成データで計算/操作を検証し、実市場と明確に区別。
+          B: データ（独立）— Shiller旧版は保全し回収打切り可否を判断。代替の米国株系列は別ID/出典/期間/配当定義/権利/ADRで管理。Fed/CPI正規化と独立数値監査、共通月次期間と欠損確認。取得の遅れでAを止めない。
+          C: 統合 — 検証済み系列のみ実データアダプタを通して接続し、独立算術との照合、実市場バックテスト、データ不足/期間制限を表示する。個人利用完成と一般公開を分離。
+          
+          ## 仮の完成判定
+          本体: Core機能への操作経路、入力検証、再現性、結果表示、モバイル対応、失敗時表示、合成E2E、サイト統合テスト。実データ: 出典・値・期間・単位・権利・欠損/時点定義確認、実市場E2E。本番: ユーザーの明示承認。新しい画面区分（ダッシュボード/配分/生活設計/バックテスト/比較/データ管理）は提案であり確定仕様ではない。
+          """.replace('\n          ','\n'),encoding='utf-8')
+          (out/'02_REVIEW_QUESTIONS.md').write_text("""# GGへのレビュー依頼
+          あなたは独立したソフトウェア・金融計算・UXレビュー担当です。資料を読み、実装を確認して、既存Coreを再利用する前提でレビューしてください。データ収集作業を製品開発の主軸にしないでください。
+          
+          1. 仕様/実装/UI/テストの対応表を精査し、未実装・重複・過剰設計・誤認を特定。ファイル名と関数/行を示す。
+          2. 計算: 複利、配当、円換算、CPI、CF決済順序、リバランス、年金・臨時収支、枯渇、欠損、ローリングの分母、名目/実質の整合性を検証。実際の原本がない検証は未確認とする。
+          3. アーキテクチャ: Core/UI/データ境界、アダプタ契約、不要な依存、合成と観測済み系列の分離、将来の12資産対応、現行Web統合の難易度を評価。
+          4. UX: ユーザーが実際に操作する主要ワークフロー、設定項目、画面数、グラフ、比較、モバイル/アクセシビリティ。画面区分案を検証し、最小完成版を定義。
+          5. QA: 917 PASS/3 SKIPや19ブラウザテストの実質カバレッジ、未検証ケース、既存テストの再利用。テスト数を増やすこと自体を目標にしない。
+          6. 開発方針: A本体/Bデータ/C統合の依存関係、最短のマイルストーン、具体的な実装順と受入条件。データ入手が難しい場合の縮退・延期範囲を提案。
+          7. 公開: 実市場系列の定義/来歴/権利、表示上の注意、個人利用/公開の判定を分離。実データを含まないため、権利や真正性の最終承認はしない。
+          
+          ## 希望回答形式
+          - 総合評価と重大な欠陥（重大/高/中/低、根拠、再現条件）
+          - Core/UI/データ/QA別の完成度（根拠付き。根拠なしの%は禁止）
+          - 次に着手すべき具体的なタスク（最大10件、依存、受入条件、優先順位）
+          - 最小完成版と後続版に分ける機能、および不要/過剰な作業
+          - 確認できなかった事項、必要な追加資料
+          - 既存コードを改修する場合は対象ファイルと推奨変更を提示。勝手に実データを推測したり、正本を置き換えたり、本番公開したりしない。
+          """.replace('\n          ','\n'),encoding='utf-8')
+          (out/'03_SOURCE_MANIFEST.json').write_text(json.dumps({'source_commit':sha,'legacy_commit':legacy_sha,'file_count':len(records),'files':records},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Source snapshot files:',len(records),'bytes:',sum(x['bytes'] for x in records))
+          PY
+      - name: Rerun core and schema tests on pinned source
+        shell: bash
+        run: |
+          cd current
+          set +e
+          node --test scripts/test-analytics-*.cjs > ../review/04_NODE_TEST_LOG.txt 2>&1
+          node_status=$?
+          python scripts/test-analytics-owner-evidence-v035.py > ../review/05_INTAKE_TEST_LOG.txt 2>&1
+          intake_status=$?
+          python scripts/test-analytics-cpi-schema-v035.py > ../review/06_CPI_SCHEMA_TEST_LOG.txt 2>&1
+          cpi_status=$?
+          printf 'node_exit=%s\nintake_exit=%s\ncpi_exit=%s\n' "$node_status" "$intake_status" "$cpi_status" > ../review/07_TEST_EXIT_CODES.txt
+          tail -n 12 ../review/04_NODE_TEST_LOG.txt
+          tail -n 5 ../review/05_INTAKE_TEST_LOG.txt
+          tail -n 5 ../review/06_CPI_SCHEMA_TEST_LOG.txt
+          test "$node_status" = 0 && test "$intake_status" = 0 && test "$cpi_status" = 0
+      - name: Verify package contents
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('review')
+          m=json.loads((p/'03_SOURCE_MANIFEST.json').read_text())
+          for f in m['files']:
+              b=(p/f['path']).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==f['sha256']
+              assert len(b)==f['bytes']
+          assert not list(p.rglob('*.csv'))
+          assert not list(p.rglob('*.zip'))
+          assert not list(p.rglob('*.tar'))
+          print('Verified',len(m['files']),'source files; no raw CSV/archive included.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: K_Aito_Analytics_GG_Review_20261130
+          path: review/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
