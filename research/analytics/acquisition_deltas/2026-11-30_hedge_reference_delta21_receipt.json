@@ -1,0 +1,86 @@
+{
+  "schema": "KAITO_HEDGE_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "classification": "PUBLISHER_MARKET_ESTIMATE_REFERENCE",
+  "source_publisher": "Bayview Asset Management",
+  "upstream_reported": "Bloomberg",
+  "file": {
+    "name": "USDJPY_hedge_cost_delta21_8_reference.csv",
+    "rows": 8,
+    "bytes": 1311,
+    "sha256": "55d1836ef1a8715ae067a5093606365eaae6c56958ee04374a164c3749bce5c6",
+    "storage": "conversation attachment"
+  },
+  "sources": [
+    {
+      "month": "2025-03",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/05/2504_GSCF_hedge.pdf",
+      "page_1_based": 7
+    },
+    {
+      "month": "2025-04",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/06/2505_GSCF_hedge.pdf",
+      "page_1_based": 7
+    },
+    {
+      "month": "2025-05",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/07/202506_GSCF_hedge.pdf",
+      "page_1_based": 8
+    },
+    {
+      "month": "2025-06",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/08/202507_GSCF_unhedge.pdf",
+      "page_1_based": 8
+    },
+    {
+      "month": "2025-07",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/09/202508_GSCF_hedge.pdf",
+      "page_1_based": 8
+    },
+    {
+      "month": "2025-08",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/10/202509_GSCF_hedge.pdf.pdf",
+      "page_1_based": 8
+    },
+    {
+      "month": "2025-09",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2025/11/202510_GSCF_hedge.pdf",
+      "page_1_based": 8
+    },
+    {
+      "month": "2026-04",
+      "url": "https://bayview-toushin.jp/wp-content/uploads/2026/06/202605_GSCF_unhedge.pdf",
+      "page_1_based": 8
+    }
+  ],
+  "qa": {
+    "unique_months": 8,
+    "page_images_checked": 8,
+    "continuous_start": "2025-03",
+    "continuous_end": "2025-09",
+    "additional_month": "2026-04",
+    "missing_within_span": 6,
+    "chart_digitization": false,
+    "interest_differential_proxy": false,
+    "independent_source_match": false
+  },
+  "other_leads": [
+    {
+      "url": "https://www.boj.or.jp/statistics/outline/exp/exrateyen.htm",
+      "description": "BOJ historical 3-month forward spread and annualization formula; no numeric historical rows captured"
+    },
+    {
+      "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=json&lang=jp&db=FM08&code=FXERD11&startDate=201001&endDate=201002",
+      "status": "not accessible via web reader; series code lead from third party not authenticated"
+    },
+    {
+      "url": "https://github.com/UBZapt/Currency-Market-Momentum",
+      "status": "README confirms licensed FX data not included and redistribution prohibited; no extraction"
+    }
+  ],
+  "limitations": "Report-date reference values attributed to chart ending month; actual quote timestamp and tenor not explicitly specified, market estimates not realized fund costs. Not a long monthly benchmark or forward quote. Original PDF bytes and rights not verified. No cash or REIT updates.",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
