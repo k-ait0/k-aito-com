@@ -1,8 +1,8 @@
 {
   "schema": "ANALYTICS_V035_ACCEPTANCE_GATES",
-  "recorded_date_jst": "2026-11-18",
+  "recorded_date_jst": "2026-11-30",
   "branch": "analytics-owner-local-cpi-qa-v0-35-20261118",
-  "source_mode": "SYNTHETIC_TESTS_AND_ENCRYPTED_INTAKE_ONLY",
+  "source_mode": "OWNER_REPORTED_LOCAL_RESTORE_WITH_SYNTHETIC_CI",
   "main_modified": false,
   "production_modified": false,
   "dwz_pr70_modified": false,
@@ -11,7 +11,7 @@
   "private_key_received": false,
   "raw_market_data_committed": false,
   "execution": {
-    "github_actions_run": 44225872681,
+    "github_actions_run": 46294711410,
     "node": {
       "detected": 920,
       "pass": 917,
@@ -24,8 +24,8 @@
       "fail": 0
     },
     "synthetic_cpi_schema": {
-      "total": 8,
-      "pass": 8,
+      "total": 12,
+      "pass": 12,
       "fail": 0
     },
     "local_encrypted_bundle_sha_crc": {
@@ -33,39 +33,65 @@
       "total": 6,
       "decryption_performed": false
     },
-    "actual_owner_key_decryption": "NOT_RUN",
-    "actual_cpi_column_mapping": "NOT_RUN"
+    "actual_owner_key_decryption": "PASS_OWNER_REPORTED_LOCAL_LOGS_6_OF_6",
+    "actual_cpi_column_mapping": "NOT_RUN",
+    "owner_windows_evidence": {
+      "encrypted_intake": 6,
+      "legacy_ciphertext_verified": 5,
+      "legacy_restored": 5,
+      "cpi_reference_restored": 1,
+      "restored_source_file_count": 44,
+      "legacy_pinned_files_matched": 4,
+      "legacy_pinned_files_required": 6,
+      "fed_canonical_reconstruction": "PINNED_BYTE_MATCH_NOT_YET_STAGED",
+      "fed_complete_months": 322,
+      "fed_first_month": "2000-01",
+      "fed_last_month": "2026-10",
+      "cpi_reference_sha256": "c5893ac45a0f124277d92c2ec286451be15ce0b7d5bbc84152e4f4226cedbce2",
+      "cpi_reference_bytes": 167310,
+      "cpi_reference_acquisition_segments": 28,
+      "cpi_reference_physical_lines": 27,
+      "cpi_reference_parsed_csv_records": 27,
+      "cpi_inventory_initial_run": "HOLD_DUE_TO_LINE_COUNT_BUG",
+      "cpi_inventory_fixed_run": "PENDING_OWNER_RETEST",
+      "remaining_handoff_blockers": [
+        "SHILLER_PRIVATE_ORIGINAL_NOT_SUPPLIED",
+        "SOURCE_PROVENANCE_MANIFEST_NOT_SUPPLIED",
+        "PINNED_SOURCE_REGISTRY_NOT_SUPPLIED"
+      ],
+      "evidence_basis": "Owner-reported PowerShell output; no plaintext or key supplied."
+    }
   },
   "gates": [
     {
       "id": "B01",
       "status": "PASS",
-      "note": "Encrypted ZIP integrity; private plaintext unverified"
+      "note": "Six encrypted ZIPs verified on owner Windows PC; six restored with authenticated hash checks per owner logs."
     },
     {
       "id": "B02",
       "status": "PARTIAL",
-      "note": "Six private Google Drive backup copies verified; second independent medium unconfirmed"
+      "note": "Drive backup and Windows downloaded copy verified; long-term protected key/archive retention not yet confirmed."
     },
     {
       "id": "B03",
-      "status": "BLOCKED_OWNER_KEY",
-      "note": "Offline key-held GCM/RSA and actual plaintext SHA pending"
+      "status": "PASS_OWNER_REPORTED",
+      "note": "Five legacy artifacts and CPI reference restored locally; authentication and pinned/plaintext hash checks succeeded per owner logs."
     },
     {
       "id": "B04",
       "status": "NOT_COMPLETE",
-      "note": "CSV source byte/shape tooling ready, actual column map not verified"
+      "note": "Pinned bytes match; 27 parsed records, 28 acquisition segments. Fixed line-count defect; local rerun, column mapping and independent numerical audit pending."
     },
     {
       "id": "B05",
-      "status": "BLOCKED",
-      "note": "Legacy Shiller/Fed/eStat pinned originals and normalized series not accepted"
+      "status": "PARTIAL",
+      "note": "Four pinned inputs matched, Fed canonical candidate exact hash matched (322 months); Shiller original, provenance manifest and registry handoff missing."
     },
     {
       "id": "B06",
       "status": "BLOCKED",
-      "note": "No verified JPY historical market QA"
+      "note": "No verified historical JPY portfolio QA; source handoff incomplete."
     },
     {
       "id": "B07_A",
