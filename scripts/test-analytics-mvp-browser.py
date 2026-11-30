@@ -168,6 +168,7 @@ with sync_playwright() as p:
         page.locator("#save-scenario").click()
         assert page.locator("#saved-scenarios .saved-row").count()==1
         assert page.locator("#run-compare").is_disabled()
+        go("settings")
         page.locator("#monthly_living_yen").fill("20000")
         stale()
         assert page.locator("#rolling-summary .detail").count()==0
@@ -201,10 +202,10 @@ with sync_playwright() as p:
         page.locator("#run-rolling").click()
         assert page.locator("#rolling-chart polyline").count()==1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),width
-        if width in (375,1280):
-            for tab in ("results","compare","settings"):
-                go(tab)
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,tab)
+        for tab in ("results","compare","settings"):
+            go(tab)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,tab)
+            if width in (375,1280):
                 page.screenshot(path=str(OUT/f"mvp-{width}-{tab}.png"),full_page=True)
         assert not errors,errors
         assert not requests,requests
