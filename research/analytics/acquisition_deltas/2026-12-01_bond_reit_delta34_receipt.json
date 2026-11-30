@@ -1,0 +1,73 @@
+{
+  "schema": "KAITO_BOND_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "sources": [
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2006061206_R_201105.pdf",
+      "pages_1_based": [
+        61,
+        70,
+        79
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2006061206_R_201111.pdf",
+      "pages_1_based": [
+        61,
+        70
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2004022703_R_201007.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "Bond_delta34_81_reference.csv",
+      "rows": 81,
+      "bytes": 15963,
+      "sha256": "c16381a69574b98ec690536e88ebd035ed062e946acedc42b96ce2f165fd5d69"
+    },
+    {
+      "name": "Bond_REIT_delta34_QA_27.csv",
+      "rows": 27,
+      "bytes": 3967,
+      "sha256": "e743a94c8de1dd5c41d5677fd11d6a3c57dbb9f0673fecee350efb02eb807ca9"
+    }
+  ],
+  "coverage": {
+    "series": [
+      "NOMURA_BPI_GENERAL",
+      "CITI_WGBI_EX_JAPAN_UNHEDGED_JPY",
+      "JP_NEW_10Y_JGB_YIELD"
+    ],
+    "each_contiguous": "2009-06..2011-06",
+    "each_months": 25,
+    "each_historical_months": [
+      "2006-06",
+      "2008-06"
+    ],
+    "distinct_series_month_keys": 81
+  },
+  "qa": {
+    "prior_REIT_211_sha256_matched": true,
+    "REIT_comparisons": 18,
+    "REIT_exact_matches": 18,
+    "bond_yield_cross_report_comparisons": 9,
+    "exact_matches": 9,
+    "total_exact": 27,
+    "REIT_new_months": 0
+  },
+  "limitations": [
+    "Earlier REIT monthly gaps remain 73; older Rakuten guessed PDF paths inaccessible, Japan-REIT November 2009 PDF 403, Tokyu December 2009 HTML no target numerical table. No graph extraction.",
+    "Citi WGBI ex-Japan unhedged JPY previous-business-day observation as explicitly labeled in rendered pages; extracted text incorrectly labels hedge convention. Not equivalent to ex-US target or same-day calendar month-end. BPI rounded to two decimals; new issue JGB yield not a total return. No inference from 2007-07-02 fiscal-end observations. No assertion all rows net-new vs all historical files.",
+    "Original provider bytes, data rights, canonical acceptance pending."
+  ],
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
