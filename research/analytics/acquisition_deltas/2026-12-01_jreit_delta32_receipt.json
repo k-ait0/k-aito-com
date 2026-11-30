@@ -1,0 +1,87 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "sources": [
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2003103003_R_201210.pdf",
+      "page_1_based": 4,
+      "image_checked": true,
+      "period": "2012-04..09"
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2003122501_R_201301.pdf",
+      "pages_1_based": [
+        3,
+        11
+      ],
+      "image_checked": true,
+      "period": "2012-07..12"
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1307.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1310.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1401.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.am.mufg.jp/pdf/zenunyou/250517/250517_20150406.pdf",
+      "printed_page": 94,
+      "image_checked": false,
+      "role": "text corroboration only"
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta32_13_reference.csv",
+      "rows": 13,
+      "bytes": 2379,
+      "sha256": "d5fe48a7fdbaf1c2808861acced4ebea597fb42730b594c4742dc072e6724d0d"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_32_combined_195.csv",
+      "rows": 195,
+      "bytes": 30363,
+      "sha256": "9dc49a8972a4f3f476ccde1cd8b7eeffa273964dff5ba52e817a662df3bb29a2"
+    },
+    {
+      "name": "TSE_REIT_TR_delta32_QA.csv",
+      "rows": 35,
+      "bytes": 6781,
+      "sha256": "185206a8b223aaaf74ee7adf03a8337bcda3362033c4fe1cff4e462710b4e207"
+    }
+  ],
+  "qa": {
+    "prior_182_sha256_matched": true,
+    "new_months": 13,
+    "prior_integrated_comparisons": 7,
+    "prior_text_only_comparisons": 13,
+    "current_other_report_comparisons": 3,
+    "muam_text_table_comparisons": 12,
+    "all_comparisons": 35,
+    "exact_matches": 35,
+    "prior_text_only_missing_months_resolved": 9
+  },
+  "coverage": {
+    "physical_unique_levels": 195,
+    "physical_continuous": "2011-06..2026-10",
+    "months": 185,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_missing_native_span": 89
+  },
+  "limitations": "Correct previous gap count from 12 to 13. SMTB tables carry caveat on provider update timing; 2013 values corroborated by MUAM monthly-end text table. No original JPX raw authentication or rights clearance, no interpolation, no canonical acceptance. Raw values not pushed, no development changes.",
+  "canonical": false,
+  "raw_values_published": false
+}
