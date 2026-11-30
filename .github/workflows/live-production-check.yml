@@ -52,11 +52,19 @@ jobs:
           NODE_PATH: /tmp/kaito-qa/node_modules
           PLAYWRIGHT_BROWSERS_PATH: /tmp/kaito-browsers
         run: node scripts/browser-smoke.cjs
+      - name: Verify Analytics on live K. Aito
+        env:
+          KAITO_BASE_URL: https://k-aito.com
+          NODE_PATH: /tmp/kaito-qa/node_modules
+          PLAYWRIGHT_BROWSERS_PATH: /tmp/kaito-browsers
+        run: node scripts/test-analytics-site-browser.cjs
       - name: Upload production browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kaito-production-mobile-desktop
-          path: qa-screenshots/*.png
+          path: |
+            qa-screenshots/*.png
+            analytics-site-qa/
           if-no-files-found: ignore
           retention-days: 7
