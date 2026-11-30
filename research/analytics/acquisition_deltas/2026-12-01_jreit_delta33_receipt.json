@@ -1,0 +1,89 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "sources": [
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2005092203_R_201109.pdf",
+      "page_1_based": 45,
+      "period": "2009-12..2010-11",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2004102201_R_201012.pdf",
+      "page_1_based": 2,
+      "period": "2010-06..11",
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2003103003_R_201110.pdf",
+      "page_1_based": 14,
+      "period": "2010-10..2011-09",
+      "image_checked": true
+    }
+  ],
+  "text_only_sources": [
+    {
+      "url": "https://www.japan-reit.com/file/report/pdf/0906.pdf",
+      "page_1_based": 1,
+      "image_checked": false,
+      "blocker": "403 screenshot"
+    },
+    {
+      "url": "https://www.japan-reit.com/file/report/pdf/0910.pdf",
+      "page_1_based": 1,
+      "image_checked": false,
+      "blocker": "403 screenshot"
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta33_22_reference.csv",
+      "rows": 22,
+      "bytes": 3934,
+      "sha256": "23bdcf9d8168bfea74666582778629f6efedc4f08ef577fdf4f7d6f2504a22db"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_33_combined_211.csv",
+      "rows": 211,
+      "bytes": 33163,
+      "sha256": "955d63d815850c83710d2e1abc4f35145b1a7af71736be90a5a0f2d7a7f45621"
+    },
+    {
+      "name": "TSE_REIT_TR_delta33_QA.csv",
+      "rows": 14,
+      "bytes": 3338,
+      "sha256": "2b3db9163e1373bcdfd0a99eb08cbb8b9f4b37e96928197d703f326f62acb717"
+    },
+    {
+      "name": "TSE_REIT_TR_delta33_2_text_only.csv",
+      "rows": 2,
+      "bytes": 350,
+      "sha256": "4a53426a426178d184c8d778fe65fca8595297a61f3d080332949ac5f62ae406"
+    }
+  ],
+  "qa": {
+    "prior_195_sha256_matched": true,
+    "unique_image_verified_months": 22,
+    "report_observations": 30,
+    "prior_overlap_matches": 6,
+    "current_report_overlap_matches": 8,
+    "all_exact_matches": 14,
+    "net_new": 16
+  },
+  "coverage": {
+    "physical_unique_levels": 211,
+    "physical_continuous": "2009-12..2026-10",
+    "months": 203,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_missing_native_span": 73,
+    "text_only_new_months": 2
+  },
+  "limitations": "2009-06/10 text-only observations not integrated because image access failed; 2009-11 not captured. Other older Rakuten and SMTB URLs inaccessible. No original JPX byte authentication or rights clearance; no interpolation or canonical acceptance.",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
