@@ -225,7 +225,8 @@ with sync_playwright() as p:
     page.locator("#run-button").click()
     assert page.locator("body").get_attribute("data-preview-status")=="READY"
     assert page.locator(".holding-row").count()==12
-    for _ in range(11):page.locator(".remove-asset").last.click()
+    page.locator("#tab-settings").click()
+    for _ in range(11):page.locator("#assets .remove-asset").last.click()
     assert page.locator(".asset-row").count()==1
     assert page.locator("#assets .remove-asset").is_disabled()
     checks.append({"status":"PASS","asset_limits":"1..12","duplicate_id_focus":True})
