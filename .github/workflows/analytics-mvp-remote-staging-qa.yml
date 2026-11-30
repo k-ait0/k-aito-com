@@ -1,0 +1,49 @@
+name: Analytics RC1 isolated staging container QA
+on:
+  push:
+    branches: [analytics-mvp-main-development-20261130]
+    paths:
+      - 'deploy/analytics-preview/**'
+      - 'scripts/serve-analytics-mvp-remote.cjs'
+      - '.github/workflows/analytics-mvp-remote-staging-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build exact RC1 without publishing image
+        run: docker build -f deploy/analytics-preview/Dockerfile -t analytics-rc1-qa .
+      - name: Verify fail-closed start and authenticated proxy simulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if docker run --rm -e ANALYTICS_STAGING_MODE=RAILWAY_HTTPS_EDGE analytics-rc1-qa; then exit 1; fi
+          secret="$(openssl rand -hex 32)"
+          echo "::add-mask::$secret"
+          name="analytics-rc1-qa"
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          docker run -d --name "$name" --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1::8080 -e ANALYTICS_STAGING_MODE=RAILWAY_HTTPS_EDGE -e "ANALYTICS_PREVIEW_PASSWORD=$secret" analytics-rc1-qa
+          port="$(docker port "$name" 8080/tcp | awk -F: '{print $NF}')"
+          base="http://127.0.0.1:$port"
+          for i in {1..30}; do
+            if curl -fsS "$base/healthz" > /tmp/analytics-health; then break; fi
+            sleep 1
+          done
+          test "$(cat /tmp/analytics-health)" = ok
+          route="$base/lab/analytics/app/"
+          status() { curl -sS -o /tmp/analytics-body -w '%{http_code}' "$@"; }
+          test "$(status "$route")" = 403
+          test "$(status -H 'X-Forwarded-Proto: https' "$route")" = 401
+          test "$(status -H 'X-Forwarded-Proto: https' -u owner:wrong "$route")" = 401
+          test "$(status -H 'X-Forwarded-Proto: https' -u "owner:$secret" "$route")" = 200
+          echo '124acacdec401df400787172d5dbdb2b9eadefde1e91d2208e9c2768f0019c8e  /tmp/analytics-body' | sha256sum -c -
+          test "$(status -H 'X-Forwarded-Proto: https' -u "owner:$secret" "$base/.git/config")" = 404
+          test "$(status -X POST -H 'X-Forwarded-Proto: https' -u "owner:$secret" "$route")" = 405
+          test "$(docker exec "$name" id -u)" != 0
+          echo 'PASS: no secret -> startup rejected; no proxy HTTPS -> 403; missing/wrong auth -> 401; exact RC1 -> 200; path/method restriction; non-root read-only container'
