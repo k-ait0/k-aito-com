@@ -1,0 +1,118 @@
+{
+  "schema": "KAITO_BPI_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "NOMURA_BPI_GENERAL",
+  "currency": "JPY",
+  "sources": [
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400039/R2400039_20150331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20160331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20170331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20180402.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20190401.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20200331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20210331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20220331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20230331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20240401.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20250331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400025/R2400025_20260331.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.nfrc.co.jp/SMI/jp/bpi/docs/mon/BPI202610.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "NOMURA_BPI_delta35_151_reference.csv",
+      "rows": 151,
+      "bytes": 28128,
+      "sha256": "81e6942a35d22e49494e89b2a4b88aabfe7d4618cb3c57bfb2f234d2338e1b8a"
+    },
+    {
+      "name": "NOMURA_BPI_delta34_35_combined_178.csv",
+      "rows": 178,
+      "bytes": 33219,
+      "sha256": "926eae9fd89378561e03ffa9221487dcc3380fa78e111e045f97475cdab9dc94"
+    },
+    {
+      "name": "NOMURA_BPI_delta35_QA.csv",
+      "rows": 16,
+      "bytes": 3177,
+      "sha256": "50a5fcd3530fb9610d02d1be5b64425710518cf4b37f22855dfbfd5a4608bc74"
+    }
+  ],
+  "coverage": {
+    "report_months": 145,
+    "provider_added_months": 6,
+    "physical_continuous": "2014-03..2026-09",
+    "months": 151,
+    "prior_27_merged": true,
+    "combined_unique_months": 178,
+    "other_contiguous": "2009-06..2011-06",
+    "other_sparse": [
+      "2006-06",
+      "2008-06"
+    ],
+    "between_blocks_missing": "2011-07..2014-02",
+    "between_blocks_missing_months": 32
+  },
+  "qa": {
+    "prior_delta34_sha256_matched": true,
+    "period_start_exact": 8,
+    "provider_overlap_exact": 7,
+    "prior_2dp_tolerance_pass": 1,
+    "total_pass": 16,
+    "duplicates": 0
+  },
+  "limitations": "151 rows newly saved in this file, not all net-new versus prior inventory. 2026-10 already recorded in prior inventory but not physically merged; older 2012–14 Nomura URLs inaccessible. Annual report fiscal month-opening dates not substituted for month-end. Prior 27 values retain 2dp; new 151 have 3dp. Original raw source bytes and usage rights not cleared; no canonical acceptance, no development, no raw values pushed."
+}
