@@ -64,7 +64,25 @@ jobs:
           })}
           await run('all midpoint withheld + Y/N remains card withheld',async()=>{await open();await answer('mid');assert.equal(await state(),'WITHHELD');assert.equal(await page.locator('#a05-styleb-v15 img').count(),0);await page.locator('#ynButton').click();await page.locator('#ynChoices button').first().focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#ynChoices button').first().evaluate(e=>e===document.activeElement),true);await page.locator('#ynNext').click();await page.locator('#ynChoices button').nth(1).click();await page.locator('#ynStop').click();assert.equal(await state(),'WITHHELD');});
           await run('all skipped reasons distinct',async()=>{await open();await answer('skip');assert.equal(await state(),'WITHHELD');assert.match(await page.locator('#resultComplete').innerText(),/有効回答0問／判断できない15問／当てはまらない15問/);});
-          await run('keyboard select, previous and tabs',async()=>{await open();assert.equal(await page.locator('#next').isDisabled(),true);await page.locator('#scale button').nth(3).focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#scale button').nth(3).evaluate(e=>e===document.activeElement),true);await page.locator('#next').click();await page.locator('#prev').click();assert.equal(await page.locator('#scale button').nth(3).getAttribute('aria-pressed'),'true');await answer('mid');await page.locator('#resultTabType').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#resultTabAxes').getAttribute('aria-selected'),'true');assert.equal(await page.locator('#axes .axisrow').count(),4);});
+          await run('keyboard select, previous and tabs',async()=>{
+            await open();
+            await page.waitForFunction(()=>document.activeElement===document.getElementById('qtext'),null,{timeout:3000});
+            assert.equal(await page.locator('#next').isDisabled(),true,'Q1 next must be disabled before selection');
+            await page.locator('#scale button').nth(3).focus();
+            assert.equal(await page.locator('#scale button').nth(3).evaluate(e=>e===document.activeElement),true,'Q1 focus before keyboard');
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('#scale button').nth(3).getAttribute('aria-pressed'),'true','Q1 selected after Enter');
+            await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+            assert.equal(await page.locator('#scale button').nth(3).evaluate(e=>e===document.activeElement),true,'Q1 focus after Enter and two frames');
+            await page.locator('#next').click();await page.locator('#prev').click();
+            assert.equal(await page.locator('#scale button').nth(3).getAttribute('aria-pressed'),'true','Q1 selection restored after back');
+            await answer('mid');
+            await page.waitForFunction(()=>document.activeElement===document.getElementById('typeName'),null,{timeout:3000});
+            await page.locator('#resultTabType').focus();await page.keyboard.press('ArrowRight');
+            assert.equal(await page.locator('#resultTabAxes').getAttribute('aria-selected'),'true','result tab selection');
+            assert.equal(await page.locator('#resultTabAxes').evaluate(e=>e===document.activeElement),true,'result tab focus');
+            assert.equal(await page.locator('#axes .axisrow').count(),4,'four axes rendered');
+          });
           for(const [w,h] of [[320,568],[390,844],[768,1024],[1280,800]])for(const zoom of [100,200])await run('question layout '+w+'x'+h+' '+zoom+'%',async()=>{await page.setViewportSize({width:w,height:h});await open();await page.evaluate(z=>document.documentElement.style.fontSize=z+'%',zoom);await page.waitForTimeout(100);assert.equal(await overflow(),false);assert.equal(await page.locator('#scale button').count(),7);await page.locator('#scale button').first().click();await page.locator('#next').click();assert.equal(await page.locator('#counter').innerText(),'2 / 30');});
           await run('no unexpected network or page errors',async()=>{assert.deepEqual(external,[]);assert.deepEqual(errors,[])});
           console.log(JSON.stringify({engine,passed:results.filter(x=>x.pass).length,total:results.length,results}));fs.writeFileSync('qa-result.json',JSON.stringify({engine,results},null,2));await browser.close();if(results.some(r=>!r.pass))process.exitCode=1;
