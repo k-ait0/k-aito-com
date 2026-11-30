@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'lab/analytics/app/index.html'),'utf8');
+const head='<meta name="description" content="K. Aito Analyticsの資産・生活費シミュレーター。合成データによる研究用試算。"><meta name="robots" content="noindex,nofollow">\n';
+const nav='<nav class="shell" aria-label="K. Aito サイト内移動"><a href="/">K. Aito HOME</a> / <a href="/money/">お金・税務</a> / Analytics</nav>\n';
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+assert.equal(html.split(head).length,2);assert.equal(html.split(nav).length,2);
+assert.equal(sha(html.replace(head,'').replace(nav,'')),'124acacdec401df400787172d5dbdb2b9eadefde1e91d2208e9c2768f0019c8e');
+const digest=x=>crypto.createHash('sha256').update(x).digest('base64');
+const script=html.match(/<script>([\s\S]*?)<\/script>/),style=html.match(/<style>([\s\S]*?)<\/style>/);
+assert.ok(script&&style);assert.ok(html.includes("script-src 'sha256-"+digest(script[1])+"'"));assert.ok(html.includes("style-src 'sha256-"+digest(style[1])+"'"));
+assert.ok(html.includes("connect-src 'none'"));assert.ok(html.includes("form-action 'none'"));
+assert.ok(!fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/lab/analytics/app/'));
+const money=fs.readFileSync(path.join(root,'money/index.html'),'utf8');assert.equal(money.split('href="/lab/analytics/app/"').length,2);
+console.log('PASS: pinned RC1 reversible metadata/navigation change, CSP, noindex, sitemap exclusion, single money-shelf entry');
