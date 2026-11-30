@@ -62,7 +62,24 @@ jobs:
           await page.locator('#a05-styleb-v15 img').evaluate(img=>img.decode());assert.equal(await page.locator('#a05-styleb-v15 img').evaluate(img=>img.naturalWidth>0),true);
           assert.equal(await overflow(),false);
           })}
-          await run('all midpoint withheld + Y/N remains card withheld',async()=>{await open();await answer('mid');assert.equal(await state(),'WITHHELD');assert.equal(await page.locator('#a05-styleb-v15 img').count(),0);await page.locator('#ynButton').click();await page.locator('#ynChoices button').first().focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#ynChoices button').first().evaluate(e=>e===document.activeElement),true);await page.locator('#ynNext').click();await page.locator('#ynChoices button').nth(1).click();await page.locator('#ynStop').click();assert.equal(await state(),'WITHHELD');});
+          await run('all midpoint withheld + Y/N remains card withheld',async()=>{
+            await open();await answer('mid');
+            assert.equal(await state(),'WITHHELD','midpoint card state');
+            assert.equal(await page.locator('#a05-styleb-v15 img').count(),0,'midpoint no image');
+            await page.waitForFunction(()=>document.activeElement===document.getElementById('typeName'),null,{timeout:3000});
+            await page.locator('#ynButton').click();
+            await page.waitForFunction(()=>document.activeElement===document.getElementById('ynHeading'),null,{timeout:3000});
+            await page.locator('#ynChoices button').first().focus();
+            assert.equal(await page.locator('#ynChoices button').first().evaluate(e=>e===document.activeElement),true,'YN focus before Enter');
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('#ynChoices button').first().getAttribute('aria-pressed'),'true','YN selection after Enter');
+            await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+            assert.equal(await page.locator('#ynChoices button').first().evaluate(e=>e===document.activeElement),true,'YN focus after Enter and two frames');
+            await page.locator('#ynNext').click();await page.locator('#ynChoices button').nth(1).click();
+            await page.locator('#ynStop').click();
+            assert.equal(await state(),'WITHHELD','YN provisional card state');
+            assert.equal(await page.locator('#a05-styleb-v15 img').count(),0,'YN provisional no image');
+          });
           await run('all skipped reasons distinct',async()=>{await open();await answer('skip');assert.equal(await state(),'WITHHELD');assert.match(await page.locator('#resultComplete').innerText(),/有効回答0問／判断できない15問／当てはまらない15問/);});
           await run('keyboard select, previous and tabs',async()=>{
             await open();
