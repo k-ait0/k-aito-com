@@ -1,0 +1,38 @@
+name: A05 RC isolated reconstruction
+on:
+  push:
+    branches:
+      - 'review/a05-styleb-v22-rc-build-20261201'
+    paths:
+      - '.github/workflows/a05-styleb-rc-isolated-reconstruction.yml'
+permissions:
+  contents: write
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reconstruct and verify fixed original
+        shell: bash
+        run: |
+          set -euo pipefail
+          python review-artifacts/a05-styleb-v22-rc/assemble.py "$RUNNER_TEMP/a05-rc.html"
+          test "$(git hash-object "$RUNNER_TEMP/a05-rc.html")" = 4f80c0737b36f7cb257965af02d7024cfceb7d89
+          test "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" = 170f373a9d9f4ca4bd0b0b14d6bf63555074a3dc
+          git checkout --detach 170f373a9d9f4ca4bd0b0b14d6bf63555074a3dc
+          path=preview/a05-styleb-v22-rc/index.html
+          test ! -e "$path"
+          mkdir -p "$(dirname "$path")"
+          cp "$RUNNER_TEMP/a05-rc.html" "$path"
+          git add -- "$path"
+          test "$(git diff --cached --name-only)" = "$path"
+          test "$(git rev-parse ":$path")" = 4f80c0737b36f7cb257965af02d7024cfceb7d89
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Prepare exact A05 Style B RC review candidate only"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$path"
+          test -z "$(git ls-remote origin refs/heads/review/a05-styleb-v22-rc-deploy-candidate)"
+          git push origin HEAD:refs/heads/review/a05-styleb-v22-rc-deploy-candidate
+          test "$(git ls-remote origin refs/heads/review/a05-styleb-v22-rc-deploy-candidate | cut -f1)" = "$(git rev-parse HEAD)"
+          test "$(git ls-remote origin refs/heads/gh-pages | cut -f1)" = 170f373a9d9f4ca4bd0b0b14d6bf63555074a3dc
