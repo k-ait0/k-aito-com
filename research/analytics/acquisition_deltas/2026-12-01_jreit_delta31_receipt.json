@@ -1,0 +1,116 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "sources": [
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2004102201_R_201112.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2004102201_R_201206.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou130312j.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou130410f.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou130710i.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.sompo-am.co.jp/fund/0912/uhall20150313.pdf",
+      "printed_page": 32,
+      "image_checked": false,
+      "blocker": "403 screenshot",
+      "role": "text-only"
+    },
+    {
+      "url": "https://www.japan-reit.com/file/report/pdf/1209.pdf",
+      "page_1_based": 1,
+      "image_checked": false,
+      "blocker": "403 screenshot",
+      "role": "text-only"
+    },
+    {
+      "url": "https://www.japan-reit.com/file/report/pdf/1210.pdf",
+      "page_1_based": 1,
+      "image_checked": false,
+      "blocker": "403 screenshot",
+      "role": "text-only"
+    },
+    {
+      "url": "https://www.japan-reit.com/file/report/pdf/1211.pdf",
+      "page_1_based": 1,
+      "image_checked": false,
+      "blocker": "403 screenshot",
+      "role": "text-only"
+    },
+    {
+      "url": "https://www.japan-reit.com/file/report/pdf/1212.pdf",
+      "page_1_based": 1,
+      "image_checked": false,
+      "blocker": "403 screenshot",
+      "role": "text-only"
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta31_17_reference.csv",
+      "rows": 17,
+      "bytes": 3055,
+      "sha256": "0fb10b9e6a1f38a5b87e3aa790db9c79e1530303d2bec29508d49174d14d4a6f"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_31_combined_182.csv",
+      "rows": 182,
+      "bytes": 28068,
+      "sha256": "7b2a5ab064081b63f052070f680ba8fdcb97a588dfa195a9646b22cceb390dce"
+    },
+    {
+      "name": "TSE_REIT_TR_delta31_16_text_only.csv",
+      "rows": 16,
+      "bytes": 2188,
+      "sha256": "83f0f16191e35b9b6b2c9e69eff244bb2b04788f2e731a888ff2d22fcb18afd0"
+    },
+    {
+      "name": "TSE_REIT_TR_delta31_QA.csv",
+      "rows": 10,
+      "bytes": 517,
+      "sha256": "96e8aec86e035ff4add0172379a69b2c9970781a241cf1efc915e9ad1daee767"
+    }
+  ],
+  "qa": {
+    "prior_sha_matched": true,
+    "image_pages": 5,
+    "image_confirmed_months": 17,
+    "prior_overlap_matches": 2,
+    "text_only_overlap_matches": 7,
+    "cross_report_matches": 1,
+    "new_vs_prior": 15,
+    "text_only_missing_unique": 9
+  },
+  "coverage": {
+    "physical_unique_levels": 182,
+    "physical_continuous": "2014-01..2026-10",
+    "months": 154,
+    "native_span_months": 284,
+    "physical_missing_native_span": 102,
+    "additional_contiguous_block": "2011-06..2012-05"
+  },
+  "limitations": "Nine new text-only months not integrated; 2013-04 and 2012-06..08 not yet captured. Original provider authentication and rights pending. No interpolation or development.",
+  "canonical": false,
+  "raw_values_published": false
+}
