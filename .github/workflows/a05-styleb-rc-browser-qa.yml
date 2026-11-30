@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -53,7 +53,7 @@ jobs:
           for(const [slot,name] of Object.entries(names)){
           await run('motif '+slot+' '+name,async()=>{
           const idx=Object.keys(names).indexOf(slot),colorIdx=idx%4;await open();
-          const counts=await answer('motif',{A:slot[0]==='S'?-1:1,B:slot[1]==='A'?-1:1,AStrong:slot[3]==='1',BStrong:slot[4]==='1',C:colorIdx<2?-1:1,D:colorIdx%2?-1:1});
+          const counts=await answer('motif',{A:slot[0]==='S'?-1:1,B:slot[1]==='A'?-1:1,AStrong:slot[3]==='1',BStrong:slot[4]==='1',C:colorIdx<2?-1:1,D:colorIdx%2?1:-1});
           assert.deepEqual(counts,{A:7,B:7,C:7,D:7,E:2});
           assert.equal(await state(),'RESEARCH_PREVIEW');
           assert.equal(await page.locator('#a05-styleb-v15 h3').textContent(),name);
