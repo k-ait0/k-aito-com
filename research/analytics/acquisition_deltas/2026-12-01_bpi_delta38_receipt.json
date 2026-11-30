@@ -1,0 +1,59 @@
+{
+  "schema": "KAITO_BPI_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "NOMURA_BPI_GENERAL",
+  "sources": [
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/stb/pdf/report_0907.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/stb/pdf/report_0908.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/stb/pdf/report_0901.pdf",
+      "page_1_based": 5,
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "NOMURA_BPI_delta38_1_reference.csv",
+      "rows": 1,
+      "bytes": 290,
+      "sha256": "2cc6a4b1ede273433c2f809645d672bc5d72386060075afa728b5ef9401e27b7"
+    },
+    {
+      "name": "NOMURA_BPI_delta34_38_combined_231.csv",
+      "rows": 231,
+      "bytes": 43488,
+      "sha256": "e3a4a1d9ea34601465936c11951c39780bd5baf603989ee5c6620ac8213c9c4d"
+    },
+    {
+      "name": "NOMURA_BPI_delta38_QA.csv",
+      "rows": 11,
+      "bytes": 1526,
+      "sha256": "01484db66f2ba6c85cce1f7b4853c0a21977131ed5577753382c79b87ce870d9"
+    }
+  ],
+  "qa": {
+    "prior_sha_matched": true,
+    "comparison_rows": 11,
+    "exact": 11,
+    "prior_integrated_unique_months": 7,
+    "prior_text_only_months_resolved": 1,
+    "net_new": 1
+  },
+  "coverage": {
+    "combined_unique": 231,
+    "contiguous": "2008-05..2026-10",
+    "months": 222,
+    "missing_within_contiguous": 0,
+    "earlier_sparse": 9
+  },
+  "limitations": "2008-04 and earlier monthly gaps unchanged. Older SMTB report URLs 0805,0802,0705,0812,0806 and Rakuten 200811/200812 report candidates inaccessible. Original provider raw bytes and rights not verified. No interpolation, canonical acceptance or development changes; raw values not pushed."
+}
