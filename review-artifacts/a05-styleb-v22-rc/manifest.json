@@ -1,0 +1,99 @@
+{
+  "version": "v2.2 RC",
+  "transport": "utf8-codepoint-slices",
+  "size": 6980380,
+  "sha256": "28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3",
+  "git_blob": "4f80c0737b36f7cb257965af02d7024cfceb7d89",
+  "parts": [
+    {
+      "name": "00.part",
+      "size": 400712,
+      "git_blob": "a351eedfd6f9dc4621e55898d59c03f6eaa78a19"
+    },
+    {
+      "name": "01.part",
+      "size": 400000,
+      "git_blob": "5b10e6f36f4ea0751146c239dcb5dcc717dce296"
+    },
+    {
+      "name": "02.part",
+      "size": 400000,
+      "git_blob": "cad25b0121093c5c13950dac1e7c10d8c590fd24"
+    },
+    {
+      "name": "03.part",
+      "size": 400000,
+      "git_blob": "97a6cc450ef54969172eba46d416fb3abeb9fc5e"
+    },
+    {
+      "name": "04.part",
+      "size": 400000,
+      "git_blob": "d7d5e43c902d9730950f721298fd79d13b74fbb0"
+    },
+    {
+      "name": "05.part",
+      "size": 400000,
+      "git_blob": "1fd8971dc41032c3d1b74b3c94e5ba4cea5dd297"
+    },
+    {
+      "name": "06.part",
+      "size": 400000,
+      "git_blob": "44a7264483788ba5868f8f713f2133932317cacc"
+    },
+    {
+      "name": "07.part",
+      "size": 400000,
+      "git_blob": "be5d12fd97f8f8e133fe516baa3f9d15fd97fbb7"
+    },
+    {
+      "name": "08.part",
+      "size": 400000,
+      "git_blob": "d4576df0d0101682ea58f8e0ec0016da3088a854"
+    },
+    {
+      "name": "09.part",
+      "size": 400000,
+      "git_blob": "f9f87ed7515c3f10685754466f9f304e689c59a5"
+    },
+    {
+      "name": "10.part",
+      "size": 400000,
+      "git_blob": "ea6d1f14f4c6273c897acbbaee99d06918323153"
+    },
+    {
+      "name": "11.part",
+      "size": 400000,
+      "git_blob": "b82eda490c872e921dac3e624c4016d45ac75228"
+    },
+    {
+      "name": "12.part",
+      "size": 400000,
+      "git_blob": "395dd6c1dc1317e1ec21f351b8d943d3b655fc7a"
+    },
+    {
+      "name": "13.part",
+      "size": 400000,
+      "git_blob": "510c2f802ccd3c0df1b8783655ae9a909b0cb0fa"
+    },
+    {
+      "name": "14.part",
+      "size": 400000,
+      "git_blob": "5b831e010ce20433b31c0db21acb94a8b203d7a2"
+    },
+    {
+      "name": "15.part",
+      "size": 400000,
+      "git_blob": "956b50f8d89a63a61566d65a4dba412970514c05"
+    },
+    {
+      "name": "16.part",
+      "size": 400000,
+      "git_blob": "1a9c22476277aa5242c7a90b2f3d3334215305aa"
+    },
+    {
+      "name": "17.part",
+      "size": 179668,
+      "git_blob": "d8031ac59c6c720be98233239cc5506a85c95b43"
+    }
+  ]
+}
