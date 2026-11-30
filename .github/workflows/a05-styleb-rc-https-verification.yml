@@ -1,0 +1,57 @@
+name: A05 RC live HTTPS verification
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-rc-https-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ad04d795128bfd23c52fc9337397b103a04b6638
+      - name: Verify published HTML and three preserved previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://k-ait0.github.io/k-aito-com/preview
+          tmp=$(mktemp -d)
+          expected=28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3
+          for attempt in $(seq 1 15); do
+            status=$(curl --silent --show-error --max-time 25 --proto '=https' -H 'Cache-Control: no-cache' -D "$tmp/headers" -o "$tmp/rc" -w '%{http_code}' "$base/a05-styleb-v22-rc/?qa=ad04d795-$attempt") || status=000
+            if [ "$status" = 200 ] && [ "$(sha256sum "$tmp/rc" | cut -d' ' -f1)" = "$expected" ]; then break; fi
+            echo "attempt $attempt: HTTP $status or hash mismatch"
+            sleep 8
+          done
+          test "$status" = 200
+          test "$(sha256sum "$tmp/rc" | cut -d' ' -f1)" = "$expected"
+          test "$(wc -c < "$tmp/rc" | tr -d ' ')" = 6980380
+          grep -qi '^content-type: text/html' "$tmp/headers"
+          cmp "$tmp/rc" preview/a05-styleb-v22-rc/index.html
+          echo "PASS RC: HTTPS 200, text/html, 6980380 bytes, SHA256 $expected"
+          python - "$tmp/rc" <<'PY'
+          from html.parser import HTMLParser
+          import sys
+          class Meta(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.meta={}
+              def handle_starttag(self, tag, attrs):
+                  if tag=='meta':
+                      d=dict(attrs); self.meta[d.get('name',d.get('http-equiv','')).lower()]=d.get('content','')
+          p=Meta(); p.feed(open(sys.argv[1],encoding='utf8').read())
+          assert 'noindex' in p.meta['robots'] and 'nofollow' in p.meta['robots']
+          assert "connect-src 'none'" in p.meta['content-security-policy']
+          print('PASS HTML robots noindex/nofollow and CSP connect-src none')
+          PY
+          for entry in 'a05-analytics-d265 c6e02f7e120ac1011de0b54f988daf2da8f0bf5e' 'a05-d276-acceptance 0cec74a01f9ba086db02f1787725ea4675be92b2' 'a05-yn-v22-a11y 13b29976038c7a805410c1bd2c2fbfd14d0c2fcc'; do
+            read -r name blob <<< "$entry"
+            code=$(curl --silent --show-error --max-time 30 --proto '=https' -H 'Cache-Control: no-cache' -D "$tmp/$name.headers" -o "$tmp/$name" -w '%{http_code}' "$base/$name/?qa=ad04d795")
+            test "$code" = 200
+            grep -qi '^content-type: text/html' "$tmp/$name.headers"
+            test "$(git hash-object "$tmp/$name")" = "$blob"
+            cmp "$tmp/$name" "preview/$name/index.html"
+            echo "PASS preserved $name: HTTPS 200, text/html, Git blob $blob"
+          done
