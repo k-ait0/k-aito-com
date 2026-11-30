@@ -1,0 +1,119 @@
+{
+  "schema": "KAITO_FOREIGN_BOND_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/897878/000095010310003610/dp20200_424b5.htm",
+      "lines": "1614-1637",
+      "role": "actual US aggregate index closing levels, not backtested ETN"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/869365/000095013404015026/f02384e497.txt",
+      "lines": "4433-4471",
+      "role": "US aggregate and short government/credit annual reported returns"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312511107952/d485bpos.htm",
+      "year": 2010,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312512328961/d380263d497k.htm",
+      "year": 2011,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312513190712/d504642d497k.htm",
+      "year": 2012,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312514173124/d690533d497k.htm",
+      "year": 2013,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312515196978/R10.htm",
+      "year": 2014,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312516589953/R10.htm",
+      "year": 2015,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312517170099/R18.htm",
+      "year": 2016,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312518160275/R18.htm",
+      "year": 2017,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312519057749/d678740dncsr.htm",
+      "year": 2018,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312520142389/R24.htm",
+      "year": 2019,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1474103/000119312521054200/d63688dncsr.htm",
+      "year": 2020,
+      "role": "WGBI ex-US unhedged benchmark annual return"
+    }
+  ],
+  "files": [
+    {
+      "name": "Foreign_Bond_delta39_59_reference.csv",
+      "rows": 59,
+      "bytes": 13440,
+      "sha256": "e88879196d4dddb09fb4f141d46808a682f2bd8f590d937cb079b00d233796d9"
+    },
+    {
+      "name": "Foreign_Bond_delta39_QA.csv",
+      "rows": 17,
+      "bytes": 3638,
+      "sha256": "d32b22154f403854c339241c7b3033277c75038df58be86115efe160751b67cb"
+    }
+  ],
+  "coverage": {
+    "wgbi_exus_annual": "2010..2020",
+    "wgbi_exus_rows": 11,
+    "wgbi_exus_prior_years": [
+      2018,
+      2019,
+      2020
+    ],
+    "us_agg_levels": 20,
+    "us_agg_annual_returns": 14,
+    "us_short_gov_credit_annual_returns": 14,
+    "new_monthly_continuous_series": 0
+  },
+  "qa": {
+    "unique_keys": 59,
+    "duplicate_keys": 0,
+    "comparisons": 17,
+    "passes_0_01_pp": 15,
+    "wgbi_compound_passes": 6,
+    "us_agg_passes": 9,
+    "us_agg_conflicts": [
+      {
+        "year": 1998,
+        "abs_diff_pp": 0.0168269
+      },
+      {
+        "year": 2001,
+        "abs_diff_pp": 0.58563674
+      }
+    ],
+    "conflicting_reported_returns_flagged": true
+  },
+  "limitations": "All data from SEC filed HTML/text tables, not provider originals. WGBI ex-US country eligibility not equivalent to strictly developed-only; 2018-2020 previously recorded in delta18, not net new. US aggregate sparse levels and annual returns not merged into other benchmark data. 1998 and 2001 inconsistent across two filings; no correction or adoption. Short government/credit 1-5 years not cash. No graph extraction, interpolation, original source rights clearance or canonical acceptance. Raw numeric data not pushed; no development changes."
+}
