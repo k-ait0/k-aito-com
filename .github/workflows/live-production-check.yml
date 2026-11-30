@@ -14,7 +14,7 @@ concurrency:
 jobs:
   compare-production:
     # Manual release gate; real production checks are retained.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Check out expected revision
