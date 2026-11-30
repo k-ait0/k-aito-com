@@ -1,0 +1,131 @@
+{
+  "schema": "KAITO_BPI_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "sources": [
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1204.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1207.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1210.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1301.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1304.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1307.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1310.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1401.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.smtb.jp/-/media/tb/business/pension/news/monthly/pdf/report_1403.pdf",
+      "page_1_based": 17,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2001060101_R_201205.pdf",
+      "page_1_based": 15,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/1999121402_R_201203.pdf",
+      "page_1_based": 2,
+      "image_checked": true,
+      "role": "comparison"
+    },
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/1999121402_R_201303.pdf",
+      "page_1_based": 2,
+      "image_checked": true,
+      "role": "comparison"
+    },
+    {
+      "url": "https://www.nfrc.co.jp/SMI/QR/index/BPI/NOMURA_BPI_M_J.html",
+      "role": "provider October 2026"
+    },
+    {
+      "url": "https://www.nfrc.co.jp/SMI/QR/index/BPI/NOMURA_BPI_M_E.html",
+      "role": "provider October 2026"
+    }
+  ],
+  "files": [
+    {
+      "name": "NOMURA_BPI_delta36_33_reference.csv",
+      "rows": 33,
+      "bytes": 6829,
+      "sha256": "9b269e02f440cb743db744ed8656de157350551fc5648e9282d7dc134b00f374"
+    },
+    {
+      "name": "NOMURA_BPI_delta34_36_combined_211.csv",
+      "rows": 211,
+      "bytes": 39774,
+      "sha256": "1fdd51b090d7fc52be8176427cebf84537fda6eaf25e41014db9016d4e41107e"
+    },
+    {
+      "name": "SMTB_delta36_78_other_reference.csv",
+      "rows": 78,
+      "bytes": 16365,
+      "sha256": "0d8b3e1a7507e1ca2c1fe6b8b47cd1c847a7f25ef70dac5464ca3f09647ad90e"
+    },
+    {
+      "name": "NOMURA_BPI_delta36_QA.csv",
+      "rows": 28,
+      "bytes": 4061,
+      "sha256": "d316f9a679fcea24d8be7cd264fb50e50a3eea2b2944f38ed1619232702a1c41"
+    }
+  ],
+  "coverage": {
+    "BPI_combined_unique": 211,
+    "BPI_contiguous": "2009-06..2026-10",
+    "BPI_contiguous_months": 209,
+    "BPI_contiguous_missing": 0,
+    "BPI_sparse": [
+      "2006-06",
+      "2008-06"
+    ],
+    "gap_closed": "2011-07..2014-02",
+    "gap_months": 32,
+    "other_series": [
+      "SMTB_CITI_WGBI_EX_JAPAN_JPY",
+      "TOPIX_TR",
+      "MSCI_KOKUSAI_GROSS_JPY"
+    ],
+    "other_each_months": 26,
+    "other_period": "2012-01..2014-02"
+  },
+  "qa": {
+    "prior_sha_matched": true,
+    "comparisons": 28,
+    "exact": 20,
+    "tolerance_pass": 8,
+    "max_abs_index_points": 0.005,
+    "duplicate_months": 0
+  },
+  "limitations": "SMTB reported two-decimal levels, timing caveat in some reports. WGBI ex-Japan not ex-US, hedge convention not explicit in tables; not merged with previous-day fund benchmark. Kokusai not ACWI; other series not checked against all prior files. October 2026 previously catalogued, not net-new vs entire inventory. Original bytes and rights not cleared. No canonical acceptance or raw values pushed; no development changes."
+}
