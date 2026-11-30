@@ -1,0 +1,83 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201706.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201707.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201709.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201711.pdf",
+      "page_1_based": 3,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201801.pdf",
+      "page_1_based": 4,
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta28_9_reference.csv",
+      "rows": 9,
+      "bytes": 1425,
+      "sha256": "c473a4accb137097cb6766fdb28be3585248100f8dd62a2251a40599be384629"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_28_combined_130.csv",
+      "rows": 130,
+      "bytes": 19696,
+      "sha256": "0f952af318da3883194410c185fc6729e3b190f898a05c5af9915cebd03bb827"
+    },
+    {
+      "name": "TSE_REIT_TR_delta28_2016_text_only_2.csv",
+      "rows": 2,
+      "bytes": 342,
+      "sha256": "291e0f6a91b7d3a190b6faa11961617febb0a980e462f409479fc63e07c46005",
+      "classification": "TEXT_ONLY_REFERENCE_UNVERIFIED"
+    }
+  ],
+  "qa": {
+    "prior_121_sha256_match": true,
+    "image_checked_pages": 5,
+    "image_confirmed_unique_months": 9,
+    "may2017_cross_report_equal": true,
+    "new_vs_prior": 9,
+    "legacy_march2016_matches_existing": true,
+    "legacy_feb2016_not_merged": true
+  },
+  "coverage": {
+    "physical_unique_levels": 130,
+    "physical_continuous": "2017-03..2026-10",
+    "months": 116,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_missing_native_span": 154
+  },
+  "blockers": [
+    "ARES public monthly archive starts June 2017; six guessed 2016/early 2017 PDF paths inaccessible.",
+    "Old J-REIT REPORT 201603_69 and 201604_70 text available but page screenshots redirect to maintenance; separate two-row candidate.",
+    "ARES Databook https://www.ares.or.jp/action/jreit/xls/ares_jreit_databook_20261031.xlsx web reader unsupported XLSX, container DNS failure."
+  ],
+  "limitations": "No 2016 level newly accepted into merged file; no 2017 January/February verified. No independent provider original, rights or canonical approval. No interpolation.",
+  "storage": "conversation files; raw values not pushed",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
