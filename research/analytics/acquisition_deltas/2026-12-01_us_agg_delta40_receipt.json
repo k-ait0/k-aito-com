@@ -1,0 +1,60 @@
+{
+  "schema": "KAITO_US_AGG_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "BLOOMBERG_US_AGGREGATE_TR",
+  "currency": "USD",
+  "measure": "published monthly total return percent rounded 2dp",
+  "sources": [
+    {
+      "url": "https://d3ujfs5r87j2s7.cloudfront.net/pdfs/2019/US_Aggregate_Bond.pdf",
+      "page_1_based": 4,
+      "image_checked": true,
+      "period": "2007-01..2017-01",
+      "rows": 121,
+      "classification": "provider factsheet hosted by third party"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/831114/000139834423017190/fp0084988-1_485bposixbrl.htm",
+      "location": "Appendix A-2",
+      "period": "2013-01..2023-06",
+      "rows": 126,
+      "classification": "SEC filed benchmark table"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/831114/000139834425020131/fp0095998-1_485apos.htm",
+      "location": "Appendix A-2",
+      "role": "same table reprinted; no later monthly extension"
+    }
+  ],
+  "files": [
+    {
+      "name": "US_AGG_delta40_198_monthly_returns.csv",
+      "rows": 198,
+      "bytes": 35469,
+      "sha256": "2af5b7e0ce43bf2e8b7385d591369c6613ed720fc5e0bf3c33aa30b4da140710"
+    },
+    {
+      "name": "US_AGG_delta40_QA.csv",
+      "rows": 69,
+      "bytes": 3800,
+      "sha256": "67d362c4c49f3e2a26a12ad29b7a9d88b2ebb0a95f7ae78517e430aa8d4430f8"
+    }
+  ],
+  "coverage": {
+    "unique_months": 198,
+    "contiguous": "2007-01..2023-06",
+    "missing_within": 0,
+    "duplicate_keys": 0
+  },
+  "qa": {
+    "monthly_overlap_exact": 49,
+    "monthly_overlap_checks": 49,
+    "annual_checks": 20,
+    "annual_rounding_consistent": 19,
+    "annual_conflicts": 1,
+    "rounding_method": "compound intervals from each published month +/- 0.005 pp and annual +/- 0.005 pp",
+    "conflict": "2015 factsheet annual 1.14% disagrees with identical monthly values in both tables; compound 0.57176764%, SEC annual 0.55% rounding-consistent; retain monthly reference values, do not adopt conflicting annual figure"
+  },
+  "limitations": "198 captured observations not asserted net new against all earlier candidate files. No index-level conversion or splice with GEM, Merrill Lynch, Nasdaq or ETF proxies. Earlier than 2007 and later than June 2023 not captured in this file. Original provider file bytes and usage rights not authenticated; no canonical approval or raw values pushed; no development changes."
+}
