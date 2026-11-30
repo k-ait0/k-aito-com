@@ -1,0 +1,84 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/400030/R2400030_20150106.pdf",
+      "pages_1_based": [
+        2,
+        12
+      ],
+      "image_checked": true,
+      "period": "2014-01..2014-12"
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/140385/R2140385_20151015.pdf",
+      "pages_1_based": [
+        3,
+        16
+      ],
+      "image_checked": true,
+      "period": "2014-10..2015-09"
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/news/pdf/201211071.pdf",
+      "page_1_based": 4,
+      "image_checked": true,
+      "periods": [
+        "2009-09",
+        "2012-09"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta30_23_reference.csv",
+      "rows": 23,
+      "bytes": 3643,
+      "sha256": "f54f73df92c68a3e0256872aae5660a79e40c73281ec328a84cde5cba14fea11"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_30_combined_167.csv",
+      "rows": 167,
+      "bytes": 25449,
+      "sha256": "1fd7599a88ea2bcda65b12ca2b928776ca74567f9c4932a247c325934c87d8d4"
+    },
+    {
+      "name": "TSE_REIT_TR_delta30_QA.csv",
+      "rows": 23,
+      "bytes": 1361,
+      "sha256": "a3f716b96f3e139ccc83bf0835a2233a69ca876a2100a1c7d657dffcbf49db40"
+    }
+  ],
+  "qa": {
+    "prior_146_sha256_match": true,
+    "prior_overlap": [
+      "2014-03",
+      "2015-03"
+    ],
+    "prior_overlap_matches": 2,
+    "same_report_table_matches": 18,
+    "other_nomura_report_matches": 3,
+    "all_comparison_rows": 23,
+    "all_exact_matches": 23,
+    "independent_provider_authentication": false
+  },
+  "coverage": {
+    "new_vs_prior": 21,
+    "physical_unique_levels": 167,
+    "physical_continuous": "2014-01..2026-10",
+    "months": 154,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_missing_native_span": 117
+  },
+  "limitations": "All source table values inspected on PDF page images. Same publisher report comparisons do not prove independent index-provider authentication. Earlier Nomura 2012–2014 report URLs inaccessible; older Tokyu reports examined did not match the exact dividend-inclusive search text, no extraction. No interpolation, no raw provider byte authentication or rights clearance; not canonical.",
+  "storage": "conversation files; raw values not pushed",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
