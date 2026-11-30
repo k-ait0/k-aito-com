@@ -1,0 +1,168 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201803.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2018-01",
+        "2018-02"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201805.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2018-03",
+        "2018-04"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201807.pdf",
+      "page_1_based": 7,
+      "periods": [
+        "2018-05",
+        "2018-06"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201809.pdf",
+      "page_1_based": 5,
+      "periods": [
+        "2018-07",
+        "2018-08"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201811.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2018-09",
+        "2018-10"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201901.pdf",
+      "page_1_based": 6,
+      "periods": [
+        "2018-11",
+        "2018-12"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201903.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2019-01",
+        "2019-02"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201905.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2019-03",
+        "2019-04"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201907.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2019-05",
+        "2019-06"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201909.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2019-07",
+        "2019-08"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_201911.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2019-09",
+        "2019-10"
+      ],
+      "image_checked": true
+    },
+    {
+      "url": "https://www.ares.or.jp/action/monthly/pdf/ares_monthly_report_202001.pdf",
+      "page_1_based": 4,
+      "periods": [
+        "2019-11",
+        "2019-12"
+      ],
+      "image_checked": true
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta27_24_reference.csv",
+      "rows": 24,
+      "bytes": 3660,
+      "sha256": "b50be7a74c30048617fd157eeeaef3f4c20be70e5a0314c5026aac8f9fefa7bc"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_27_combined_121.csv",
+      "rows": 121,
+      "bytes": 18355,
+      "sha256": "91c7e445321d5aea2728d36bb31d3e691e2d6f7380cc9a804a870a4095a1d299"
+    },
+    {
+      "name": "TSE_REIT_TR_delta27_QA.csv",
+      "rows": 7,
+      "bytes": 358,
+      "sha256": "35bf534944780022a1f78b8e07269b5a1931a2d247df75f68554586b557830a3"
+    }
+  ],
+  "qa": {
+    "previous_combined_sha256_matched": true,
+    "source_page_images_checked": 12,
+    "table_values_image_text_match": 24,
+    "overlap_months": [
+      "2018-03",
+      "2019-03"
+    ],
+    "exact_matches": 2,
+    "conflicts": 0,
+    "new_months_relative_to_previous_combined": 22,
+    "unique_merged_months": 121,
+    "monthly_return_sample_checks": 7,
+    "pass_0_01_pp": 7,
+    "max_abs_diff_pp": 0.00484117,
+    "source_internal_discrepancy": "201905 report page 4 table 3822.76, page 5 narrative 3882.76. Table value retained; implied monthly return -0.73589364% agrees with narrative reported -0.74%."
+  },
+  "coverage": {
+    "physical_continuous": "2018-01..2026-10",
+    "months": 106,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_unique_levels": 121,
+    "physical_missing_native_span": 163
+  },
+  "limitations": "Seven sampled monthly return checks only. Original JPX raw bytes and usage rights pending; no interpolation or canonical acceptance; no US REIT changes.",
+  "storage": "conversation attachments; raw values not pushed",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
