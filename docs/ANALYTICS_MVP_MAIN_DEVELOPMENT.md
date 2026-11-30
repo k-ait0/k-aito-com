@@ -65,3 +65,9 @@ A07/A08の統合自動検査およびA09のローカルHTTP検査は合格。認
 - 所有者確認パッケージ: https://github.com/k-ait0/k-aito-com/actions/runs/46463327844/artifacts/15400195478 （HTML、README、任意ローカルサーバー、SHA256SUMS）。
 - 追加検査証跡: https://github.com/k-ait0/k-aito-com/actions/runs/46463108547/artifacts/15399582075
 - A09ローカル認証付き確認環境は完成。遠隔認証付きホスティング・本番配置は未実施。A10は所有者の実機確認/承認待ち。追加の監査や本体開発を無目的に繰り返さず、受入指摘に限定して修正する。実市場版は別工程。
+
+## 2026-12-01 A09 遠隔ステージング配備準備
+- Railwayの既存サービスとは分離する。専用Dockerfile deploy/analytics-preview/Dockerfile、入口 scripts/serve-analytics-mvp-remote.cjs、配置手順 deploy/analytics-preview/README.md を追加。
+- RC1固定SHA・非root・認証秘密未設定時起動拒否・HTTPS転送ヘッダー要求・未認証/誤認証401・認証成功200とSHA一致・想定外パス404・POST405を実コンテナで検証。CI 46466791766 success: https://github.com/k-ait0/k-aito-com/actions/runs/46466791766
+- CIはローカルのプロキシ模擬検査であり実際のRailway TLS/公開URL検査ではない。新規サービス・ドメイン・課金・実データ配置なし。実配備は費用承認後、秘密値は所有者が設定し、遠隔HTTPS・認証・停止手順を確認する。
+- A09遠隔配備準備完了、実配備待ち。A10所有者実機承認待ち。RC1本体と既存Coreの変更なし。実データ版は別工程。
