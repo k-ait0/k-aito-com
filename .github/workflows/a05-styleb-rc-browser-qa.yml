@@ -1,0 +1,78 @@
+name: A05 Style B RC browser QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-rc-browser-qa.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact HTML browser verification
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          cat > qa-a05-rc.cjs <<'JS'
+          const { chromium, webkit } = require('playwright');
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const html=fs.readFileSync('preview/a05-styleb-v22-rc/index.html');
+          assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3');
+          const names={'SA-11':'北極星','SA-10':'霊峰','SA-01':'港','SA-00':'月','SC-11':'世界樹','SC-10':'大海','SC-01':'虹','SC-00':'星座','CA-11':'ペガサス','CA-10':'フェニックス','CA-01':'九尾狐','CA-00':'ケット・シー','CC-11':'双龍','CC-10':'鴉天狗','CC-01':'鯨の群れ','CC-00':'カーバンクル'};
+          (async()=>{
+          const engine=process.env.ENGINE;const browser=await ({chromium,webkit}[engine]).launch();
+          const results=[];const errors=[];const external=[];
+          const context=await browser.newContext({viewport:{width:390,height:844}});
+          await context.route('**/*',r=>{if(r.request().url()==='https://qa.invalid/index.html')return r.fulfill({contentType:'text/html; charset=utf-8',body:html});external.push(r.request().url());return r.abort()});
+          const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+          const open=async()=>{await page.goto('https://qa.invalid/index.html');await page.locator('#start').click()};
+          const run=async(name,fn)=>{try{await fn();results.push({name,pass:true});console.log('PASS '+name)}catch(e){results.push({name,pass:false,error:e.message});console.log('FAIL '+name+' '+e.message)}};
+          const answer=async(mode,opts={})=>page.evaluate(({mode,opts})=>{
+          const el=id=>document.getElementById(id), counts={A:0,B:0,C:0,D:0,E:0};for(let i=0;i<30;i++){
+          if(el('counter').textContent!==String(i+1)+' / 30')throw Error('counter '+i);
+          const axis=el('axisLabel').textContent[0];const a='ABCD'.includes(axis)?axis:'E';const n=++counts[a];
+          if(mode==='skip'){el(i%2?'skipNA':'skipUnknown').click();continue}
+          let v=4;if(mode==='motif'){const sign=opts[a]||1;const strong=opts[a+'Strong']!==false;v=strong?(sign<0?1:7):n<=4?(sign<0?2:6):4;}
+          el('scale').querySelector('[data-value="'+v+'"]').click();el('next').click();
+          }return counts},{mode,opts});
+          const state=()=>page.locator('#a05-styleb-v15').getAttribute('data-state');
+          const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+          for(const [slot,name] of Object.entries(names)){
+          await run('motif '+slot+' '+name,async()=>{
+          const idx=Object.keys(names).indexOf(slot),colorIdx=idx%4;await open();
+          const counts=await answer('motif',{A:slot[0]==='S'?-1:1,B:slot[1]==='A'?-1:1,AStrong:slot[3]==='1',BStrong:slot[4]==='1',C:colorIdx<2?-1:1,D:colorIdx%2?-1:1});
+          assert.deepEqual(counts,{A:7,B:7,C:7,D:7,E:2});
+          assert.equal(await state(),'RESEARCH_PREVIEW');
+          assert.equal(await page.locator('#a05-styleb-v15 h3').textContent(),name);
+          assert.match(await page.locator('#a05-styleb-v15').innerText(),new RegExp('RGBY '+['R','B','Y','G'][colorIdx]));
+          assert.match(await page.locator('#a05-styleb-v15').innerText(),/E軸：装飾なし/);
+          await page.locator('#a05-styleb-v15 img').evaluate(img=>img.decode());assert.equal(await page.locator('#a05-styleb-v15 img').evaluate(img=>img.naturalWidth>0),true);
+          assert.equal(await overflow(),false);
+          })}
+          await run('all midpoint withheld + Y/N remains card withheld',async()=>{await open();await answer('mid');assert.equal(await state(),'WITHHELD');assert.equal(await page.locator('#a05-styleb-v15 img').count(),0);await page.locator('#ynButton').click();await page.locator('#ynChoices button').first().focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#ynChoices button').first().evaluate(e=>e===document.activeElement),true);await page.locator('#ynNext').click();await page.locator('#ynChoices button').nth(1).click();await page.locator('#ynStop').click();assert.equal(await state(),'WITHHELD');});
+          await run('all skipped reasons distinct',async()=>{await open();await answer('skip');assert.equal(await state(),'WITHHELD');assert.match(await page.locator('#resultComplete').innerText(),/有効回答0問／判断できない15問／当てはまらない15問/);});
+          await run('keyboard select, previous and tabs',async()=>{await open();assert.equal(await page.locator('#next').isDisabled(),true);await page.locator('#scale button').nth(3).focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#scale button').nth(3).evaluate(e=>e===document.activeElement),true);await page.locator('#next').click();await page.locator('#prev').click();assert.equal(await page.locator('#scale button').nth(3).getAttribute('aria-pressed'),'true');await answer('mid');await page.locator('#resultTabType').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#resultTabAxes').getAttribute('aria-selected'),'true');assert.equal(await page.locator('#axes .axisrow').count(),4);});
+          for(const [w,h] of [[320,568],[390,844],[768,1024],[1280,800]])for(const zoom of [100,200])await run('question layout '+w+'x'+h+' '+zoom+'%',async()=>{await page.setViewportSize({width:w,height:h});await open();await page.evaluate(z=>document.documentElement.style.fontSize=z+'%',zoom);await page.waitForTimeout(100);assert.equal(await overflow(),false);assert.equal(await page.locator('#scale button').count(),7);await page.locator('#scale button').first().click();await page.locator('#next').click();assert.equal(await page.locator('#counter').innerText(),'2 / 30');});
+          await run('no unexpected network or page errors',async()=>{assert.deepEqual(external,[]);assert.deepEqual(errors,[])});
+          console.log(JSON.stringify({engine,passed:results.filter(x=>x.pass).length,total:results.length,results}));fs.writeFileSync('qa-result.json',JSON.stringify({engine,results},null,2));await browser.close();if(results.some(r=>!r.pass))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node qa-a05-rc.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a05-rc-qa-${{ matrix.engine }}
+          path: qa-result.json
