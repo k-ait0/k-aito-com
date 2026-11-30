@@ -52,7 +52,7 @@ if(monoPages.length){
     throw Error("MONO BASE image inventory incomplete");
   resources.push("/mono-base/site.css","/mono-base/cad-viewer.html",...assets);
 }
-const betaPages=["/tools/want-roulette/"];
+const betaPages=["/tools/want-roulette/","/lab/analytics/app/"];
 const digest=body=>crypto.createHash("sha256").update(body).digest("hex");
 const local=route=>fs.readFileSync(path.join(root,route.endsWith("/")?publicRouteToFile(route):route.replace(/^\//,"")));
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
