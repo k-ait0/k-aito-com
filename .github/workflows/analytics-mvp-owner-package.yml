@@ -1,0 +1,40 @@
+name: Analytics RC1 owner acceptance package
+on:
+  push:
+    branches: [analytics-mvp-main-development-20261130]
+    paths:
+      - '.github/workflows/analytics-mvp-owner-package.yml'
+      - 'scripts/serve-analytics-mvp-private.cjs'
+      - 'scripts/test-mvp-private-server.cjs'
+      - 'docs/ANALYTICS_MVP_RC1_OWNER_README.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  owner-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate exact RC1 and verify local authentication
+        run: |
+          set -euo pipefail
+          node scripts/build-analytics-mvp.cjs
+          echo '124acacdec401df400787172d5dbdb2b9eadefde1e91d2208e9c2768f0019c8e  research/analytics/K_Aito_Analytics_App.html' | sha256sum -c -
+          node --test scripts/test-mvp-private-server.cjs
+          mkdir -p owner-package
+          cp research/analytics/K_Aito_Analytics_App.html owner-package/
+          cp scripts/serve-analytics-mvp-private.cjs owner-package/
+          cp docs/ANALYTICS_MVP_RC1_OWNER_README.md owner-package/README.md
+          (cd owner-package && sha256sum K_Aito_Analytics_App.html serve-analytics-mvp-private.cjs README.md > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: K_Aito_Analytics_RC1_Owner_Acceptance
+          path: owner-package/
+          retention-days: 14
+          if-no-files-found: error
