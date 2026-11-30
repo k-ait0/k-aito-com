@@ -12,8 +12,11 @@ const server=http.createServer((req,res)=>{
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
 });
 (async()=>{
- await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
- const origin='http://127.0.0.1:'+server.address().port;
+ const external=process.env.KAITO_BASE_URL?.replace(/\/$/,'');
+ if(external&&external!=='https://k-aito.com')throw Error('Unexpected production origin');
+ if(!external)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin=external||'http://127.0.0.1:'+server.address().port;
+ console.log('Analytics browser QA target:',origin);
  const browser=await chromium.launch({headless:true});const checks=[];
  try{
   for(const width of [320,375,390,1280]){
@@ -43,5 +46,5 @@ const server=http.createServer((req,res)=>{
    await context.close();
   }
   fs.mkdirSync(path.join(root,'analytics-site-qa'),{recursive:true});fs.writeFileSync(path.join(root,'analytics-site-qa','results.json'),JSON.stringify(checks,null,2)+'\n');console.log(JSON.stringify(checks));
- }finally{await browser.close();server.close();}
+ }finally{await browser.close();if(!external)server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
