@@ -1,0 +1,77 @@
+name: A05 Style B isolated Apache readiness
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-v22-apache-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 38390ed88ea95d00b928cd30c52f596cec501564
+      - name: Test actual Apache headers and isolated route
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=projects/kidp/life-design-lab/a05-styleb-v22
+          expected=28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3
+          test "$(sha256sum "$prefix/index.html" | cut -d' ' -f1)" = "$expected"
+          tmp=$(mktemp -d)
+          mkdir -p "$tmp/site/projects/kidp/life-design-lab"
+          cp -a "$prefix" "$tmp/site/$prefix"
+          cp -a projects/kidp/life-design-lab/a05 "$tmp/site/projects/kidp/life-design-lab/"
+          printf '<!doctype html><title>control</title>' > "$tmp/site/index.html"
+          chmod -R a+rX "$tmp/site"
+          docker pull httpd:2.4
+          docker run --rm --entrypoint cat httpd:2.4 /usr/local/apache2/conf/httpd.conf > "$tmp/httpd.conf"
+          sed -i 's/^#LoadModule headers_module /LoadModule headers_module /' "$tmp/httpd.conf"
+          printf '\n<Directory "/usr/local/apache2/htdocs">\nAllowOverride FileInfo\n</Directory>\nServerName localhost\n' >> "$tmp/httpd.conf"
+          docker run -d --name a05-apache-qa -p 127.0.0.1:8080:80 -v "$tmp/site:/usr/local/apache2/htdocs:ro" -v "$tmp/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro" httpd:2.4
+          trap 'docker logs a05-apache-qa; docker rm -f a05-apache-qa >/dev/null' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          docker exec a05-apache-qa httpd -t
+          status=$(curl -sS -D "$tmp/headers" -o "$tmp/body" -w '%{http_code}' "http://127.0.0.1:8080/$prefix/")
+          test "$status" = 200
+          cmp "$tmp/body" "$prefix/index.html"
+          python - "$tmp/headers" <<'PY'
+          import sys
+          from email.parser import Parser
+          lines=open(sys.argv[1]).read().splitlines()
+          h=Parser().parsestr('\n'.join(lines[1:]))
+          expected={'X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Cache-Control':'no-store'}
+          for k,v in expected.items():
+              assert h.get_all(k)==[v],(k,h.get_all(k))
+              print('PASS',k,v)
+          assert h['Content-Type'].lower().startswith('text/html')
+          csp=h.get_all('Content-Security-Policy')
+          assert len(csp)==1
+          d={part.strip().split()[0]:part.strip().split()[1:] for part in csp[0].split(';') if part.strip()}
+          assert d=={'default-src':["'none'"],'script-src':["'unsafe-inline'"],'style-src':["'unsafe-inline'"],'img-src':['data:'],'connect-src':["'none'"],'base-uri':["'none'"],'form-action':["'none'"],'object-src':["'none'"],'frame-ancestors':["'none'"],'worker-src':["'none'"]}
+          print('PASS exact CSP directive contract and text/html')
+          PY
+          curl -fsS -D "$tmp/control.headers" -o /dev/null http://127.0.0.1:8080/
+          ! grep -qi '^X-Robots-Tag:' "$tmp/control.headers"
+          ! grep -qi '^Content-Security-Policy:' "$tmp/control.headers"
+          curl -fsS -o "$tmp/old" http://127.0.0.1:8080/projects/kidp/life-design-lab/a05/
+          cmp "$tmp/old" projects/kidp/life-design-lab/a05/index.html
+          echo 'PASS exact RC bytes, sibling A05 unchanged, headers scoped to candidate'
+      - name: Read-only current public origin baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in / /projects/kidp/life-design-lab/ /projects/kidp/life-design-lab/a05/ /projects/kidp/life-design-lab/a05-styleb-v22/; do
+            tmp=$(mktemp)
+            code=$(curl -sS --max-time 25 --proto '=https' -D "$tmp" -o /dev/null -w '%{http_code}' "https://k-aito.com$p")
+            echo "BASELINE $p HTTP $code"
+            grep -iE '^(content-type|x-robots-tag|content-security-policy|location):' "$tmp" || true
+            rm "$tmp"
+            if [ "$p" = /projects/kidp/life-design-lab/a05-styleb-v22/ ]; then
+              test "$code" = 404 || test "$code" = 403
+            else
+              test "$code" = 200
+            fi
+          done
