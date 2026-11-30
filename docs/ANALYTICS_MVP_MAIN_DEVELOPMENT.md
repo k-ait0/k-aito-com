@@ -57,3 +57,11 @@ A07/A08の統合自動検査およびA09のローカルHTTP検査は合格。認
 - 成果物: https://github.com/k-ait0/k-aito-com/actions/runs/46347818703/artifacts/15344473050
 - 検査証跡: https://github.com/k-ait0/k-aito-com/actions/runs/46347818703/artifacts/15344662722
 - 2026-11-30時点: 合成MVP RC1。所有者承認、本番公開、実データ接続・QAは未承認。既存Core・main・データ正本変更なし。
+
+## 2026-12-01 RC1 追加受入確認
+- HTMLはRC1の同一SHA（変更なし）。932 PASS / 3 SKIP / 0 FAIL および既存ブラウザ・ローカルHTTP検査の再合格: https://github.com/k-ait0/k-aito-com/actions/runs/46463108547
+- 完全入力次元: 12資産・30年・年金20件・臨時収支500件・120窓・8比較条件を同時に含む合成条件で、月初/月末双方の Chromium バンドルAPI検査合格。通常68.2/28.4ms、ローリング757.9/734.2ms、比較154.4/171.2ms。年金21件・臨時収支501件拒否。フォーム520行の描画負荷や実機性能ではない。
+- 認証付きローカルHTTP受入サーバー scripts/serve-analytics-mvp-private.cjs を追加。127.0.0.1限定・RC1 SHA固定・パス限定、パスワード環境変数、未認証/誤認証拒否、正しい認証で同一HTML配信。認証試験合格: https://github.com/k-ait0/k-aito-com/actions/runs/46463327844
+- 所有者確認パッケージ: https://github.com/k-ait0/k-aito-com/actions/runs/46463327844/artifacts/15400195478 （HTML、README、任意ローカルサーバー、SHA256SUMS）。
+- 追加検査証跡: https://github.com/k-ait0/k-aito-com/actions/runs/46463108547/artifacts/15399582075
+- A09ローカル認証付き確認環境は完成。遠隔認証付きホスティング・本番配置は未実施。A10は所有者の実機確認/承認待ち。追加の監査や本体開発を無目的に繰り返さず、受入指摘に限定して修正する。実市場版は別工程。
