@@ -1,0 +1,70 @@
+{
+  "schema": "KAITO_BPI_REFERENCE_DELTA_V1",
+  "date_jst": "2026-12-01",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "NOMURA_BPI_GENERAL",
+  "sources": [
+    {
+      "url": "https://www.rakuten-sec.co.jp/web/fund/bank_transfer/pdf/2009102803_R_201001.pdf",
+      "page_1_based": 15,
+      "image_checked": true,
+      "period": "2008-05..2009-04"
+    },
+    {
+      "url": "https://www.saa.or.jp/learning/chikukoryu/pdf/kansai_200919.pdf",
+      "page_1_based": 14,
+      "image_checked": true,
+      "period": "2000..2019 December",
+      "upstream": "Bloomberg",
+      "caveat": "2017 reported annual return appears inconsistent with levels; returns not adopted"
+    },
+    {
+      "url": "https://happylibus.com/doc/833370/7---%E4%B8%89%E4%BA%95%E4%BD%8F%E5%8F%8B%E4%BF%A1%E8%A8%97%E9%8A%80%E8%A1%8C",
+      "role": "2009-05 text mirror only; not integrated"
+    }
+  ],
+  "files": [
+    {
+      "name": "NOMURA_BPI_delta37_32_reference.csv",
+      "rows": 32,
+      "bytes": 5918,
+      "sha256": "4bc8190197b9f1beaed54779a7a045f01efd54908d838ae1e96deab92fc48399"
+    },
+    {
+      "name": "NOMURA_BPI_delta34_37_combined_230.csv",
+      "rows": 230,
+      "bytes": 43293,
+      "sha256": "dfe39875b3742f5200d229dce14a8248a1ce40d1c246d7a591b5775160013719"
+    },
+    {
+      "name": "NOMURA_BPI_delta37_1_text_only.csv",
+      "rows": 1,
+      "bytes": 311,
+      "sha256": "4f597e98fc4884ea6a054843c389635e1124ea92793174d6011582521466689b"
+    },
+    {
+      "name": "NOMURA_BPI_delta37_QA.csv",
+      "rows": 13,
+      "bytes": 1464,
+      "sha256": "5c9cc52e4de2f806ae0c56b34ce55b4d4808bd1243be0b097bb5a5abcb1eac93"
+    }
+  ],
+  "qa": {
+    "prior_sha_matched": true,
+    "comparison_rows": 13,
+    "exact": 7,
+    "tolerance_pass": 6,
+    "max_abs_index_points": 0.004,
+    "net_new": 19
+  },
+  "coverage": {
+    "combined_unique": 230,
+    "contiguous_recent": "2009-06..2026-10",
+    "months": 209,
+    "other_block": "2008-05..2009-04",
+    "other_block_months": 12,
+    "missing_between_blocks": "2009-05",
+    "sparse_annual_end": "2000..2007"
+  },
+  "limitations": "May 2009 candidate from mirror text only; provider direct dated page unavailable. Existing rounded levels retained, no interpolation; original provider bytes and rights pending. Annual return column not captured. No canonical acceptance, no development, no raw values pushed."
+}
