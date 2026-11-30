@@ -1,0 +1,124 @@
+{
+  "schema": "KAITO_JREIT_REFERENCE_DELTA_V1",
+  "date_jst": "2026-11-30",
+  "scope": "DATA_ACQUISITION_ONLY",
+  "series": "TSE_REIT_TR",
+  "currency": "JPY",
+  "classification": "PUBLISHER_REPORT_RENDERED_REFERENCE",
+  "sources": [
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/140385/R2140385_20170417.pdf",
+      "pages_1_based": [
+        3,
+        18
+      ],
+      "image_checked": true,
+      "period": "2015-10..2017-03"
+    },
+    {
+      "url": "https://www.nomura-am.co.jp/fund/annualreport/140385/R2140385_20171016.pdf",
+      "page_1_based": 3,
+      "image_checked": true,
+      "role": "2017-04..09 cross-check"
+    },
+    {
+      "url": "https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou170210_08.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://search.sbisec.co.jp/v2/popwin/info/fund/report/fund_shiryou170412_04.pdf",
+      "page_1_based": 2,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1512.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1603.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1607.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1608.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1702.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1705.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/pdf/month1710.pdf",
+      "page_1_based": 1,
+      "image_checked": true
+    },
+    {
+      "url": "https://www.tokyu-land.co.jp/toreit/backnumber/month1610.html",
+      "role": "HTML cross-check"
+    }
+  ],
+  "files": [
+    {
+      "name": "TSE_REIT_TR_delta29_18_reference.csv",
+      "rows": 18,
+      "bytes": 2904,
+      "sha256": "622fed0989350d8ac66d8f3adf33ea836072b4d507860b28908ee0da3eb95da7"
+    },
+    {
+      "name": "TSE_REIT_TR_delta23_29_combined_146.csv",
+      "rows": 146,
+      "bytes": 22203,
+      "sha256": "cda083745b84778ada663bb385728e7c7c385a9b51fdf45945f0bce2f94d2276"
+    },
+    {
+      "name": "TSE_REIT_TR_delta29_QA.csv",
+      "rows": 27,
+      "bytes": 3713,
+      "sha256": "e246e17430bd38f7ef93b35d2c937f6481c9a3d427c902c6bfdae79e72d57ee8"
+    }
+  ],
+  "qa": {
+    "prior_130_sha256_match": true,
+    "new_months_vs_prior": 16,
+    "overlap_months": [
+      "2016-03",
+      "2017-03"
+    ],
+    "overlap_matches": 2,
+    "comparison_rows": 27,
+    "exact_matches": 25,
+    "conflicting_comparisons": 2,
+    "conflicts_not_adopted": [
+      "2017-04: Tokyu report has May 5 snapshot footnote; ARES and Nomura agree on month-end.",
+      "2017-08: Tokyu prior-month figure differs; ARES and Nomura agree; timing unresolved."
+    ],
+    "nomura_vs_ares_2017_04_to_09_matches": 6
+  },
+  "coverage": {
+    "physical_unique_levels": 146,
+    "physical_continuous": "2015-10..2026-10",
+    "months": 133,
+    "missing_within_continuous": 0,
+    "native_span_months": 284,
+    "physical_missing_native_span": 138
+  },
+  "limitations": "Not original provider data; original PDF byte authentication and usage rights pending. 2016-02 legacy text-only candidate corroborated by Nomura and Tokyu. 2016-10-17 Nomura report inaccessible; later report includes preceding mother fund period. No interpolation, canonical acceptance or raw values in repository.",
+  "storage": "conversation files",
+  "canonical": false,
+  "raw_values_published": false,
+  "main_engine_ui_production_changed": false
+}
