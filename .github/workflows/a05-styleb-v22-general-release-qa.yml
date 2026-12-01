@@ -1,0 +1,96 @@
+name: A05 Style B general release live verification
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-v22-general-release-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dd1fb8af6c106b6d31870dcac9307659bba7ee7
+      - name: Verify HTTPS bytes, headers, and existing site
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=https://k-aito.com
+          prefix=projects/kidp/life-design-lab/a05-styleb-v22
+          expected=28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3
+          tmp=$(mktemp -d)
+          for attempt in $(seq 1 18); do
+            code=$(curl -sS --max-time 15 --proto '=https' -H 'Cache-Control: no-cache' -D "$tmp/headers" -o "$tmp/body" -w '%{http_code}' "$origin/$prefix/?qa=220c11ff-$attempt") || code=000
+            if [ "$code" = 200 ] && [ "$(sha256sum "$tmp/body" | cut -d' ' -f1)" = "$expected" ]; then break; fi
+            echo "attempt $attempt: HTTP $code or hash mismatch"
+            sleep 10
+          done
+          test "$code" = 200
+          cmp "$tmp/body" "$prefix/index.html"
+          test "$(sha256sum "$tmp/body" | cut -d' ' -f1)" = "$expected"
+          python - "$tmp/headers" <<'PY'
+          import sys
+          from email.parser import Parser
+          lines=open(sys.argv[1]).read().splitlines()
+          # Extract final HTTP header block if the server returns interim responses.
+          starts=[i for i,x in enumerate(lines) if x.startswith('HTTP/')]
+          h=Parser().parsestr('\n'.join(lines[starts[-1]+1:]))
+          assert h['Content-Type'].lower().startswith('text/html')
+          expected={'X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Cache-Control':'no-store'}
+          for k,v in expected.items():
+              assert h.get_all(k)==[v],(k,h.get_all(k))
+              print('PASS',k,v)
+          csp=h.get_all('Content-Security-Policy')
+          assert len(csp)==1
+          d={part.strip().split()[0]:part.strip().split()[1:] for part in csp[0].split(';') if part.strip()}
+          assert d=={'default-src':["'none'"],'script-src':["'unsafe-inline'"],'style-src':["'unsafe-inline'"],'img-src':['data:'],'connect-src':["'none'"],'base-uri':["'none'"],'form-action':["'none'"],'object-src':["'none'"],'frame-ancestors':["'none'"],'worker-src':["'none'"]},d
+          print('PASS HTTPS CSP and HTML MIME')
+          PY
+          echo "PASS RC HTTPS 200 and exact SHA256 $expected"
+          # Wait for the approved landing page deployment, not merely the existing RC.
+          landing=projects/kidp/life-design-lab/index.html
+          for attempt in $(seq 1 18); do
+            code=$(curl -sS --max-time 15 --proto '=https' -H 'Cache-Control: no-cache' -o "$tmp/landing" -w '%{http_code}' "$origin/${landing%index.html}?qa=2dd1fb8-$attempt") || code=000
+            if [ "$code" = 200 ] && cmp -s "$tmp/landing" "$landing"; then break; fi
+            echo "landing attempt $attempt: HTTP $code or old content"
+            sleep 10
+          done
+          test "$code" = 200
+          cmp "$tmp/landing" "$landing"
+          python - "$tmp/landing" <<'PY'
+          import sys
+          from html.parser import HTMLParser
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a': self.links.append(dict(attrs).get('href'))
+          p=Links(); p.feed(open(sys.argv[1]).read())
+          assert p.links.count('/projects/kidp/life-design-lab/a05-styleb-v22/')==1
+          assert '/projects/kidp/life-design-lab/prototype/' in p.links
+          print('PASS approved live landing exact bytes and unique new navigation link')
+          PY
+          for p in index.html projects/kidp/life-design-lab/a05/index.html; do
+            urlpath="${p%index.html}"
+            code=$(curl -sS --max-time 25 --proto '=https' -H 'Cache-Control: no-cache' -o "$tmp/old" -w '%{http_code}' "$origin/$urlpath?qa=220c11ff")
+            test "$code" = 200
+            cmp "$tmp/old" "$p"
+            echo "PASS unchanged existing $p HTTPS 200 and byte equality"
+          done
+          for p in preview/a05-styleb-v22-rc/index.html preview/a05-d276-acceptance/index.html; do
+            expected_blob=$(git ls-tree ad04d795128bfd23c52fc9337397b103a04b6638 "$p" 2>/dev/null | awk '{print $3}') || true
+            case "$p" in
+              *styleb*) expected_blob=4f80c0737b36f7cb257965af02d7024cfceb7d89 ;;
+              *d276*) expected_blob=0cec74a01f9ba086db02f1787725ea4675be92b2 ;;
+            esac
+            code=$(curl -sS --max-time 25 --proto '=https' -o "$tmp/old" -w '%{http_code}' "https://k-ait0.github.io/k-aito-com/${p%index.html}?qa=220c11ff")
+            test "$code" = 200
+            test "$(git hash-object "$tmp/old")" = "$expected_blob"
+            echo "PASS unchanged preview $p"
+          done
+          code=$(curl -sS --max-time 25 --proto '=https' -o "$tmp/sitemap" -w '%{http_code}' "$origin/sitemap.xml?qa=2dd1fb8")
+          test "$code" = 200
+          if grep -qi 'a05-styleb-v22' "$tmp/sitemap"; then echo 'Unexpected sitemap entry'; exit 1; fi
+          echo 'PASS research version excluded from live sitemap'

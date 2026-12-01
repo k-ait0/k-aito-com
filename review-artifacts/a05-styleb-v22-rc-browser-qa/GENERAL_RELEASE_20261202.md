@@ -1,0 +1,2 @@
+# A05 general release approval and execution, 2026-12-02 JST
+User explicitly approved T09/T10/T11: no search indexing, no response collection, add site navigation and publish research preview. main fast-forward 220c11ff -> 2dd1fb8a, no force. Diff is one added landing section and historical candidate documentation. RC SHA unchanged, no change to gh-pages, sitemap, storage or API. Live deployment and browser checks pending; no claim of public link availability until verified. No consent or data collection authorization implied.
