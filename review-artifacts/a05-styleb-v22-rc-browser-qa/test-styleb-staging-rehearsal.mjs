@@ -1,0 +1,60 @@
+// Full loopback submission -> server classifier -> DB -> authorized report -> deletion.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {randomUUID,randomBytes} from 'node:crypto';
+import {generateKeyPair,SignJWT} from 'jose';
+import pg from 'pg';
+import {drawResearchHoldFilteredManifest} from './a05-d224-hold-filtered-sampler.mjs';
+import {seedD270Bank,D270_QUESTIONNAIRE,D270_CONSENT,D270_MARKER} from './a05-d270-classifier-db.mjs';
+import {createD270LoopbackHandler} from './a05-d270-loopback-api.mjs';
+import {createSyntheticAdminGate,FIXTURE_ISSUER,FIXTURE_AUDIENCE} from './styleb-admin-gate-ci.mjs';
+import {createReportingHandler} from './styleb-reporting-http-ci.mjs';
+const pool=new pg.Pool({max:4});
+const tokens=Object.fromEntries(['ingestion-service','reviewer','aggregator','security-admin'].map(r=>[r,randomBytes(48).toString('hex')]));
+const {publicKey,privateKey}=await generateKeyPair('RS256');
+const now=new Date(),sec=Math.floor(now.getTime()/1000);
+const gate=createSyntheticAdminGate({verificationKey:publicKey,rolesBySubject:new Map([['reviewer','metrics-reviewer']]),clock:()=>now});
+const signed=await new SignJWT({iss:FIXTURE_ISSUER,aud:FIXTURE_AUDIENCE,sub:'reviewer',iat:sec,exp:sec+90,auth_time:sec,acr:'urn:a05:ci:mfa',amr:['pwd','mfa']}).setProtectedHeader({alg:'RS256',typ:'at+jwt'}).sign(privateKey);
+const ingestion=createD270LoopbackHandler({pool,roleTokens:tokens});
+const reporting=createReportingHandler({pool,authorize:gate});
+const server=createServer((req,res)=>req.url?.startsWith('/v1/ci/admin/')?reporting(req,res):ingestion(req,res));
+let listening=false;
+const path='/v1/d270-synthetic/submissions',metrics='/v1/ci/admin/metrics';
+try{
+ await seedD270Bank(pool);
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
+ listening=true;
+ assert.equal(server.address().address,'127.0.0.1');
+ const origin='http://127.0.0.1:'+server.address().port;
+ async function request(url,{method='GET',bearer,body,deletionToken}={}){
+  const headers={};if(bearer)headers.authorization='Bearer '+bearer;
+  if(body)headers['content-type']='application/json';if(deletionToken)headers['x-deletion-token']=deletionToken;
+  const r=await fetch(origin+url,{method,headers,body:body?JSON.stringify(body):undefined});
+  assert.equal(r.headers.get('cache-control'),'no-store');
+  assert.equal(r.headers.get('access-control-allow-origin'),null);
+  return {status:r.status,data:r.status===204?null:await r.json()};
+ }
+ const form=drawResearchHoldFilteredManifest('D219-simple-000');
+ const fixture={sandboxOnly:D270_MARKER,questionnaireVersion:D270_QUESTIONNAIRE,manifestIndex:0,submissionId:randomUUID(),idempotencyKey:randomUUID(),consent:{consented:true,policyVersion:D270_CONSENT,consentAt:new Date(Date.now()-1000).toISOString()},exposures:form.questions.map(q=>({questionId:q.id,revision:1,phase:'CORE',responseCode:'SCALE_7',scaleValue:7}))};
+ const post=body=>request(path,{method:'POST',bearer:tokens['ingestion-service'],body});
+ assert.equal((await request(path,{method:'POST',body:fixture})).status,401);
+ assert.equal((await post({...fixture,consent:{...fixture.consent,consented:false}})).status,422);
+ assert.equal((await post({...fixture,sandboxOnly:'REAL_RESPONSES'})).status,422);
+ assert.equal((await request(metrics)).status,401);
+ assert.equal((await request(metrics,{bearer:tokens['ingestion-service']})).status,401);
+ const result=await post(fixture);assert.equal(result.status,201);
+ assert.match(result.data.deletionToken,/^[a-f0-9]{64}$/);
+ assert.equal((await post(fixture)).status,200);
+ const report=await request(metrics,{bearer:signed});assert.equal(report.status,200);
+ assert.equal(report.data.cards.length,1);
+ assert.equal(report.data.cards[0].motif_slot,'CC-11');assert.equal(report.data.cards[0].color_code,'G');
+ assert.equal(Number(report.data.cards[0].n),1);
+ assert.equal(report.data.questions.reduce((n,r)=>n+Number(r.shown_count),0),30);
+ assert.ok(!JSON.stringify(report.data).includes(fixture.submissionId)&&!JSON.stringify(report.data).includes(result.data.deletionToken));
+ assert.equal((await request(path+'/'+fixture.submissionId,{method:'DELETE',deletionToken:'a'.repeat(64)})).status,404);
+ assert.equal((await request(path+'/'+fixture.submissionId,{method:'DELETE',deletionToken:result.data.deletionToken})).status,204);
+ const after=await request(metrics,{bearer:signed});assert.equal(after.status,200);
+ assert.deepEqual(after.data.cards,[]);assert.deepEqual(after.data.questions,[]);assert.deepEqual(after.data.types,[]);
+ assert.equal((await post(fixture)).status,409);
+ console.log('PASS end-to-end synthetic HTTP: consent rejection, authenticated ingestion, exact Style B card, aggregate report, retry, deletion and replay rejection');
+}finally{if(listening)await new Promise(resolve=>server.close(resolve));await pool.end()}
