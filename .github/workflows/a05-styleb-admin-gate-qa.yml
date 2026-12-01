@@ -1,0 +1,25 @@
+name: A05 synthetic administrator identity boundary QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-admin-gate-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      A05_AUTH_MODE: synthetic-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify signed test tokens and role policy
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a05auth
+          cp review-artifacts/a05-styleb-v22-rc-browser-qa/styleb-admin-gate-ci.mjs review-artifacts/a05-styleb-v22-rc-browser-qa/test-styleb-admin-gate-ci.mjs /tmp/a05auth/
+          npm install --prefix /tmp/a05auth --no-audit --no-fund --no-save jose@6.1.0
+          node /tmp/a05auth/test-styleb-admin-gate-ci.mjs
