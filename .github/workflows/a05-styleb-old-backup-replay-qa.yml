@@ -1,0 +1,64 @@
+name: A05 synthetic old backup deletion replay
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-old-backup-replay-qa.yml']
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: a05_d270_ci
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: synthetic_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d a05_d270_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: ci
+      PGDATABASE: a05_d270_ci
+      PGPASSWORD: synthetic_ci_only
+      A05_D270_SANDBOX_MODE: synthetic-ephemeral-ci
+      A05_AUTH_MODE: synthetic-ci-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - uses: actions/checkout@v4
+        with:
+          ref: 220c11ff218892bd0bc2de822bd961b95808e21f
+          path: rc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble pinned and minimal source package
+        run: |
+          python draft/review-artifacts/a05-styleb-v22-rc-browser-qa/assemble-styleb-staging.py --research research --rc rc --out /tmp/a05-staging
+          tar -czf /tmp/a05-synthetic-staging.tar.gz -C /tmp a05-staging
+      - name: End-to-end rehearsal
+        run: bash /tmp/a05-staging/run.sh
+      - name: Rehearse old backup replay in separate disposable database
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          prefix=draft/review-artifacts/a05-styleb-v22-rc-browser-qa/
+          printf '\n' >> /tmp/a05-staging/scripts/a05-d270-classifier-db.mjs
+          cat "$prefix/styleb-retention-ci.mjs" "$prefix/styleb-old-backup-replay-ci.mjs" >> /tmp/a05-staging/scripts/a05-d270-classifier-db.mjs
+          cp "$prefix/test-styleb-old-backup-replay-ci.mjs" /tmp/a05-staging/scripts/
+          export A05_STYLEB_EXACT_HTML=/tmp/a05-staging/rc/index.html
+          node /tmp/a05-staging/scripts/test-styleb-old-backup-replay-ci.mjs
