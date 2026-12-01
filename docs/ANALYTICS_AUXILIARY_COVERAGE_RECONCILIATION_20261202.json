@@ -1,0 +1,569 @@
+{
+  "schema": "KAITO_AUXILIARY_METADATA_COVERAGE_RECONCILIATION_V1",
+  "date_jst": "2026-12-02",
+  "status": "CONDITIONAL_COVERAGE_FROM_RECEIPTS_NOT_ADMITTED",
+  "source_registry_blob": "4868c921233540396d3e21fd77fa1edd70a10926",
+  "intake_snapshot_blob": "8e624bc89c0d30f8153994272ae7bc38d7f94276",
+  "preflight_code_blob": "a13619ab724e5fd972e0f095e2dd709c904d17e3",
+  "source_acquisition_commit": "363a0da04692131db79ad2cf0dc5efccff97881a",
+  "auxiliary": {
+    "fx": {
+      "required_source": "FED H10 active history",
+      "raw_sha256": "a21e31f9d9c9e71f28a396a9a9d447b92347653e7e22446566ecaae05391f257",
+      "canonical_sha256": "da0f6244ab22c86d54a569f1288e82780d5d14d8c92f3f246b53f63126f880cd",
+      "months": 322,
+      "first_month": "2000-01",
+      "last_month": "2026-10",
+      "provisional_excluded": "2026-11",
+      "original_bytes_recovered_here": false,
+      "canonical_bytes_recovered_here": false
+    },
+    "cpi": {
+      "required_source": "e-Stat national headline NSA 2025 linked",
+      "raw_sha256": "29b63b7aa5cba598b6ab9d7fff839094a5068004bcd571afd20344e14e847c41",
+      "combined_canonical_sha256": "18da76e236057e1f59b2e7b224bfb7b0f2186d5586139d14b26c701ba74c36cc",
+      "months": 681,
+      "first_month": "1970-01",
+      "last_month": "2026-09",
+      "october_2026_status": "OFFICIAL_DISPLAY_ONLY_NOT_CANONICALLY_ADMITTED",
+      "original_bytes_recovered_here": false,
+      "canonical_bytes_recovered_here": false
+    }
+  },
+  "coverage_basis": "Calendar ranges from pinned receipts, not reconstructed FX/CPI values. October scenario sensitivity is not a promotion. Domestic reference files previously recovered; US bond FX boundaries screened by reported range only. No alternate DDP series or provisional November.",
+  "combinations": [
+    {
+      "asset_ids": [
+        "JP_EQUITY"
+      ],
+      "common_return_months": 235,
+      "first_common_month": "2007-04",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 116,
+          "cpi_pinned_month_start": 116,
+          "cpi_pinned_month_end": 115,
+          "unapproved_october_sensitivity_month_start": 116,
+          "unapproved_october_sensitivity_month_end": 116
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_BONDS"
+      ],
+      "common_return_months": 221,
+      "first_common_month": "2008-06",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 102,
+          "cpi_pinned_month_start": 102,
+          "cpi_pinned_month_end": 101,
+          "unapproved_october_sensitivity_month_start": 102,
+          "unapproved_october_sensitivity_month_end": 102
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "JP_BONDS"
+      ],
+      "common_return_months": 221,
+      "first_common_month": "2008-06",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 102,
+          "cpi_pinned_month_start": 102,
+          "cpi_pinned_month_end": 101,
+          "unapproved_october_sensitivity_month_start": 102,
+          "unapproved_october_sensitivity_month_end": 102
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "REIT"
+      ],
+      "common_return_months": 202,
+      "first_common_month": "2010-01",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 83,
+          "cpi_pinned_month_start": 83,
+          "cpi_pinned_month_end": 82,
+          "unapproved_october_sensitivity_month_start": 83,
+          "unapproved_october_sensitivity_month_end": 83
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "REIT"
+      ],
+      "common_return_months": 202,
+      "first_common_month": "2010-01",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 83,
+          "cpi_pinned_month_start": 83,
+          "cpi_pinned_month_end": 82,
+          "unapproved_october_sensitivity_month_start": 83,
+          "unapproved_october_sensitivity_month_end": 83
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_BONDS",
+        "REIT"
+      ],
+      "common_return_months": 202,
+      "first_common_month": "2010-01",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 83,
+          "cpi_pinned_month_start": 83,
+          "cpi_pinned_month_end": 82,
+          "unapproved_october_sensitivity_month_start": 83,
+          "unapproved_october_sensitivity_month_end": 83
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT"
+      ],
+      "common_return_months": 202,
+      "first_common_month": "2010-01",
+      "last_common_month": "2026-10",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 83,
+          "cpi_pinned_month_start": 83,
+          "cpi_pinned_month_end": 82,
+          "unapproved_october_sensitivity_month_start": 83,
+          "unapproved_october_sensitivity_month_end": 83
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "US_BONDS"
+      ],
+      "common_return_months": 198,
+      "first_common_month": "2007-01",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 79,
+          "cpi_pinned_month_start": 79,
+          "cpi_pinned_month_end": 79,
+          "unapproved_october_sensitivity_month_start": 79,
+          "unapproved_october_sensitivity_month_end": 79
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "US_BONDS"
+      ],
+      "common_return_months": 195,
+      "first_common_month": "2007-04",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 76,
+          "cpi_pinned_month_start": 76,
+          "cpi_pinned_month_end": 76,
+          "unapproved_october_sensitivity_month_start": 76,
+          "unapproved_october_sensitivity_month_end": 76
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "common_return_months": 181,
+      "first_common_month": "2008-06",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 62,
+          "cpi_pinned_month_start": 62,
+          "cpi_pinned_month_end": 62,
+          "unapproved_october_sensitivity_month_start": 62,
+          "unapproved_october_sensitivity_month_end": 62
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "common_return_months": 181,
+      "first_common_month": "2008-06",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 62,
+          "cpi_pinned_month_start": 62,
+          "cpi_pinned_month_end": 62,
+          "unapproved_october_sensitivity_month_start": 62,
+          "unapproved_october_sensitivity_month_end": 62
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "REIT",
+        "US_BONDS"
+      ],
+      "common_return_months": 162,
+      "first_common_month": "2010-01",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 43,
+          "cpi_pinned_month_start": 43,
+          "cpi_pinned_month_end": 43,
+          "unapproved_october_sensitivity_month_start": 43,
+          "unapproved_october_sensitivity_month_end": 43
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "REIT",
+        "US_BONDS"
+      ],
+      "common_return_months": 162,
+      "first_common_month": "2010-01",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 43,
+          "cpi_pinned_month_start": 43,
+          "cpi_pinned_month_end": 43,
+          "unapproved_october_sensitivity_month_start": 43,
+          "unapproved_october_sensitivity_month_end": 43
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "common_return_months": 162,
+      "first_common_month": "2010-01",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 43,
+          "cpi_pinned_month_start": 43,
+          "cpi_pinned_month_end": 43,
+          "unapproved_october_sensitivity_month_start": 43,
+          "unapproved_october_sensitivity_month_end": 43
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    },
+    {
+      "asset_ids": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "common_return_months": 162,
+      "first_common_month": "2010-01",
+      "last_common_month": "2023-06",
+      "horizons": [
+        {
+          "months": 120,
+          "fixed_candidate": 43,
+          "cpi_pinned_month_start": 43,
+          "cpi_pinned_month_end": 43,
+          "unapproved_october_sensitivity_month_start": 43,
+          "unapproved_october_sensitivity_month_end": 43
+        },
+        {
+          "months": 240,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        },
+        {
+          "months": 360,
+          "fixed_candidate": 0,
+          "cpi_pinned_month_start": 0,
+          "cpi_pinned_month_end": 0,
+          "unapproved_october_sensitivity_month_start": 0,
+          "unapproved_october_sensitivity_month_end": 0
+        }
+      ]
+    }
+  ],
+  "actual_eligible_windows": null,
+  "source_authenticated": false,
+  "private_research_authorized": false,
+  "publication_approved": false,
+  "real_data_connected": false,
+  "simulation_performed": false
+}
