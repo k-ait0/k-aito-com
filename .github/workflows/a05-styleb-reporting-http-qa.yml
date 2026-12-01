@@ -1,0 +1,75 @@
+name: A05 synthetic reporting HTTP integration
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-reporting-http-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: a05_d270_ci
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: synthetic_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d a05_d270_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: ci
+      PGDATABASE: a05_d270_ci
+      PGPASSWORD: synthetic_ci_only
+      A05_D270_SANDBOX_MODE: synthetic-ephemeral-ci
+      A05_AUTH_MODE: synthetic-ci-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - uses: actions/checkout@v4
+        with:
+          ref: 220c11ff218892bd0bc2de822bd961b95808e21f
+          path: rc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply schemas and test in isolated transaction
+        run: |
+          set -euo pipefail
+          prefix=draft/review-artifacts/a05-styleb-v22-rc-browser-qa/
+          psql -v ON_ERROR_STOP=1 -f research/research/a05/analytics/schema_draft_v1.sql
+          psql -v ON_ERROR_STOP=1 -f research/research/a05/analytics/d264_integrity_patch_draft.sql
+          psql -v ON_ERROR_STOP=1 -f research/research/a05/analytics/d267_ephemeral_api_schema.sql
+          psql -v ON_ERROR_STOP=1 -f "$prefix/styleb_projection_draft.sql"
+          cp "$prefix/a05-styleb-projection-ci.mjs" "$prefix/test-a05-styleb-transaction-ci.mjs" research/scripts/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('research/scripts/a05-d270-classifier-db.mjs')
+          src=p.read_text()
+          anchor='  await rebuild(db);\n  await audit(db,"ingestion-service","SUBMISSION_ACCEPTED","OK",1);'
+          assert src.count(anchor)==1
+          out='import {insertStyleBProjection} from "./a05-styleb-projection-ci.mjs";\n'+src.replace(anchor,'  await insertStyleBProjection(db,payload.submissionId,v);\n'+anchor)
+          p.with_name('a05-d270-styleb-ci-copy.mjs').write_text(out)
+          PY
+          npm install --prefix /tmp/a05stylebpg --no-audit --no-fund --no-save pg@8
+          export NODE_PATH=/tmp/a05stylebpg/node_modules
+          export A05_STYLEB_EXACT_HTML="$PWD/rc/projects/kidp/life-design-lab/a05-styleb-v22/index.html"
+          node research/scripts/test-a05-styleb-transaction-ci.mjs
+          psql -v ON_ERROR_STOP=1 -f "$prefix/styleb-reporting-role-draft.sql"
+          psql -v ON_ERROR_STOP=1 -f "$prefix/test-styleb-reporting-roles.sql"
+          mkdir -p /tmp/a05reporthttp
+          cp "$prefix/styleb-admin-gate-ci.mjs" "$prefix/styleb-reporting-http-ci.mjs" "$prefix/test-styleb-reporting-http-ci.mjs" /tmp/a05reporthttp/
+          npm install --prefix /tmp/a05reporthttp --no-audit --no-fund --no-save pg@8 jose@6.1.0
+          node /tmp/a05reporthttp/test-styleb-reporting-http-ci.mjs
