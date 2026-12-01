@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Style B データ提供・同意 試作</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#203047;font:16px/1.65 system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:20px 16px 48px}section{background:white;border:1px solid #dbe3ed;border-radius:12px;padding:20px;margin:16px 0}h1{font-size:23px}h2{font-size:18px}p,ul{margin:8px 0 16px}small{display:block;color:#536478}button{font:inherit;min-height:44px;border:1px solid #35658c;border-radius:8px;padding:8px 16px;background:#fff;color:#234d73;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #2869bd;outline-offset:3px}.check{display:flex;gap:10px;align-items:flex-start;padding:12px 0}.check input{width:22px;height:22px;flex:none}#status{overflow-wrap:anywhere}.notice{padding:12px;background:#eef3fa;border-left:3px solid #466a94} [hidden]{display:none!important}
+</style></head><body><main><h1>回答提供の同意・削除（試作）</h1><p class="notice"><strong>合成データ専用・未承認の文面です。</strong> この画面は回答・同意・削除情報を実際には送信・保存しません。</p>
+<section aria-labelledby="result-title"><h2 id="result-title">診断結果の例</h2><p>北極星（架空の結果）</p><p>回答を提供しなくても結果は閲覧できます。</p></section>
+<section aria-labelledby="consent-title"><h2 id="consent-title">任意の回答提供</h2><p>将来の提供目的：設問品質と参考分類・カードの分布の研究・改善。</p><details><summary>取得項目・保存期間・削除方法（案）</summary><ul><li>出題版、設問ID、回答値、スキップ理由、補助Y/N</li><li>参考分類・軸得点・カード・配色・判定保留</li><li>同意文面の版・同意日時・受領日時・ランダム提出ID</li></ul><p>氏名、メールアドレス、位置情報、自由記述は分析DBに収集しない設計です。通信ログなどを含め、完全匿名とは断定しません。</p><p>個別回答90日、集計最大24か月は未承認の仮案です。削除申請と集計への反映方法も本番前に確定します。</p></details>
+<label class="check"><input id="agree" type="checkbox"><span>上記の説明を読み、合成データ提供の操作例を試す（実際の同意ではありません）</span></label>
+<button id="submit" disabled>提供を試す（送信なし）</button> <button id="decline">提供しない</button>
+<p id="status" role="status" aria-live="polite">未選択。結果は閲覧できます。</p>
+<div id="receipt" hidden><p>削除用トークン表示の例：<code>DEMO-RECEIPT-NOT-VALID</code></p><small>本物のトークンではありません。この試作は保存・コピー・外部送信しません。</small><button id="remove">削除を試す</button></div>
+</section><button id="restart">試作をリセット</button></main>
+<script>__CONSENT_MODULE__</script><script>
+let state=transition(initial(),{type:'RESULT_READY'});
+const $=id=>document.getElementById(id);
+function draw(){
+ $('agree').checked=state.consent;$('agree').disabled=state.phase!=='READY';
+ $('submit').disabled=!canSubmit(state);$('decline').disabled=state.phase!=='READY';$('receipt').hidden=state.phase!=='ACCEPTED';
+ $('status').textContent=({READY:state.consent?'提供操作を試せます。実送信なし。':'提供しない状態でも結果は閲覧できます。',PENDING:'試作処理中',ACCEPTED:'合成操作完了。データは送信・保存していません。',DELETE_PENDING:'削除操作中',DELETED:'削除操作例が完了しました。診断結果は引き続き閲覧できます。'})[state.phase]||'';
+}
+function fire(type,extra={}){state=transition(state,{type,...extra});draw()}
+$('agree').addEventListener('change',e=>fire('CHECK',{value:e.target.checked}));
+$('decline').addEventListener('click',()=>fire('CHECK',{value:false}));
+$('submit').addEventListener('click',()=>{if(!canSubmit(state))return;fire('SUBMIT');fire('SYNTHETIC_ACCEPTED',{synthetic:true,receipt:'DEMO-RECEIPT-NOT-VALID'});$('status').tabIndex=-1;$('status').focus()});
+$('remove').addEventListener('click',()=>{fire('DELETE_REQUEST');fire('SYNTHETIC_DELETED',{synthetic:true});$('status').tabIndex=-1;$('status').focus()});
+$('restart').addEventListener('click',()=>{fire('RESTART');fire('RESULT_READY')});draw();
+</script></body></html>

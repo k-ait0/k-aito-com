@@ -1,0 +1,30 @@
+name: A05 synthetic consent and deletion UX draft QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-consent-draft-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify consent state machine
+        run: |
+          node review-artifacts/a05-styleb-v22-rc-browser-qa/test-styleb-consent-draft.mjs
+          node review-artifacts/a05-styleb-v22-rc-browser-qa/build-styleb-consent-draft.mjs /tmp/styleb-consent.html
+      - name: Browser UX
+        run: |
+          npm install --prefix /tmp/a05consent --no-audit --no-fund --no-save playwright@1.57.0
+          /tmp/a05consent/node_modules/.bin/playwright install --with-deps chromium webkit
+          NODE_PATH=/tmp/a05consent/node_modules node review-artifacts/a05-styleb-v22-rc-browser-qa/test-styleb-consent-browser.cjs /tmp/styleb-consent.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: styleb-consent-draft-synthetic
+          path: /tmp/styleb-consent.html
+          retention-days: 7
