@@ -1,0 +1,5385 @@
+{
+  "schema": "KAITO_FX_CHANNEL_CONDITIONAL_COVERAGE_V1",
+  "date_jst": "2026-12-02",
+  "status": "CALENDAR_SENSITIVITY_ONLY_NOT_ADMITTED",
+  "preflight_blob": "a13619ab724e5fd972e0f095e2dd709c904d17e3",
+  "fx_ranges": {
+    "active": {
+      "first": "2000-01",
+      "last": "2026-10",
+      "levels": 322
+    },
+    "long": {
+      "first": "1971-01",
+      "last": "2026-10",
+      "levels": 670,
+      "adr": "DRAFT_UNAPPROVED"
+    }
+  },
+  "cpi_range": {
+    "first": "1970-01",
+    "last": "2026-09",
+    "levels": 681
+  },
+  "basis": "Previously recovered market reference calendars; actual FX/CPI files not available; no numerical FX conversion, no simulation, no candidate promotion. Combined610 and delta61 unpinned mixed/secondary references; three variants kept separate.",
+  "results": [
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 321,
+        "first": "2000-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 202,
+            "cpi_start": 202,
+            "cpi_end": 201
+          },
+          {
+            "horizon": 240,
+            "fixed": 82,
+            "cpi_start": 82,
+            "cpi_end": 81
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 465,
+        "first": "1988-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 346,
+            "cpi_start": 346,
+            "cpi_end": 345
+          },
+          {
+            "horizon": 240,
+            "fixed": 226,
+            "cpi_start": 226,
+            "cpi_end": 225
+          },
+          {
+            "horizon": 360,
+            "fixed": 106,
+            "cpi_start": 106,
+            "cpi_end": 105
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 198,
+        "first": "2007-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 79,
+            "cpi_start": 79,
+            "cpi_end": 79
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 198,
+        "first": "2007-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 79,
+            "cpi_start": 79,
+            "cpi_end": 79
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 195,
+        "first": "2007-04",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 76,
+            "cpi_start": 76,
+            "cpi_end": 76
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 195,
+        "first": "2007-04",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 76,
+            "cpi_start": 76,
+            "cpi_end": 76
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 198,
+        "first": "2007-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 79,
+            "cpi_start": 79,
+            "cpi_end": 79
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 198,
+        "first": "2007-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 79,
+            "cpi_start": 79,
+            "cpi_end": 79
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 195,
+        "first": "2007-04",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 76,
+            "cpi_start": 76,
+            "cpi_end": 76
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 195,
+        "first": "2007-04",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 76,
+            "cpi_start": 76,
+            "cpi_end": 76
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 181,
+        "first": "2008-06",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 62,
+            "cpi_start": 62,
+            "cpi_end": 62
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta40",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 162,
+        "first": "2010-01",
+        "last": "2023-06",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 43,
+            "cpi_start": 43,
+            "cpi_end": 43
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 321,
+        "first": "2000-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 202,
+            "cpi_start": 202,
+            "cpi_end": 201
+          },
+          {
+            "horizon": 240,
+            "fixed": 82,
+            "cpi_start": 82,
+            "cpi_end": 81
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 465,
+        "first": "1988-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 346,
+            "cpi_start": 346,
+            "cpi_end": 345
+          },
+          {
+            "horizon": 240,
+            "fixed": 226,
+            "cpi_start": 226,
+            "cpi_end": 225
+          },
+          {
+            "horizon": 360,
+            "fixed": 106,
+            "cpi_start": 106,
+            "cpi_end": 105
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 299,
+        "first": "2000-02",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 180,
+            "cpi_start": 180,
+            "cpi_end": 180
+          },
+          {
+            "horizon": 240,
+            "fixed": 60,
+            "cpi_start": 60,
+            "cpi_end": 60
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 339,
+        "first": "1996-10",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 220,
+            "cpi_start": 220,
+            "cpi_end": 220
+          },
+          {
+            "horizon": 240,
+            "fixed": 100,
+            "cpi_start": 100,
+            "cpi_end": 100
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 213,
+        "first": "2007-04",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 94,
+            "cpi_start": 94,
+            "cpi_end": 94
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 213,
+        "first": "2007-04",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 94,
+            "cpi_start": 94,
+            "cpi_end": 94
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 299,
+        "first": "2000-02",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 180,
+            "cpi_start": 180,
+            "cpi_end": 180
+          },
+          {
+            "horizon": 240,
+            "fixed": 60,
+            "cpi_start": 60,
+            "cpi_end": 60
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 339,
+        "first": "1996-10",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 220,
+            "cpi_start": 220,
+            "cpi_end": 220
+          },
+          {
+            "horizon": 240,
+            "fixed": 100,
+            "cpi_start": 100,
+            "cpi_end": 100
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 213,
+        "first": "2007-04",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 94,
+            "cpi_start": 94,
+            "cpi_end": 94
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 213,
+        "first": "2007-04",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 94,
+            "cpi_start": 94,
+            "cpi_end": 94
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 199,
+        "first": "2008-06",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 80,
+            "cpi_start": 80,
+            "cpi_end": 80
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "delta61",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 180,
+        "first": "2010-01",
+        "last": "2024-12",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 61,
+            "cpi_start": 61,
+            "cpi_end": 61
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 321,
+        "first": "2000-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 202,
+            "cpi_start": 202,
+            "cpi_end": 201
+          },
+          {
+            "horizon": 240,
+            "fixed": 82,
+            "cpi_start": 82,
+            "cpi_end": 81
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 465,
+        "first": "1988-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 346,
+            "cpi_start": 346,
+            "cpi_end": 345
+          },
+          {
+            "horizon": 240,
+            "fixed": 226,
+            "cpi_start": 226,
+            "cpi_end": 225
+          },
+          {
+            "horizon": 360,
+            "fixed": 106,
+            "cpi_start": 106,
+            "cpi_end": 105
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 321,
+        "first": "2000-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 202,
+            "cpi_start": 202,
+            "cpi_end": 201
+          },
+          {
+            "horizon": 240,
+            "fixed": 82,
+            "cpi_start": 82,
+            "cpi_end": 81
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 610,
+        "first": "1976-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 491,
+            "cpi_start": 491,
+            "cpi_end": 490
+          },
+          {
+            "horizon": 240,
+            "fixed": 371,
+            "cpi_start": 371,
+            "cpi_end": 370
+          },
+          {
+            "horizon": 360,
+            "fixed": 251,
+            "cpi_start": 251,
+            "cpi_end": 250
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 321,
+        "first": "2000-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 202,
+            "cpi_start": 202,
+            "cpi_end": 201
+          },
+          {
+            "horizon": 240,
+            "fixed": 82,
+            "cpi_start": 82,
+            "cpi_end": 81
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 465,
+        "first": "1988-02",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 346,
+            "cpi_start": 346,
+            "cpi_end": 345
+          },
+          {
+            "horizon": 240,
+            "fixed": 226,
+            "cpi_start": 226,
+            "cpi_end": 225
+          },
+          {
+            "horizon": 360,
+            "fixed": 106,
+            "cpi_start": 106,
+            "cpi_end": 105
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 235,
+        "first": "2007-04",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 116,
+            "cpi_start": 116,
+            "cpi_end": 115
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 221,
+        "first": "2008-06",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 102,
+            "cpi_start": 102,
+            "cpi_end": 101
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    },
+    {
+      "variant": "combined610",
+      "assets": [
+        "JP_EQUITY",
+        "JP_BONDS",
+        "REIT",
+        "US_EQUITY",
+        "US_BONDS"
+      ],
+      "active": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      },
+      "long": {
+        "common_months": 202,
+        "first": "2010-01",
+        "last": "2026-10",
+        "windows": [
+          {
+            "horizon": 120,
+            "fixed": 83,
+            "cpi_start": 83,
+            "cpi_end": 82
+          },
+          {
+            "horizon": 240,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          },
+          {
+            "horizon": 360,
+            "fixed": 0,
+            "cpi_start": 0,
+            "cpi_end": 0
+          }
+        ]
+      }
+    }
+  ],
+  "actual_eligible_windows": null,
+  "real_data_connected": false,
+  "publication_approved": false
+}
