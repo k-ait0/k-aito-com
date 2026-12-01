@@ -1,0 +1,91 @@
+name: A05 exact Style B and D270 contract comparison
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-d270-compatibility.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 220c11ff218892bd0bc2de822bd961b95808e21f
+          path: rc
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare exact shipped source with independent server reference
+        shell: bash
+        run: |
+          cat > compare.mjs <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {drawResearchHoldFilteredManifest} from './research/scripts/a05-d224-hold-filtered-sampler.mjs';
+          import {d269ServerClassify} from './research/scripts/a05-d269-server-reference.mjs';
+          const html=fs.readFileSync('rc/projects/kidp/life-design-lab/a05-styleb-v22/index.html','utf8');
+          assert.equal(createHash('sha256').update(html).digest('hex'),'28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3');
+          function block(id){const m=html.match(new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)</script>'));assert.ok(m,id);return m[1]}
+          const data=JSON.parse(block('data'));
+          const byId=new Map(data.questions.map(q=>[q.id,q]));
+          const src=html.slice(html.indexOf(' function scoreAnswer(x)'),html.indexOf(' function addNearType('));
+          assert.ok(src.includes('function collectStats()')&&src.includes('function candidateTypes('));
+          const ctx=vm.createContext({data,byId,axes:['A','B','C','D'],AXIS_MIN_VALID:5,POWER:1.5,BORDERLINE_RATIO:Math.pow(1/3,1.5),initialCount:30});
+          vm.runInContext(block('d255-engine')+'\n'+src+'\nglobalThis.runStats=()=>collectStats();globalThis.runCandidates=(s)=>candidateTypes(s).map(t=>t.id);globalThis.runYN=(s,y)=>d255Analyze(s,y,data.ynProbes);globalThis.runNext=(s,y)=>d255NextBatch(s,y,data.ynProbes);',ctx);
+          const bundle=block('a05b-v15-bundle'),cut=bundle.indexOf(',assets={');
+          assert.ok(cut>0);
+          vm.runInContext(bundle.slice(0,cut)+';globalThis.bridge=api.bridge;})();',ctx);
+          const plain=x=>JSON.parse(JSON.stringify(x));
+          const seeds=new Map(data.manifests.map(m=>[m.seed,m]));
+          assert.equal(seeds.size,128);
+          const statKeys=['axis','n','presented','sign','midpointOnInitial','skippedOnInitial','directionalCurrent','distinctFamilies','itemFlipCount','familyFlipCount','status'];
+          const eq=(a,b,label)=>assert.deepEqual(plain(a),plain(b),label);
+          let count=0,ynCount=0,shown=0,withheld=0;
+          for(let index=0;index<128;index++){
+            const seed='D219-simple-'+String(index).padStart(3,'0'),form=drawResearchHoldFilteredManifest(seed),m=seeds.get(seed);
+            assert.ok(m,seed);eq(m.ids,form.questions.map(q=>q.id),seed+' manifest IDs');
+            for(const q of form.questions){
+              const r=byId.get(q.id);assert.ok(r,q.id);
+              for(const k of ['axis','stem','left','right'])assert.equal(r[k],q[k],q.id+' '+k);
+            }
+            for(let p=0;p<8;p++){
+              const values=m.ids.map((id,i)=>p===0?1:p===1?7:p===2?4:p===3?null:p===4?i%7+1:p===5?(i%3===0?null:6):p===6?(i%2?1:7):(i%4?2:4));
+              const skipKinds=values.map((v,i)=>v===null?(i%2?'UNKNOWN':'NOT_APPLICABLE'):null);
+              ctx.manifest=m;ctx.answers=Object.fromEntries(m.ids.map((id,i)=>[id,values[i]]));
+              const stats=plain(ctx.runStats()),server=d269ServerClassify({manifestIndex:index,values,skipKinds});
+              const label=seed+' pattern '+p;
+              for(let a=0;a<4;a++){
+                for(const k of statKeys)assert.equal(stats[a][k],server.stats[a][k],label+' '+k);
+                for(const k of ['ratio','total'])assert.ok(Math.abs(stats[a][k]-server.stats[a][k])<1e-10,label+' '+k);
+              }
+              eq(ctx.runCandidates(stats),server.candidateIds,label+' base candidates');
+              const y={responses:{},reasons:{}};
+              let latest=server,steps=0;
+              while(true){
+                const yn=plain(ctx.runYN(stats,y)),next=plain(ctx.runNext(stats,y));
+                eq(yn,latest.yn,label+' YN result');eq(next,latest.next,label+' YN offer');
+                const card=plain(ctx.bridge(stats,yn,data.axes));
+                const clear=stats.every(s=>s.status==='clear');
+                assert.equal(card.status,clear?'RESEARCH_PREVIEW':'WITHHELD',label+' card eligibility');
+                if(!steps){if(card.display)shown++;else withheld++}
+                if(!next)break;
+                for(const q of next.questions)y.responses[q.id]=['YES','NO','UNSURE'][(index+p+steps)%3];
+                assert.ok(Object.keys(y.responses).length<=8);
+                latest=d269ServerClassify({manifestIndex:index,values,skipKinds,ynState:y});
+                steps++;ynCount++;
+              }
+              count++;
+            }
+          }
+          assert.equal(count,1024);
+          console.log(JSON.stringify({forms:128,coreCases:count,ynBatches:ynCount,cardShown:shown,cardWithheld:withheld,scope:'synthetic only; no API or DB writes'}));
+          JS
+          node compare.mjs
