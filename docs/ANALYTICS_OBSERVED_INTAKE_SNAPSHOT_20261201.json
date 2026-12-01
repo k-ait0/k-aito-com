@@ -1,0 +1,423 @@
+{
+  "schema": "KAITO_OBSERVED_INTAKE_SNAPSHOT_V1",
+  "as_of_jst": "2026-12-01",
+  "source_acquisition_commit": "363a0da04692131db79ad2cf0dc5efccff97881a",
+  "source_registry": {
+    "path": "research/analytics/source_registry.v0.2.json",
+    "blob": "4868c921233540396d3e21fd77fa1edd70a10926",
+    "version": "0.2.0"
+  },
+  "inventory": {
+    "path": "research/analytics/acquisition_deltas/2026-11-20_data_only_inventory.json",
+    "blob": "13a4a872aa854a23809a69de164b2aeda5cbac28",
+    "cutoff": "2026-12-01 JST (delta40: 198 US Aggregate monthly return references, 49 exact overlaps, 19/20 annual rounding QA; earlier cutoffs retained)"
+  },
+  "status": "CANDIDATE_RECONCILIATION_ONLY",
+  "raw_bytes_inspected": false,
+  "actual_eligible_month_lists_supplied": false,
+  "actual_publication_approved": false,
+  "assets": [
+    {
+      "asset_id": "JP_EQUITY",
+      "provider_id": "JPX",
+      "series_contract": "TOPIX（配当込み）",
+      "series_kind": "INDEX_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_MONTHLY_ACADEMIC_MIRROR_PLUS_PRIOR_REFERENCE",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Official original bytes, rights and independent canonical return reconciliation pending.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_jp_us_annual_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_18_country_equity_bond_annual_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_topix_tr_monthly_reference_delta_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_topix_tr_monthly_reference_delta02_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_topix_tr_monthly_reference_delta03_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_topix_tr_monthly_reference_delta04_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta05_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta06_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta07_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta08_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_reit_reference_delta09_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jpy_short_assets_delta22_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta36_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "US_EQUITY",
+      "provider_id": "SPDJI",
+      "series_contract": "S&P 500 Total Return",
+      "series_kind": "INDEX_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_MONTHLY_ACADEMIC_MIRROR_PLUS_PRIOR_REFERENCE",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Official S&P 500 TR unavailable; Shiller legacy exact original missing; other mirrors and annual references not equivalent.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_jp_us_annual_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_18_country_equity_bond_annual_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_reit_reference_delta09_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_cetera_reference_delta10_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_mirror_delta11_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_month_end_delta12_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_ibbotson_mirror_delta13_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_gem_multiseries_delta14_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_pending_capture_delta16_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "GLOBAL_EQUITY",
+      "provider_id": "MSCI",
+      "series_contract": "MSCI ACWI Net Total Return",
+      "series_kind": "INDEX_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_MONTHLY_ACADEMIC_MIRROR_PLUS_PRIOR_REFERENCE",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "ACWI Net TR required; World/Kokusai/ex-Japan references are different benchmarks.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_18_country_equity_bond_annual_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_archival_monthly_tr_reit_bond_eafe_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_curvo_quarantine_bpi_oct_reference_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_gem_multiseries_delta14_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_msci_em_delta15_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_pending_capture_delta16_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jpy_short_assets_delta22_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta36_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "JP_BONDS",
+      "provider_id": "NOMURA_BPI",
+      "series_contract": "NOMURA-BPI 総合（配当・利息込み指数）",
+      "series_kind": "BOND_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_PUBLISHER_MONTHLY_BPI_PLUS_ACADEMIC_MODEL",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Official provider original bytes and rights unverified; sparse older levels not interpolated.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_jp_us_annual_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_18_country_equity_bond_annual_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_swinkels_jp_de_tips_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_swinkels_9_country_monthly_bonds_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_nomura_bpi_monthly_published_levels_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_curvo_quarantine_bpi_oct_reference_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_bpi_wgbi_delta18_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jpy_short_assets_delta22_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bond_reit_delta34_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta35_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta36_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta37_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta38_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "US_BONDS",
+      "provider_id": "BLOOMBERG_INDEX",
+      "series_contract": "Bloomberg US Aggregate Bond Index",
+      "series_kind": "BOND_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_MONTHLY_ARCHIVAL_MIRROR_PLUS_ANNUAL_RESEARCH",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Original provider bytes and rights unverified, USD conversion pending, rounded source annual discrepancy flagged, alternative series not reconciled.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_jp_us_annual_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_18_country_equity_bond_annual_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_archival_monthly_tr_reit_bond_eafe_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_swinkels_9_country_monthly_bonds_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_gem_multiseries_delta14_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_pending_capture_delta16_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_foreign_bond_delta39_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_us_agg_delta40_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "CASH_SHORT",
+      "provider_id": "BOJ",
+      "series_contract": "円短期金融市場金利を用いたキャッシュ仮定",
+      "series_kind": "RATE_MODEL_NOT_TR",
+      "acquisition_state": "PARTIAL_US_MONTHLY_RF_RESEARCH_MIRROR_JPY_RETURN_PENDING",
+      "website_rights_state": "PRIOR_CONSULTATION",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Rate and proxy NAV inputs not observed investable cash total return.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_cash_rf_tips_reference_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_gem_multiseries_delta14_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_pending_capture_delta16_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_cash_tips_delta19_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jpy_short_assets_delta22_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "GOLD",
+      "provider_id": "WORLD_BANK_PINK",
+      "series_contract": "Gold (US dollars per troy ounce)",
+      "series_kind": "COMMODITY_SPOT",
+      "acquisition_state": "PARTIAL_PUBLISHED_CANDIDATE",
+      "website_rights_state": "OPEN_METADATA_GATE",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Spot series not total return; provenance, definition and rights unresolved.",
+      "receipt_paths": []
+    },
+    {
+      "asset_id": "REIT",
+      "provider_id": "JPX",
+      "series_contract": "東証REIT指数（配当込み）、海外REITは別契約",
+      "series_kind": "INDEX_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_JP_AND_US_TR_PUBLISHED_REFERENCES_PLUS_ARCHIVAL_MIRROR",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Original JPX bytes/rights not authenticated; historical gaps remain.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_archival_monthly_tr_reit_bond_eafe_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_reit_tr_reference_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_tip_vnq_monthly_adjusted_price_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta07_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-28_us_equity_reit_reference_delta09_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_nareit_delta17_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta23_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta24_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta25_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta26_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta27_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta28_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jreit_delta29_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_jreit_delta30_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_jreit_delta31_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_jreit_delta32_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_jreit_delta33_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bond_reit_delta34_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "EM_EQUITY",
+      "provider_id": "MSCI",
+      "series_contract": "MSCI Emerging Markets Net Total Return",
+      "series_kind": "INDEX_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_MONTHLY_ACADEMIC_MIRROR_PLUS_PRIOR_REFERENCE",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Mirror currency and gross/net conventions unresolved; benchmark comparisons disagree.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_core_assets_priority_capture_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_ff_monthly_market_mirror_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_msci_em_delta15_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_pending_capture_delta16_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "DEV_EXUS_BONDS",
+      "provider_id": "FTSE_RUSSELL",
+      "series_contract": "FTSE World Government Bond Index（対象通貨範囲は別途確定）",
+      "series_kind": "BOND_TOTAL_RETURN",
+      "acquisition_state": "PARTIAL_8_COUNTRY_EX_US_MONTHLY_ACADEMIC_MODELS_NOT_AGGREGATE",
+      "website_rights_state": "LICENSE_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Country model returns and ex-Japan/annual ex-US references not locked developed ex-US monthly total return.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_jst_r6_18_country_equity_bond_annual_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_swinkels_jp_de_tips_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_swinkels_9_country_monthly_bonds_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_curvo_quarantine_bpi_oct_reference_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_bpi_wgbi_delta18_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_jpy_short_assets_delta22_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bond_reit_delta34_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_bpi_delta36_receipt.json",
+        "research/analytics/acquisition_deltas/2026-12-01_foreign_bond_delta39_receipt.json"
+      ]
+    },
+    {
+      "asset_id": "EXGOLD_COMMODITY",
+      "provider_id": "WORLD_BANK_PINK",
+      "series_contract": "Pink Sheet エネルギー/金属/農産物の月次現物価格",
+      "series_kind": "COMMODITY_SPOT",
+      "acquisition_state": "PARTIAL_PUBLISHED_CANDIDATE",
+      "website_rights_state": "OPEN_METADATA_GATE",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Spot prices not commodity futures total return; definition and rights unresolved.",
+      "receipt_paths": []
+    },
+    {
+      "asset_id": "INFLATION_LINKED",
+      "provider_id": "US_TREASURY",
+      "series_contract": "US Treasury TIPS実質イールドカーブによるモデル用入力",
+      "series_kind": "REAL_YIELD_MODEL_NOT_TR",
+      "acquisition_state": "PARTIAL_MONTHLY_ETF_ADJUSTED_PRICE_PROXY_PLUS_ISSUER_REFERENCE",
+      "website_rights_state": "PUBLIC_MODEL_INPUT_QA_PENDING",
+      "site_use_approved": false,
+      "canonical_private_intake_status": "HOLD",
+      "private_research_rights_verified_here": false,
+      "reason": "Real yields and adjusted-price fund proxies not locked observed total return.",
+      "receipt_paths": [
+        "research/analytics/acquisition_deltas/2026-11-25_swinkels_jp_de_tips_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-25_cash_rf_tips_reference_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-26_tip_vnq_monthly_adjusted_price_receipt.json",
+        "research/analytics/acquisition_deltas/2026-11-30_cash_tips_delta19_receipt.json"
+      ]
+    }
+  ],
+  "auxiliary": [
+    {
+      "aux_id": "FX",
+      "provider_id": "FED_BOARD",
+      "series_kind": "FX_RATE",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "CPI_JP",
+      "provider_id": "ESTAT",
+      "series_kind": "CPI_LEVEL",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "CPI_US",
+      "provider_id": "BLS",
+      "series_kind": "CPI_LEVEL",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "RATES_US",
+      "provider_id": "US_TREASURY",
+      "series_kind": "GOVERNMENT_YIELD",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "RATES_JP",
+      "provider_id": "BOJ",
+      "series_kind": "GOVERNMENT_YIELD",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "DIVIDENDS",
+      "provider_id": "SPDJI",
+      "series_kind": "DIVIDEND_INDEX",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "HEDGE_COST",
+      "provider_id": "BOJ",
+      "series_kind": "DERIVED_ESTIMATE",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    },
+    {
+      "aux_id": "CREDIT_SPREAD",
+      "provider_id": "US_TREASURY",
+      "series_kind": "BENCHMARK_ONLY",
+      "site_use_approved": false,
+      "status": "HOLD_UNVERIFIED_HERE"
+    }
+  ],
+  "conditional_coverage_caps": [
+    {
+      "asset_id": "JP_EQUITY",
+      "receipt_path": "research/analytics/acquisition_deltas/2026-11-28_topix_tr_monthly_reference_delta08_receipt.json",
+      "receipt_blob": "3348dd9d82cddcd2ff54d54178041eaea407c037",
+      "reported_observation_type": "INDEX_LEVEL",
+      "first_observation": "2007-03",
+      "last_observation": "2026-10",
+      "reported_contiguous_observations": 236,
+      "conditional_first_return_month": "2007-04",
+      "conditional_last_return_month": "2026-10",
+      "conditional_contiguous_return_months": 235,
+      "conditional_max_windows": {
+        "120": 116,
+        "240": 0,
+        "360": 0
+      },
+      "actual_eligible_windows": null
+    },
+    {
+      "asset_id": "JP_BONDS",
+      "receipt_path": "research/analytics/acquisition_deltas/2026-12-01_bpi_delta38_receipt.json",
+      "receipt_blob": "f81a8446facc968fea022ed495836d2f83719e11",
+      "reported_observation_type": "INDEX_LEVEL",
+      "first_observation": "2008-05",
+      "last_observation": "2026-10",
+      "reported_contiguous_observations": 222,
+      "conditional_first_return_month": "2008-06",
+      "conditional_last_return_month": "2026-10",
+      "conditional_contiguous_return_months": 221,
+      "conditional_max_windows": {
+        "120": 102,
+        "240": 0,
+        "360": 0
+      },
+      "actual_eligible_windows": null
+    },
+    {
+      "asset_id": "REIT",
+      "receipt_path": "research/analytics/acquisition_deltas/2026-12-01_jreit_delta33_receipt.json",
+      "receipt_blob": "48c2cd935ae2153167b45f304d18d46e64dde754",
+      "reported_observation_type": "INDEX_LEVEL",
+      "first_observation": "2009-12",
+      "last_observation": "2026-10",
+      "reported_contiguous_observations": 203,
+      "conditional_first_return_month": "2010-01",
+      "conditional_last_return_month": "2026-10",
+      "conditional_contiguous_return_months": 202,
+      "conditional_max_windows": {
+        "120": 83,
+        "240": 0,
+        "360": 0
+      },
+      "actual_eligible_windows": null
+    },
+    {
+      "asset_id": "US_BONDS",
+      "receipt_path": "research/analytics/acquisition_deltas/2026-12-01_us_agg_delta40_receipt.json",
+      "receipt_blob": "5dd3e06f0dfada0f0e51fe7f790c835f80d6ec19",
+      "reported_observation_type": "USD_MONTHLY_TOTAL_RETURN",
+      "first_observation": "2007-01",
+      "last_observation": "2023-06",
+      "reported_contiguous_observations": 198,
+      "conditional_first_return_month": "2007-01",
+      "conditional_last_return_month": "2023-06",
+      "conditional_contiguous_return_months": 198,
+      "conditional_max_windows": {
+        "120": 79,
+        "240": 0,
+        "360": 0
+      },
+      "actual_eligible_windows": null
+    }
+  ],
+  "notes": [
+    "No candidate promoted to approved research data. Metadata receipts are not original data.",
+    "Conditional coverage assumes all stated contiguous observations are valid, comparable and eligible; no FX/CPI intersection has been verified.",
+    "Raw values, source licenses, keys and canonical datasets are not copied."
+  ]
+}
