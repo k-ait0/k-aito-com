@@ -1,0 +1,43 @@
+name: A05 isolated container rehearsal
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-container-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - uses: actions/checkout@v4
+        with:
+          ref: 220c11ff218892bd0bc2de822bd961b95808e21f
+          path: rc
+      - name: Build disposable rehearsal image
+        run: |
+          set -euo pipefail
+          prefix=draft/review-artifacts/a05-styleb-v22-rc-browser-qa/
+          python "$prefix/assemble-styleb-staging.py" --research research --rc rc --out /tmp/a05-staging
+          cp "$prefix/Dockerfile.styleb-ci" /tmp/a05-staging/Dockerfile
+          docker build -t a05-styleb-ci:local /tmp/a05-staging
+      - name: Run with no external network and no public port
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f -v a05-ci-pg >/dev/null 2>&1 || true' EXIT
+          docker run -d --name a05-ci-pg --network none -e POSTGRES_DB=a05_d270_ci -e POSTGRES_USER=ci -e POSTGRES_PASSWORD=synthetic_ci_only postgres:16
+          for i in $(seq 1 30); do
+            if docker exec a05-ci-pg pg_isready -h 127.0.0.1 -U ci -d a05_d270_ci; then break; fi
+            sleep 2
+          done
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' a05-ci-pg)" = none
+          test -z "$(docker port a05-ci-pg)"
+          docker run --rm --network container:a05-ci-pg -e PGPASSWORD=synthetic_ci_only a05-styleb-ci:local
+          echo 'PASS isolated container rehearsal without external runtime network or public ports'

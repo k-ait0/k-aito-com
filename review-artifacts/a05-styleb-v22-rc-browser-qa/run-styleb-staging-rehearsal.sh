@@ -18,6 +18,10 @@ PY
 for f in schema_draft_v1.sql d264_integrity_patch_draft.sql d267_ephemeral_api_schema.sql styleb_projection_draft.sql styleb-reporting-role-draft.sql; do
   psql -X -v ON_ERROR_STOP=1 -f "sql/$f"
 done
-npm install --no-audit --no-fund --no-save --package-lock=false pg@8.16.3 jose@6.1.0
+if [ "${A05_CI_OFFLINE:-0}" = 1 ]; then
+  node -e "for(const [p,v] of [['pg','8.16.3'],['jose','6.1.0']])if(require('./node_modules/'+p+'/package.json').version!==v)throw Error('Dependency mismatch '+p)"
+else
+  npm install --no-audit --no-fund --no-save --package-lock=false pg@8.16.3 jose@6.1.0
+fi
 export A05_STYLEB_EXACT_HTML="$PWD/rc/index.html"
 node scripts/test-styleb-staging-rehearsal.mjs
