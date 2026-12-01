@@ -29,7 +29,6 @@ jobs:
       PGDATABASE: a05_d270_ci
       PGPASSWORD: synthetic_ci_only
       A05_D270_SANDBOX_MODE: synthetic-ephemeral-ci
-      PG_CONTAINER: ${{ job.services.postgres.id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +45,8 @@ jobs:
         with:
           node-version: '22'
       - name: Apply schemas and test in isolated transaction
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           prefix=draft/review-artifacts/a05-styleb-v22-rc-browser-qa/
