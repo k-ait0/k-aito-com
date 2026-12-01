@@ -17,3 +17,28 @@ The browser test serves exactly five named UI files on loopback, blocks all othe
 Node/file-level and actual Chromium run are **PENDING**. The current execution environment has Node 22.16.0 and Chromium but cannot resolve github.com; the connector can read text but not mount the exact current checkout. The pre-existing GitHub workflow policy remains unchanged; no automatic trigger or new workflow is added. Do not interpret this record as acceptance or authorize real market values. Existing production synthetic app remains unchanged.
 
 After browser QA: fix only confirmed defects; separately require source admission and independent real-data calculations before enabling research UI, then explicit permission for public release. The synthetic fixture screens are not an integrated observed-data calculation path.
+
+## Follow-up: actual Chromium in-memory draft interaction QA
+
+Source revision: `65fe505dc23bd84d56eaa5a6294018646de8b22a`.
+
+The two exact UTF-8 repository files were reconstructed in the local execution environment from connector-returned bytes and independently checked using Git blob SHA-1:
+
+| Path | Bytes | Git blob SHA |
+|---|---:|---|
+| research/analytics/analytics-observed-draft.html | 12862 | 9ffeee12fbfe18f1177cb1269c338dd724d864c8 |
+| research/analytics/analytics-observed-draft.js | 12434 | f28a57d59e744fb5420f90605c613536dfb62d4c |
+
+Node 22.16.0 `node --check` on the exact draft JS passed.
+
+Chromium 144.0.7559.96 actual loopback navigation was attempted for all four widths and blocked by administrator policy (ERR_BLOCKED_BY_ADMINISTRATOR); local file URL navigation was also blocked. No policy settings were modified. An independent, network-free in-memory DOM interaction harness used the exact HTML via set_content and evaluated the exact JS directly. This is a partial browser regression, not navigation/CSP/reload/storage acceptance.
+
+| Viewport | Assertions | Page errors | External requests |
+|---:|---:|---:|---:|
+| 320 | 24/24 | 0 | 0 |
+| 375 | 24/24 | 0 | 0 |
+| 390 | 24/24 | 0 | 0 |
+| 1280 | 24/24 | 0 | 0 |
+| Total | 96/96 | 0 | 0 |
+
+Covered: default draft, 12 asset rows, invalid weights and sub-basis-point input, pension/event add/remove and horizon limits, scenario persistence in memory and mismatch rejection, immutable saved drafts, page-level horizontal overflow before/after life rows, disabled analysis/comparison and no result on forced button enable. Screenshots were generated locally. No confirmed defects in this scope. Real HTTP/file navigation and CSP enforcement, browser reload/storage checks, readiness/result/comparison fixture navigation and full Node regression remain pending. No production or workflow changes; real data stays disconnected.
