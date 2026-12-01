@@ -1,0 +1,60 @@
+name: A05 single-container synthetic hosted candidate QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-hosted-oneshot-qa.yml']
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - uses: actions/checkout@v4
+        with:
+          ref: 220c11ff218892bd0bc2de822bd961b95808e21f
+          path: rc
+      - name: Build candidate from verified sources
+        run: |
+          set -euo pipefail
+          prefix=draft/review-artifacts/a05-styleb-v22-rc-browser-qa/
+          python "$prefix/assemble-styleb-staging.py" --research research --rc rc --out /tmp/a05-hosted
+          cp "$prefix/Dockerfile.styleb-hosted-oneshot-ci" /tmp/a05-hosted/Dockerfile
+          cp "$prefix/run-styleb-hosted-oneshot-ci.sh" /tmp/a05-hosted/
+          docker build -t a05-hosted-oneshot:local /tmp/a05-hosted
+      - name: Refuse unsafe runtime configurations
+        run: |
+          set -euo pipefail
+          reject() {
+            set +e
+            docker run --rm --network none "$@" a05-hosted-oneshot:local
+            code=$?
+            set -e
+            test "$code" = 64
+          }
+          reject
+          reject -e A05_HOSTED_REHEARSAL=synthetic-ephemeral-only -e DATABASE_URL=postgresql://invalid.invalid/db
+          reject -e A05_HOSTED_REHEARSAL=synthetic-ephemeral-only -e PGHOST=outside.invalid
+          reject -e A05_HOSTED_REHEARSAL=synthetic-ephemeral-only -e RAILWAY_VOLUME_MOUNT_PATH=/data
+          reject -e A05_HOSTED_REHEARSAL=synthetic-ephemeral-only -e PORT=8080
+          reject -e A05_HOSTED_REHEARSAL=synthetic-ephemeral-only -e RAILWAY_PUBLIC_DOMAIN=invalid.invalid
+          echo 'PASS 6 unsafe configurations refused'
+      - name: Execute fresh isolated one-shot container
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f -v a05-hosted-rehearsal >/dev/null 2>&1 || true' EXIT
+          docker create --name a05-hosted-rehearsal --network none -e A05_HOSTED_REHEARSAL=synthetic-ephemeral-only a05-hosted-oneshot:local
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' a05-hosted-rehearsal)" = none
+          test -z "$(docker port a05-hosted-rehearsal)"
+          docker start -a a05-hosted-rehearsal
+          test "$(docker inspect --format '{{.State.ExitCode}}' a05-hosted-rehearsal)" = 0
+          test "$(docker inspect --format '{{.State.Running}}' a05-hosted-rehearsal)" = false
+          docker rm -v a05-hosted-rehearsal
+          echo 'PASS one-shot process exited and disposable container removed'
