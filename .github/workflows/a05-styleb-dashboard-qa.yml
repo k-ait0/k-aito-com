@@ -1,0 +1,36 @@
+name: A05 synthetic dashboard Style B extension
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-dashboard-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reuse D265 and generate isolated synthetic dashboard
+        run: |
+          node research/scripts/a05-d265-build-synthetic-dashboard.mjs
+          node draft/review-artifacts/a05-styleb-v22-rc-browser-qa/build-styleb-dashboard-ci.mjs research/research/a05/generated/d265-synthetic-analytics-dashboard.html /tmp/a05-styleb-dashboard.html
+      - name: Browser QA
+        run: |
+          npm install --prefix /tmp/a05dash --no-audit --no-fund --no-save playwright@1.57.0
+          /tmp/a05dash/node_modules/.bin/playwright install --with-deps chromium webkit
+          NODE_PATH=/tmp/a05dash/node_modules node draft/review-artifacts/a05-styleb-v22-rc-browser-qa/test-styleb-dashboard-ci.cjs /tmp/a05-styleb-dashboard.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a05-styleb-synthetic-dashboard
+          path: /tmp/a05-styleb-dashboard.html
+          retention-days: 7
