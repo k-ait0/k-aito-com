@@ -1,0 +1,68 @@
+name: A05 isolated navigation acceptance
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-v22-navigation-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dd1fb8af6c106b6d31870dcac9307659bba7ee7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/a05nav --no-save --no-audit --no-fund playwright@1.57.0
+      - run: /tmp/a05nav/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Verify candidate navigation on local static server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m http.server 8080 --bind 127.0.0.1 > /tmp/a05nav-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 10); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          cat >/tmp/a05nav/qa.cjs <<'JS'
+          const {chromium,webkit}=require('playwright');
+          const assert=require('node:assert/strict');
+          const crypto=require('node:crypto');
+          const base='http://127.0.0.1:8080', lab='/projects/kidp/life-design-lab/',target=lab+'a05-styleb-v22/';
+          (async()=>{
+            let count=0;
+            for(const [name,engine] of Object.entries({chromium,webkit})){
+              const browser=await engine.launch();
+              try{
+                for(const [width,height] of [[320,568],[390,844],[768,1024],[1280,800]]){
+                  const context=await browser.newContext({viewport:{width,height}});
+                  const page=await context.newPage();
+                  const errs=[];
+                  page.on('pageerror',e=>errs.push(e.message));
+                  await context.route('**/*',r=>r.request().url().startsWith(base+'/')||r.request().url().startsWith('data:')?r.continue():r.abort());
+                  const res=await page.goto(base+lab);assert.equal(res.status(),200);
+                  const link=page.locator('a[href="'+target+'"]');assert.equal(await link.count(),1);
+                  assert.equal(await link.innerText(),'研究版を試す →');
+                  assert.equal(await page.locator('a[href="'+lab+'prototype/"]').count()>=1,true);
+                  const section=link.locator('xpath=ancestor::section');assert.match(await section.innerText(),/標準化された心理検査や適職判定ではありません/);
+                  assert.match(await section.innerText(),/回答は外部サーバーへ送信しません/);
+                  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'navigation overflow');
+                  await link.scrollIntoViewIfNeeded();assert.equal(await link.isVisible(),true);
+                  await link.focus();assert.equal(await link.evaluate(e=>e===document.activeElement),true);
+                  const [response]=await Promise.all([page.waitForResponse(r=>r.url()===base+target&&r.request().isNavigationRequest()),page.keyboard.press('Enter')]);
+                  assert.equal(response.status(),200);
+                  assert.equal(crypto.createHash('sha256').update(await response.body()).digest('hex'),'28d6ef7c201c0544d9debb521545f0453160fdd322832b5d1f7c715921ac44e3');
+                  await page.locator('#start').click();assert.equal(await page.locator('#counter').innerText(),'1 / 30');
+                  await page.goBack();await page.waitForURL(base+lab);
+                  assert.equal(await link.count(),1);
+                  assert.deepEqual(errs,[]);
+                  await context.close();count++;console.log('PASS',name,width,height);
+                }
+              } finally {await browser.close()}
+            }
+            assert.equal(count,8);console.log('PASS total',count);
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/a05nav/qa.cjs
