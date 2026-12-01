@@ -1,0 +1,47 @@
+name: A05 Style B additive DB projection QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-styleb-db-projection-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: a05_styleb_projection_ci
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: synthetic_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d a05_styleb_projection_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: research
+      - name: Run additive schema and rollback-only synthetic cases
+        env:
+          PGPASSWORD: synthetic_ci_only
+          PGHOST: 127.0.0.1
+          PGUSER: ci
+          PGDATABASE: a05_styleb_projection_ci
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -f research/research/a05/analytics/schema_draft_v1.sql
+          psql -v ON_ERROR_STOP=1 -f research/research/a05/analytics/d264_integrity_patch_draft.sql
+          psql -v ON_ERROR_STOP=1 -f draft/review-artifacts/a05-styleb-v22-rc-browser-qa/styleb_projection_draft.sql
+          psql -v ON_ERROR_STOP=1 -f draft/review-artifacts/a05-styleb-v22-rc-browser-qa/styleb_projection_synthetic_test.sql
+          test "$(psql -Atc 'SELECT count(*) FROM a05_analytics.styleb_snapshots')" = 0
+          echo 'PASS rollback: no stored test submissions'
