@@ -37,6 +37,8 @@ src=db.read_text()
 anchor='  await rebuild(db);\n  await audit(db,"ingestion-service","SUBMISSION_ACCEPTED","OK",1);'
 assert src.count(anchor)==1
 db.write_text('import {insertStyleBProjection} from "./a05-styleb-projection-ci.mjs";\n'+src.replace(anchor,'  await insertStyleBProjection(db,payload.submissionId,v);\n'+anchor))
+subprocess.run(["python3",str(own/"patch-styleb-yn-partial-ci.py"),str(db)],check=True)
+copy(own/"test-styleb-browser-payload-db-ci.mjs","scripts/test-styleb-browser-payload-db-ci.mjs")
 copy(own/"run-styleb-staging-rehearsal.sh","run.sh")
 copy(own/"STAGING_REHEARSAL_README.md","README.md")
 manifest={str(f.relative_to(a.out)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(a.out.rglob("*")) if f.is_file()}
