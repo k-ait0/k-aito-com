@@ -2,7 +2,7 @@
 const model=require('../research/analytics/analytics-observed-draft.js');
 function tests(model){
  let n=0;const ok=(v,l)=>{if(!v)throw Error(l);n++;};const reject=(f,l)=>{let r=false;try{f()}catch{r=true}ok(r,l);};
- const base={assets:[{asset_id:"JP_EQUITY",initial_yen:6000000,weight_bps:6000},{asset_id:"JP_BONDS",initial_yen:4000000,weight_bps:4000}],horizon_years:10,cashflow_timing:"MONTH_START",expense_mode:"CPI",monthly_contribution_yen:0,monthly_living_yen:100000,rebalance:{mode:"PERIODIC",interval_months:12}};
+ const base={assets:[{asset_id:"JP_EQUITY",initial_yen:6000000,weight_bps:6000},{asset_id:"JP_BONDS",initial_yen:4000000,weight_bps:4000}],horizon_years:10,cashflow_timing:"MONTH_START",expense_mode:"CPI",monthly_contribution_yen:0,monthly_living_yen:100000,rebalance:{mode:"PERIODIC",interval_months:12},pensions:[],one_time_events:[]};
  ok(model.validate(base).assets.length===2,"valid");
  reject(()=>model.validate({...base,horizon_years:31}),"horizon");
  reject(()=>model.validate({...base,assets:[base.assets[0]]}),"weights");
@@ -22,6 +22,30 @@ function tests(model){
  reject(()=>s.check([a,a]),"duplicate compare");
  reject(()=>s.save("",base),"label");s.remove(a);reject(()=>s.check([a,b]),"removed");
  for(let i=0;i<4;i++)s.save("N"+i,base);reject(()=>s.save("overflow",base),"limit");
+ const p={id:"P1",label:"年金",start_offset_months:0,end_offset_exclusive:120,monthly_yen:50000};
+ const ev={id:"E1",label:"修繕",offset_months:119,kind:"EXPENSE",amount_yen:300000};
+ const life={...base,pensions:[p],one_time_events:[ev]};
+ const core=model.toCoreDraft(life);
+ ok(core.horizon_months===120&&core.cashflow_plan.relative_pension_schedule[0].end_offset_exclusive===120,"end inclusive UI to exclusive Core");
+ ok(core.cashflow_plan.relative_one_time_events[0].offset_months===119&&!core.eligible_for_execution&&!core.simulation_performed,"last month and hold");
+ ok(!("label" in core.cashflow_plan.relative_pension_schedule[0])&&!Object.hasOwn(core.cashflow_plan,"annual_expense_inflation"),"Core keys and no double inflation");
+ reject(()=>model.validate({...life,horizon_years:9}),"short horizon");
+ reject(()=>model.validate({...life,pensions:[{...p,start_offset_months:120}]}),"start beyond");
+ reject(()=>model.validate({...life,pensions:[{...p,end_offset_exclusive:0}]}),"empty schedule");
+ reject(()=>model.validate({...life,pensions:[p,p]}),"duplicate pension");
+ reject(()=>model.validate({...life,one_time_events:[ev,ev]}),"duplicate event");
+ reject(()=>model.validate({...life,one_time_events:[{...ev,offset_months:120}]}),"event after horizon");
+ reject(()=>model.validate({...life,one_time_events:[{...ev,kind:"OTHER"}]}),"event kind");
+ reject(()=>model.validate({...life,pensions:[{...p,monthly_yen:-1}]}),"negative pension");
+ reject(()=>model.validate({...life,pensions:[{...p,label:""}]}),"empty label");
+ reject(()=>model.validate({...life,pensions:Array.from({length:21},(_,i)=>({...p,id:"P"+i}))}),"pension cap");
+ reject(()=>model.validate({...life,one_time_events:Array.from({length:501},(_,i)=>({...ev,id:"E"+i}))}),"event cap");
+ ok(model.validate({...life,pensions:Array.from({length:20},(_,i)=>({...p,id:"P"+i})),one_time_events:Array.from({length:500},(_,i)=>({...ev,id:"E"+i}))}).one_time_events.length===500,"max supported");
+ const newStore=model.makeStore();newStore.save("life",life);life.pensions[0]={...p,monthly_yen:1};
+ ok(newStore.list()[0].draft.pensions[0].monthly_yen===50000,"saved life deep copy");
+ const zero={...base,assets:base.assets.map(a=>({...a,initial_yen:0}))};
+ reject(()=>model.validate(zero),"no source of funding");
+ ok(model.validate({...zero,pensions:[p]}).pensions.length===1,"pension funding allowed");
  return n;
 }
 console.log('PASS observed draft assertions:',tests(model));
