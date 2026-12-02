@@ -1,0 +1,1311 @@
+{
+  "schema": "KAITO_ANALYTICS_REGRESSION_MANIFEST_V1",
+  "source_commit": "1a6545948d567ca700c77d289f8d4080db72b130",
+  "scope": "Pinned research source subset; legacy workflow files are inert test fixtures; no private evidence or data admission.",
+  "files": [
+    {
+      "path": ".github/workflows/analytics-cpi-2025-reference-capture-v30.yml",
+      "blob": "df7a4680c44fd9684b652b3fedbbaa849749a145",
+      "bytes": 1614
+    },
+    {
+      "path": ".github/workflows/analytics-mvp-browser-qa.yml",
+      "blob": "a26329e36f431d5debc27b7aaca1907074379549",
+      "bytes": 2710
+    },
+    {
+      "path": ".github/workflows/analytics-mvp-main-qa.yml",
+      "blob": "9c1a6d0afd4565cb806aa0ebedfb298110e89413",
+      "bytes": 744
+    },
+    {
+      "path": ".github/workflows/analytics-mvp-owner-package.yml",
+      "blob": "806174229d0975976cd718f2d77a5d17e7586a74",
+      "bytes": 1566
+    },
+    {
+      "path": ".github/workflows/analytics-mvp-remote-staging-qa.yml",
+      "blob": "3e5705fdbbb7c691300725101044df8c3fcbd376",
+      "bytes": 2557
+    },
+    {
+      "path": ".github/workflows/analytics-offline-browser-v033.yml",
+      "blob": "aaf09943631ea42811ef95740ff1c0ce15ad26ee",
+      "bytes": 2004
+    },
+    {
+      "path": ".github/workflows/analytics-offline-browser-v034.yml",
+      "blob": "d2d63771f3f9ba0daa7d0a0c7d557298edad4285",
+      "bytes": 2190
+    },
+    {
+      "path": ".github/workflows/analytics-owner-local-v035.yml",
+      "blob": "e38fb5d5f40f597d807da8a8ce2139a11062952e",
+      "bytes": 1770
+    },
+    {
+      "path": "docs/ANALYTICS_ADDITIONAL_CANDIDATE_RECOVERY_20261202.md",
+      "blob": "660808ab18d6828c2dabb38008b03f1db5713b89",
+      "bytes": 5984
+    },
+    {
+      "path": "docs/ANALYTICS_AUXILIARY_COVERAGE_RECONCILIATION_20261202.json",
+      "blob": "e5c8eefd5e657a5522f2a6efb6616a6fad0748f2",
+      "bytes": 17520
+    },
+    {
+      "path": "docs/ANALYTICS_CASHFLOW_AND_CPI_SETTLEMENT_PHASE_V0_24.md",
+      "blob": "1ed645d66d213b5aabcf9901d8c44a7b7e914fbb",
+      "bytes": 6266
+    },
+    {
+      "path": "docs/ANALYTICS_CORE_CONTRACT_V0_1.md",
+      "blob": "5081c6becca6fe97af6ca2e9ac5bbfc1142d462b",
+      "bytes": 10637
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_HISTORICAL_BASE_RELEASE_CHAIN_V0_26.md",
+      "blob": "ab767de01d61ca3d0de91a091cd2703410aab965",
+      "bytes": 6597
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_HISTORICAL_RELEASE_V026_STATE.md",
+      "blob": "34a710cfdc63f41f51e371612ff6935f30cf04c2",
+      "bytes": 2171
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_INTRADAY_PUBLICATION_V0_29.md",
+      "blob": "f4c01460825a5b407114cbd8c453ed1ff76c89a3",
+      "bytes": 4808
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_OFFICIAL_INTRADAY_V029.json",
+      "blob": "61de9e64f0cdae446791cd8a57ac25d19313c189",
+      "bytes": 1984
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_OFFICIAL_MONTHLY_EVIDENCE_V0_27.json",
+      "blob": "482c2d01a66a1a33f5b98706323f5d18a9e1efe5",
+      "bytes": 2583
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_OFFICIAL_REFERENCE_CAPTURE_V0_30.md",
+      "blob": "88aae08fbef5cdd4ae17824d5e13d1b12e858ad3",
+      "bytes": 8132
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_OFFICIAL_RELEASE_EVIDENCE_V0_27.md",
+      "blob": "28b1f361f064b582fdd5829a35a01b66b799099c",
+      "bytes": 4541
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_PUBLISHED_VINTAGE_ASOF_V0_25.md",
+      "blob": "8f209152625753569c7a178c93a13a529b6c88b9",
+      "bytes": 6659
+    },
+    {
+      "path": "docs/ANALYTICS_CPI_REAL_CAPTURE_EVIDENCE_V0_30.json",
+      "blob": "a0f6d4a1d7d86c44cda33c20de2b4313ea13ee3c",
+      "bytes": 1428
+    },
+    {
+      "path": "docs/ANALYTICS_ENCRYPTED_ARTIFACT_RECEIPT_V0_10.json",
+      "blob": "7faf250aefbd5d3a4aa1f791ed151dcbf79de30c",
+      "bytes": 2198
+    },
+    {
+      "path": "docs/ANALYTICS_ENCRYPTED_V011_VERIFICATION.json",
+      "blob": "5e66a50545e0b32e51f81c44e829ee82e9e3d2ee",
+      "bytes": 1640
+    },
+    {
+      "path": "docs/ANALYTICS_EXTERNAL_INPUT_CONCORDANCE_V0_15.md",
+      "blob": "764f9f83eed972ae2a288e2ba925eb909ae1900a",
+      "bytes": 5194
+    },
+    {
+      "path": "docs/ANALYTICS_FIVE_ASSET_CONNECTION_PREFLIGHT_20261202.md",
+      "blob": "46401fa24b7d4cbb2352ad0ce1da2fe950905428",
+      "bytes": 3365
+    },
+    {
+      "path": "docs/ANALYTICS_FX_CHANNEL_REVIEW_20261202.md",
+      "blob": "3726b4766ee40ecb9b9182c5d82ebb8d842fb778",
+      "bytes": 4241
+    },
+    {
+      "path": "docs/ANALYTICS_FX_CHANNEL_SENSITIVITY_20261202.json",
+      "blob": "19ce5dc893453716505444fb918c335b6a122a19",
+      "bytes": 111476
+    },
+    {
+      "path": "docs/ANALYTICS_FX_RELEASE_XML_EVIDENCE_20261202.md",
+      "blob": "4841f5414f3039d75d7ae9b23f058ddf7b56212b",
+      "bytes": 3590
+    },
+    {
+      "path": "docs/ANALYTICS_HISTORICAL_CPI_LIVING_EXPENSE_V0_13.md",
+      "blob": "4f8e62a6626a61dbeb6bcb023021e2ee7d31c7bf",
+      "bytes": 5534
+    },
+    {
+      "path": "docs/ANALYTICS_JP_CPI_CONSECUTIVE_ASOF_V028.md",
+      "blob": "a18e5fa63c0dc83cc7ea11f65426703a5f64aa28",
+      "bytes": 5630
+    },
+    {
+      "path": "docs/ANALYTICS_JP_CPI_RELEASE_SEQUENCE_V028.json",
+      "blob": "3210e5c1a0fcaa24601c0fd4db828f2177d00176",
+      "bytes": 1977
+    },
+    {
+      "path": "docs/ANALYTICS_JP_CPI_STANDALONE_PARITY_20261202.md",
+      "blob": "b17500be40fb3a2be9a29b31b4e7409125470fe8",
+      "bytes": 4119
+    },
+    {
+      "path": "docs/ANALYTICS_LIFECYCLE_CORE_V0_3.md",
+      "blob": "8391e1d59812c12794d84fb5376160dc710586a4",
+      "bytes": 5978
+    },
+    {
+      "path": "docs/ANALYTICS_MVP_MAIN_DEVELOPMENT.md",
+      "blob": "a4bda390a9ff2cfc2d3d352205b4a11a9e256834",
+      "bytes": 10472
+    },
+    {
+      "path": "docs/ANALYTICS_MVP_RC1_OWNER_README.md",
+      "blob": "4e33c64400a7a4f8aa107483eab2ff155347706c",
+      "bytes": 2075
+    },
+    {
+      "path": "docs/ANALYTICS_OBSERVED_DATA_INTEGRATION_GATE_20261201.md",
+      "blob": "9309973179156fa582fa95bf76edefc6d6693dec",
+      "bytes": 4348
+    },
+    {
+      "path": "docs/ANALYTICS_OBSERVED_INTAKE_SNAPSHOT_20261201.json",
+      "blob": "8e624bc89c0d30f8153994272ae7bc38d7f94276",
+      "bytes": 22377
+    },
+    {
+      "path": "docs/ANALYTICS_OBSERVED_UI_QA_20261202.md",
+      "blob": "4e58b0526ab9e8b4ba46e4896610fd1416a1fd04",
+      "bytes": 6164
+    },
+    {
+      "path": "docs/ANALYTICS_PAIRED_CPI_ACCOUNTING_AUDIT_V0_14.md",
+      "blob": "e6762027add89eab442c53fb1e70cd7720262b1b",
+      "bytes": 7418
+    },
+    {
+      "path": "docs/ANALYTICS_PENSION_END_CONTRACT_V0_23.md",
+      "blob": "1be6774b4b7578c675daadf833e268b0b079cf14",
+      "bytes": 3681
+    },
+    {
+      "path": "docs/ANALYTICS_PORTFOLIO_CORE_V0_6.md",
+      "blob": "def0487c9da9b9530662e8a77903a856ebf5c86d",
+      "bytes": 4313
+    },
+    {
+      "path": "docs/ANALYTICS_PORTFOLIO_LIFECYCLE_INTEGRATION_V0_7.md",
+      "blob": "5fcb52e33cca95199dd184128928c8358ba84114",
+      "bytes": 4642
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_BACKUP_TO_RESTORE_V0_18.md",
+      "blob": "82b7b1d721ba66fdc824b03ccb8e34a140c46853",
+      "bytes": 4860
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_BYTE_QA_V0_9.md",
+      "blob": "1a864179f5661893132c085e8950ed4f3b8081fb",
+      "bytes": 6636
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_CANDIDATE_RECONCILIATION_20261202.md",
+      "blob": "bef710e516fa5fb8904b5b47d3f73f4287db2f68",
+      "bytes": 3388
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_HANDOFF_V0_12.md",
+      "blob": "9fb1c0127734c05475954ea35db7dcf8b87ad3c4",
+      "bytes": 7804
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_INTAKE_BYTE_GATE_20261202.md",
+      "blob": "dbd6fa39c5d6a6501bd38f35d2935e8bfb7d1f5c",
+      "bytes": 3496
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_NORMALIZATION_AND_RETENTION_V0_10.md",
+      "blob": "439760fdca800505e865637210a6073d0d914ebf",
+      "bytes": 7419
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_PROVENANCE_BOUNDARY_V0_17.md",
+      "blob": "498a1645b0ea3f1cb22b14161aa8fdc71e572970",
+      "bytes": 2740
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_RECOVERY_AND_HANDOFF_V0_11.md",
+      "blob": "afe9ff06983aa5775504adcefa6f587c0463cdc7",
+      "bytes": 4136
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_SHILLER_JPY_GATE_V0_8.md",
+      "blob": "dc82faca10ef8d84f3c5f44f4b35ed0666154782",
+      "bytes": 5295
+    },
+    {
+      "path": "docs/ANALYTICS_PRIVATE_SHILLER_SOURCE_RECOVERY_V0_19.md",
+      "blob": "f6b966c354e983475d55c4cf4d0e3b1ae27f8b0b",
+      "bytes": 5354
+    },
+    {
+      "path": "docs/ANALYTICS_PROVENANCE_FAIL_CLOSED_V0_16.md",
+      "blob": "32d86a8295c17e03e0a5f2d6021951f28a0af6d5",
+      "bytes": 4506
+    },
+    {
+      "path": "docs/ANALYTICS_PUBLIC_SHILLER_CANDIDATE_AND_READINESS_V0_20.md",
+      "blob": "4b2d27444513e6f4c0ed1feb72d7baa30dd8f475",
+      "bytes": 6688
+    },
+    {
+      "path": "docs/ANALYTICS_REMAINING_SEVEN_ASSET_ADMISSION_20261202.md",
+      "blob": "c02feccb486219d8c55610af5e5dea77eb9cb544",
+      "bytes": 6757
+    },
+    {
+      "path": "docs/ANALYTICS_ROLLING_LIFECYCLE_V0_4.md",
+      "blob": "62f00afefc67e69906626448c7c010704e62af54",
+      "bytes": 6108
+    },
+    {
+      "path": "docs/ANALYTICS_ROLLING_UI_V0_5.md",
+      "blob": "8c3a3453ba60eea6712e02ef630931b28973bb38",
+      "bytes": 2461
+    },
+    {
+      "path": "docs/ANALYTICS_ROLLING_UI_V0_5_STATUS.md",
+      "blob": "0617478aa68e9a91a19e759f01f8532182edc282",
+      "bytes": 2497
+    },
+    {
+      "path": "docs/ANALYTICS_SCENARIO_COMPARISON_V0_2.md",
+      "blob": "a963797f96a63c4fd00eb56da82c07ff70e3f4a3",
+      "bytes": 4184
+    },
+    {
+      "path": "docs/ANALYTICS_SHILLER_PUBLIC_CANDIDATE_V0_20_AGGREGATES.json",
+      "blob": "9b8ef90e9d0ca26baeacd5c9222859602fa83901",
+      "bytes": 1865
+    },
+    {
+      "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_BOUNDARY_V022_AGGREGATES.json",
+      "blob": "b27ea2d6898468adedcd992b1f6decbf86ae08f0",
+      "bytes": 4850
+    },
+    {
+      "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_BOUNDARY_V0_22.md",
+      "blob": "89c33700fc74dd7bd1ca66b5d4d09bb93825d78f",
+      "bytes": 4382
+    },
+    {
+      "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_STRESS_V0_21.md",
+      "blob": "4267136cae59195e5acfbf1d5d9541510398c72a",
+      "bytes": 5101
+    },
+    {
+      "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_V021_RESEARCH_AGGREGATES.json",
+      "blob": "c92db8a64bff65235ad0b5f1902ddf05a48f424e",
+      "bytes": 17065
+    },
+    {
+      "path": "docs/ANALYTICS_US_AGG_CANDIDATE_CONFLICT_REVIEW_20261202.md",
+      "blob": "fa00a743f82561dae890ec34a1436bb0a3303635",
+      "bytes": 3747
+    },
+    {
+      "path": "docs/ANALYTICS_V014_SOURCE_AND_TEST_MANIFEST.json",
+      "blob": "10d1fba4df3c6d57ebbd150bf327814f10ff32f7",
+      "bytes": 1762
+    },
+    {
+      "path": "docs/ANALYTICS_V015_SOURCE_AND_TEST_MANIFEST.json",
+      "blob": "25ecf6bdd68d26cf38bff8b6b1164088d16362bd",
+      "bytes": 1045
+    },
+    {
+      "path": "docs/ANALYTICS_V020_SOURCE_MANIFEST.json",
+      "blob": "ac978f5bf60d0b21c2a71c522c6b7d43fb42b257",
+      "bytes": 1321
+    },
+    {
+      "path": "docs/ANALYTICS_V031_COMPLETION_GATES.json",
+      "blob": "85100be745905b23ed73ed6071aef62dcd7f3b20",
+      "bytes": 2039
+    },
+    {
+      "path": "docs/ANALYTICS_V031_ENCRYPTED_EVIDENCE_RETENTION_AND_RELEASE_GATES.md",
+      "blob": "a8711b920eded5e88163a8b916b65a702a8f1c2d",
+      "bytes": 3572
+    },
+    {
+      "path": "docs/ANALYTICS_V032_ACCEPTANCE_GATES.json",
+      "blob": "00ddf318706bf4ecd53d0507eb9d87ce871b0b13",
+      "bytes": 1857
+    },
+    {
+      "path": "docs/ANALYTICS_V032_OFFLINE_UI_ACCEPTANCE.md",
+      "blob": "1b70f86203d80ab83b051891c325791f36055d3e",
+      "bytes": 4466
+    },
+    {
+      "path": "docs/ANALYTICS_V033_BROWSER_ACCEPTANCE_PLAN.md",
+      "blob": "88bcde41ba9fd213913c82445a9d721877c42287",
+      "bytes": 8156
+    },
+    {
+      "path": "docs/ANALYTICS_V034_UI_ACCEPTANCE.md",
+      "blob": "d31c63cdfe5b1e3bae3dd71d6a51fc230a104f40",
+      "bytes": 5403
+    },
+    {
+      "path": "docs/ANALYTICS_V035_GATES.json",
+      "blob": "cd7860ab1c08d36bc5bcc7e92869f7c821bfc3de",
+      "bytes": 4175
+    },
+    {
+      "path": "docs/ANALYTICS_V035_OWNER_LOCAL_HANDOFF.md",
+      "blob": "3d731773fab0bcc34ee636bbd6bf1fe5f4e93229",
+      "bytes": 7810
+    },
+    {
+      "path": "examples/cpi-asof-v025-SYNTHETIC.json",
+      "blob": "240be26ec6defce26da022febed63d394986fc18",
+      "bytes": 1563
+    },
+    {
+      "path": "examples/cpi-chain-v026-SYNTHETIC.json",
+      "blob": "97036045aad8243382228cec1be7771b1605c2cc",
+      "bytes": 2346
+    },
+    {
+      "path": "lab/analytics/research-preview.html",
+      "blob": "80e5ebb838660611efe45c24fbdf32b0e29697c7",
+      "bytes": 30136
+    },
+    {
+      "path": "lab/analytics/rolling-preview.app.js",
+      "blob": "002e3c69c62d817531b27bfe645f7f16725ff2f7",
+      "bytes": 10573
+    },
+    {
+      "path": "lab/analytics/rolling-preview.html",
+      "blob": "138033b0e30d1177a600f113548b9b32a5d45213",
+      "bytes": 47312
+    },
+    {
+      "path": "lab/analytics/rolling-preview.template.html",
+      "blob": "f3912bb030c2d59af4e3de388e4e04817d3d5113",
+      "bytes": 12392
+    },
+    {
+      "path": "lib/analytics/analytics-mvp-bridge.cjs",
+      "blob": "62f5132c48fc2db48f10c76918daab9c66c1507b",
+      "bytes": 15395
+    },
+    {
+      "path": "lib/analytics/candidate-cpi-integration.cjs",
+      "blob": "f093d20c31524cd3f465a3421d0ff9bb4aa7e737",
+      "bytes": 2447
+    },
+    {
+      "path": "lib/analytics/cashflow-core.cjs",
+      "blob": "996ff4ce258664127d72629dfdb66c959312095d",
+      "bytes": 7134
+    },
+    {
+      "path": "lib/analytics/cpi-historical-release-contract-v026.cjs",
+      "blob": "75509b484e78a144f0f9b7734a816437a439523b",
+      "bytes": 5587
+    },
+    {
+      "path": "lib/analytics/cpi-official-consecutive-v028.cjs",
+      "blob": "f2d45d20dea75f0ea27c7404197e9258ebda411c",
+      "bytes": 6761
+    },
+    {
+      "path": "lib/analytics/cpi-official-intraday-v029.cjs",
+      "blob": "c9f167ce9e457276848c2fbd79f1641480012a79",
+      "bytes": 6274
+    },
+    {
+      "path": "lib/analytics/cpi-official-release-evidence-v027.cjs",
+      "blob": "e00eec816a93100b700548f89cb755b78069bf83",
+      "bytes": 6445
+    },
+    {
+      "path": "lib/analytics/cpi-published-vintages.cjs",
+      "blob": "f81b007e2a2a078c348eaad35acddcef5db6595f",
+      "bytes": 5395
+    },
+    {
+      "path": "lib/analytics/cpi-reference-capture-v030.cjs",
+      "blob": "ff32271401d9537e7499e14bb09d3d40d2560d93",
+      "bytes": 6081
+    },
+    {
+      "path": "lib/analytics/cpi-reference-restore-v030.cjs",
+      "blob": "5ac2905711d831dbb50c524382e919aed9573608",
+      "bytes": 6074
+    },
+    {
+      "path": "lib/analytics/domestic-index-candidate.cjs",
+      "blob": "aedfa6897e797a763d478e1f623c81d28923e750",
+      "bytes": 3300
+    },
+    {
+      "path": "lib/analytics/encrypted-artifact-audit.cjs",
+      "blob": "2a566e211ca9dc0908e9c278e6fa469025cdb95d",
+      "bytes": 5716
+    },
+    {
+      "path": "lib/analytics/jp-cpi-candidate.cjs",
+      "blob": "e00b95cbc3347f0291948dea7a32154e8568ec9b",
+      "bytes": 2316
+    },
+    {
+      "path": "lib/analytics/lifecycle-core.cjs",
+      "blob": "fa2e6a3bf70cde1086e1085a19345797ff4a2cb5",
+      "bytes": 5698
+    },
+    {
+      "path": "lib/analytics/observed-coverage-preflight.cjs",
+      "blob": "a13619ab724e5fd972e0f095e2dd709c904d17e3",
+      "bytes": 3879
+    },
+    {
+      "path": "lib/analytics/offline-preview-v032.cjs",
+      "blob": "dff2e70467a2c8a05b997f25793b64b30b05fadd",
+      "bytes": 6812
+    },
+    {
+      "path": "lib/analytics/portfolio-compare.cjs",
+      "blob": "0f85e1fefb3f709401fec80d6b28cdfce062dc9c",
+      "bytes": 3807
+    },
+    {
+      "path": "lib/analytics/portfolio-core.cjs",
+      "blob": "e3ba9d4f4506a185d1d4683a9f5199eec9c9ad17",
+      "bytes": 11716
+    },
+    {
+      "path": "lib/analytics/portfolio-input-audit.cjs",
+      "blob": "c7b7425d92325ffbbf9dc33184f7954ad0f6375c",
+      "bytes": 7292
+    },
+    {
+      "path": "lib/analytics/portfolio-ledger-audit.cjs",
+      "blob": "4551a9a125683379d80a1e2db098d7c245d0c88d",
+      "bytes": 7776
+    },
+    {
+      "path": "lib/analytics/private-backup-bridge.cjs",
+      "blob": "5daaad18f7b286982da5809767ba69bf639d3b52",
+      "bytes": 7553
+    },
+    {
+      "path": "lib/analytics/private-canonical-csv.cjs",
+      "blob": "32a01d7f479f473ee6015d0a3a0d3f58f50c4cb9",
+      "bytes": 2413
+    },
+    {
+      "path": "lib/analytics/private-cpi-benchmark-research.cjs",
+      "blob": "1e77f6d298d0c94bab7da9cf178cfdc7c4391203",
+      "bytes": 2993
+    },
+    {
+      "path": "lib/analytics/private-cpi-rolling-research.cjs",
+      "blob": "12f36947ae79b5ccdb80adfb110a77ddabc48c57",
+      "bytes": 4916
+    },
+    {
+      "path": "lib/analytics/private-evidence-restore.cjs",
+      "blob": "95add47fabb6f2835f5b3b5740777e53419588ba",
+      "bytes": 11555
+    },
+    {
+      "path": "lib/analytics/private-five-asset-connection-preflight.cjs",
+      "blob": "0c6f78a53eada8962cb1227c1d2eaf0a4b3111c0",
+      "bytes": 4447
+    },
+    {
+      "path": "lib/analytics/private-handoff-builder.cjs",
+      "blob": "cc5376a19885ea856e33339e73f89f6172483f7c",
+      "bytes": 11244
+    },
+    {
+      "path": "lib/analytics/private-historical-adapter.cjs",
+      "blob": "7b2c66f85cd39afdc66bc5a9ee9d9cb42eee762a",
+      "bytes": 7021
+    },
+    {
+      "path": "lib/analytics/private-intake-byte-gate.cjs",
+      "blob": "0189387a5391162bca78991f4487e9e0fec485b9",
+      "bytes": 6436
+    },
+    {
+      "path": "lib/analytics/private-jp-cpi-parity.cjs",
+      "blob": "3c726dd9a3e6a29361be7eab916f03e140b72b04",
+      "bytes": 5297
+    },
+    {
+      "path": "lib/analytics/private-jpy-e2e.cjs",
+      "blob": "331391d8341db6255cd671e5ca9278636890f9fb",
+      "bytes": 9397
+    },
+    {
+      "path": "lib/analytics/private-normalization-parity.cjs",
+      "blob": "ed4b54db9e63b44b1b73bb2b259f74d333b1f4e8",
+      "bytes": 8796
+    },
+    {
+      "path": "lib/analytics/private-readiness-v20.cjs",
+      "blob": "d75668d4d9ae68d5b0c7d6c1bb7c6358ff7d2971",
+      "bytes": 4995
+    },
+    {
+      "path": "lib/analytics/private-shiller-jpy-adapter.cjs",
+      "blob": "5aee23f77659f36c372465df1fcb9a69f2eafbfc",
+      "bytes": 10975
+    },
+    {
+      "path": "lib/analytics/private-shiller-raw-reader.cjs",
+      "blob": "47d03a4e90cdbbf13bfcbe2a704bf92f412ba80e",
+      "bytes": 1792
+    },
+    {
+      "path": "lib/analytics/private-shiller-recovery.cjs",
+      "blob": "834e409a4065516d66ec69462112f20afb24832a",
+      "bytes": 7428
+    },
+    {
+      "path": "lib/analytics/public-shiller-candidate-v20.cjs",
+      "blob": "0e23e4d1e49ac3c25f4683e178f079cc5fbf0d17",
+      "bytes": 5478
+    },
+    {
+      "path": "lib/analytics/public-shiller-withdrawal-boundary-v22.cjs",
+      "blob": "e07018138e1cbf4569c1769eacbbb9c623121f5d",
+      "bytes": 7695
+    },
+    {
+      "path": "lib/analytics/public-shiller-withdrawal-stress-v21.cjs",
+      "blob": "af7f77f2ad35bf8414ea34569e305eef5b083fb8",
+      "bytes": 7349
+    },
+    {
+      "path": "lib/analytics/restored-evidence-inventory.cjs",
+      "blob": "657202b7a39779e658c90cf0d92a8d266eb13515",
+      "bytes": 5232
+    },
+    {
+      "path": "lib/analytics/rolling-compare-display-fixture.cjs",
+      "blob": "4e0e05dccbf37bf60df258f38ce1f19e2e1d428e",
+      "bytes": 9946
+    },
+    {
+      "path": "lib/analytics/rolling-cpi-benchmark.cjs",
+      "blob": "8bb597f307d824f15e042f1a627cb1425e41baeb",
+      "bytes": 6226
+    },
+    {
+      "path": "lib/analytics/rolling-display-fixture.cjs",
+      "blob": "eb0f583f6a33c672cec86fe6a8593fb22173bdad",
+      "bytes": 7839
+    },
+    {
+      "path": "lib/analytics/rolling-lifecycle.cjs",
+      "blob": "1390c989f999768330c9686c35847ec3d37f254d",
+      "bytes": 7700
+    },
+    {
+      "path": "lib/analytics/rolling-plan-compare.cjs",
+      "blob": "4af063d3a763c1a3fb2a3ba2a6911b6ff981f236",
+      "bytes": 3694
+    },
+    {
+      "path": "lib/analytics/rolling-portfolio-compare.cjs",
+      "blob": "7d250a869971093ae4be179f400762368559a8af",
+      "bytes": 3642
+    },
+    {
+      "path": "lib/analytics/rolling-portfolio-cpi-asof.cjs",
+      "blob": "bd501ab52d42ce5c39e52307449de8de3b6887d2",
+      "bytes": 7106
+    },
+    {
+      "path": "lib/analytics/rolling-portfolio-cpi-chain-v026.cjs",
+      "blob": "032614b1400130169b4317fbc55ddfe249513f96",
+      "bytes": 7062
+    },
+    {
+      "path": "lib/analytics/rolling-portfolio-cpi.cjs",
+      "blob": "e992c0a461a7dc70681c3c1e2b68d456991d65b1",
+      "bytes": 9271
+    },
+    {
+      "path": "lib/analytics/rolling-portfolio-lifecycle.cjs",
+      "blob": "2b24b778e80acb842d52c31af6cce9fdf6daa7b5",
+      "bytes": 10817
+    },
+    {
+      "path": "lib/analytics/scenario-compare.cjs",
+      "blob": "ef3eb6e0c356c18df6c5b0f78312eeaa28e7f652",
+      "bytes": 5427
+    },
+    {
+      "path": "lib/analytics/usd-return-candidate.cjs",
+      "blob": "996c5c1c0aaeb96aece123ec14e311de1bb55266",
+      "bytes": 4604
+    },
+    {
+      "path": "research/analytics/K_Aito_Analytics_Offline_Preview_v032.html",
+      "blob": "911f1df27b2ae2e4cd1d2c02b1622d54f5dc263b",
+      "bytes": 79546
+    },
+    {
+      "path": "research/analytics/analytics-mvp.browser.js",
+      "blob": "cdaf7afbdd585a2b69fef30bd845d1bc5d33ab8f",
+      "bytes": 28741
+    },
+    {
+      "path": "research/analytics/analytics-mvp.css",
+      "blob": "33b5777e3cedd11fa20eb3a5b5b19a4c7c4230c4",
+      "bytes": 11519
+    },
+    {
+      "path": "research/analytics/analytics-mvp.template.html",
+      "blob": "f4ba6592744e6ba42f4d28b01a6ce4a0aa6c073a",
+      "bytes": 11611
+    },
+    {
+      "path": "research/analytics/analytics-observed-compare-fixture.html",
+      "blob": "9872d1d73831524b48922e57f10fbe64074be08e",
+      "bytes": 9905
+    },
+    {
+      "path": "research/analytics/analytics-observed-draft.html",
+      "blob": "9ffeee12fbfe18f1177cb1269c338dd724d864c8",
+      "bytes": 12862
+    },
+    {
+      "path": "research/analytics/analytics-observed-draft.js",
+      "blob": "f28a57d59e744fb5420f90605c613536dfb62d4c",
+      "bytes": 12434
+    },
+    {
+      "path": "research/analytics/analytics-observed-readiness.html",
+      "blob": "8c3d01178b18e19c619ac7b093aaff029d1313a4",
+      "bytes": 15496
+    },
+    {
+      "path": "research/analytics/analytics-observed-result-fixture.html",
+      "blob": "eeb5c66d8646333179707c4f542f0be8d7422494",
+      "bytes": 6033
+    },
+    {
+      "path": "research/analytics/bls_private_bundle_public_key_20261111.pem",
+      "blob": "afb21881dee992a2b1729decde62f3cb20c37bd1",
+      "bytes": 625
+    },
+    {
+      "path": "research/analytics/offline-preview-v032.browser.js",
+      "blob": "0fce3a02a09a9fee15a9c42e76d5b3726e2efafe",
+      "bytes": 7462
+    },
+    {
+      "path": "research/analytics/offline-preview-v032.css",
+      "blob": "30c5331936c40052fe8cc6905876d2a7835eddb4",
+      "bytes": 5438
+    },
+    {
+      "path": "research/analytics/offline-preview-v032.template.html",
+      "blob": "6e356b7d7e5efc5676df2b465846dc9e3228c04b",
+      "bytes": 4725
+    },
+    {
+      "path": "scripts/analyze-analytics-shiller-candidate-v20.cjs",
+      "blob": "ee1dfb87787848f5a824bcb8af4cd3c3fb301e56",
+      "bytes": 1305
+    },
+    {
+      "path": "scripts/audit-analytics-cpi-reference-schema-v035.py",
+      "blob": "1e2a6e6c862c70d5c807a3e95edaa24dafc6cae4",
+      "bytes": 4640
+    },
+    {
+      "path": "scripts/audit-analytics-fed-release-xml.py",
+      "blob": "ff33e78aac15ed3935c55a24ce296d09794247d5",
+      "bytes": 8351
+    },
+    {
+      "path": "scripts/backup-analytics-encrypted-artifacts.cjs",
+      "blob": "07eba632b05d29c92800171b3fa6bc2597bfc8e7",
+      "bytes": 3885
+    },
+    {
+      "path": "scripts/build-analytics-mvp.cjs",
+      "blob": "fd9e6b3098bd579e493a6941900bc0d4e493c945",
+      "bytes": 2993
+    },
+    {
+      "path": "scripts/build-analytics-observed-readiness.cjs",
+      "blob": "c9326b873c6534b15471dc12f1edc5d16a99955e",
+      "bytes": 12126
+    },
+    {
+      "path": "scripts/build-analytics-offline-preview-v032.cjs",
+      "blob": "278ad600bd067c04cb54cdcc91053b0f27c9b738",
+      "bytes": 2926
+    },
+    {
+      "path": "scripts/build-analytics-rolling-preview.cjs",
+      "blob": "a43c8b826fa51f627818a0c8234b73488cc092e0",
+      "bytes": 1528
+    },
+    {
+      "path": "scripts/capture-analytics-cpi-reference-v30.cjs",
+      "blob": "7ae4ac043849bd6e9ac8899899f4f3f1df062406",
+      "bytes": 1037
+    },
+    {
+      "path": "scripts/check-analytics-cpi-consecutive-v28.cjs",
+      "blob": "220559730b6dd748bd8a26f76754fb31a2e4b256",
+      "bytes": 1802
+    },
+    {
+      "path": "scripts/check-analytics-cpi-evidence-v27.cjs",
+      "blob": "6a23820d0e2b35d93ef3ad7a2960591f57139b14",
+      "bytes": 1774
+    },
+    {
+      "path": "scripts/check-analytics-cpi-intraday-v29.cjs",
+      "blob": "99e284908a503115d1e74396332fc69191563ee2",
+      "bytes": 929
+    },
+    {
+      "path": "scripts/check-analytics-private-readiness-v20.cjs",
+      "blob": "7ca1d8c043c7cbfd08857a9475179d45c13dd105",
+      "bytes": 1055
+    },
+    {
+      "path": "scripts/check-analytics-restored-evidence.cjs",
+      "blob": "904cd3b98fcd66e6ce564e84c59d41fcfeff76bd",
+      "bytes": 635
+    },
+    {
+      "path": "scripts/fixtures/private-cpi-benchmark-fixture.cjs",
+      "blob": "089c808ecd5fa4e5b4b83b6dcbedff47d5ec018a",
+      "bytes": 5074
+    },
+    {
+      "path": "scripts/prepare-analytics-owner-evidence-v035.py",
+      "blob": "ee520d3f557e06bf38f1e40e8bc0c014eca02eee",
+      "bytes": 9237
+    },
+    {
+      "path": "scripts/prepare-analytics-private-handoff-v12.cjs",
+      "blob": "8433cea5b7ac995c776545e7aadd8c2f84818fd1",
+      "bytes": 1706
+    },
+    {
+      "path": "scripts/recover-analytics-private-shiller-v19.cjs",
+      "blob": "b450c57c95254f683ea9d240820e77cc7134151d",
+      "bytes": 1827
+    },
+    {
+      "path": "scripts/restore-analytics-cpi-reference-v30.cjs",
+      "blob": "d9dbd57b9162fe4865478b924b6547adc941fe3e",
+      "bytes": 969
+    },
+    {
+      "path": "scripts/restore-analytics-private-evidence.cjs",
+      "blob": "3580bd88b0ccfec461a1362b74f2c18bf35b26c9",
+      "bytes": 1587
+    },
+    {
+      "path": "scripts/run-analytics-private-cpi-asof-v25.cjs",
+      "blob": "1196c969f625362afd71dbb46e992ac03a8654ad",
+      "bytes": 3705
+    },
+    {
+      "path": "scripts/run-analytics-private-cpi-benchmark-v14.cjs",
+      "blob": "7fa01193f7b6d7a499276f1e5c862cbfa1a571aa",
+      "bytes": 3617
+    },
+    {
+      "path": "scripts/run-analytics-private-cpi-chain-v26.cjs",
+      "blob": "7b158b208c572483bbaa856b8a9c6c997ba2f95f",
+      "bytes": 3869
+    },
+    {
+      "path": "scripts/run-analytics-private-cpi-rolling-v13.cjs",
+      "blob": "d8f23b0a8e556e7e4d8cfc283c3b2665e6505367",
+      "bytes": 3202
+    },
+    {
+      "path": "scripts/run-analytics-private-jpy-e2e-v10.cjs",
+      "blob": "5cbfae9c1aeb5d03ade1b55ecd0c96384ea94321",
+      "bytes": 2979
+    },
+    {
+      "path": "scripts/run-analytics-private-jpy-e2e.cjs",
+      "blob": "eca4a7fa8937d9154dc7f6f59956a0e9816dbecd",
+      "bytes": 4117
+    },
+    {
+      "path": "scripts/run-analytics-public-shiller-withdrawal-v21.cjs",
+      "blob": "cfe2af7d2f58344e34766b508f24db87427437bd",
+      "bytes": 2432
+    },
+    {
+      "path": "scripts/run-analytics-public-withdrawal-boundary-v22.cjs",
+      "blob": "4df351ef93eb11602bef7246e01fcd07cb028c6f",
+      "bytes": 2298
+    },
+    {
+      "path": "scripts/serve-analytics-mvp-private.cjs",
+      "blob": "a3270b71a837da715f8d05464a6288aa0505a431",
+      "bytes": 2284
+    },
+    {
+      "path": "scripts/serve-analytics-mvp-remote.cjs",
+      "blob": "6b5bb5a4e0d7294ac4094a16522f98c142fe50c3",
+      "bytes": 1740
+    },
+    {
+      "path": "scripts/stage-analytics-private-backup-v18.cjs",
+      "blob": "c6390a90c6523d5d92698393ee2f2295860b13f0",
+      "bytes": 1102
+    },
+    {
+      "path": "scripts/test-analytics-candidate-cpi-integration.cjs",
+      "blob": "8f3721871fc704271df8fdd1cf315df66e6930d6",
+      "bytes": 6137
+    },
+    {
+      "path": "scripts/test-analytics-cashflow-core.cjs",
+      "blob": "a05b05d6b04de5404725361edc5c1c3865bb38ad",
+      "bytes": 6292
+    },
+    {
+      "path": "scripts/test-analytics-cashflow-cpi-phase-v024.cjs",
+      "blob": "a38b65a508b01d8a108fa7e70ea75418c2d64659",
+      "bytes": 12320
+    },
+    {
+      "path": "scripts/test-analytics-cpi-asof-cli-v025.cjs",
+      "blob": "825a90ab25e915be62e52dc35ff0f261ab112a61",
+      "bytes": 4325
+    },
+    {
+      "path": "scripts/test-analytics-cpi-chain-cli-v026.cjs",
+      "blob": "2bc44eb7a4f0ba347df01abe3e4d709f5bb54157",
+      "bytes": 2766
+    },
+    {
+      "path": "scripts/test-analytics-cpi-consecutive-v028.cjs",
+      "blob": "b37b610310cf5336a8650e9a2ee488b00c9613bb",
+      "bytes": 7561
+    },
+    {
+      "path": "scripts/test-analytics-cpi-intraday-v029.cjs",
+      "blob": "b53e8e32c53babc91bec99e68de7c468a5e87fbc",
+      "bytes": 6158
+    },
+    {
+      "path": "scripts/test-analytics-cpi-published-vintages-v025.cjs",
+      "blob": "2a06a6d0181a19a34f813325475628abdc3db021",
+      "bytes": 11096
+    },
+    {
+      "path": "scripts/test-analytics-cpi-reference-capture-v030.cjs",
+      "blob": "7ba2f1856678111c33a4587c34c010e0d7c7acd8",
+      "bytes": 7251
+    },
+    {
+      "path": "scripts/test-analytics-cpi-reference-restore-v030.cjs",
+      "blob": "c0f8d80833ba802b6c5aeb051b04b8c76abd7dad",
+      "bytes": 4816
+    },
+    {
+      "path": "scripts/test-analytics-cpi-schema-v035.py",
+      "blob": "304ade6e09b4ef1bcacab4605021fc12cedf0145",
+      "bytes": 4109
+    },
+    {
+      "path": "scripts/test-analytics-domestic-index-candidate.cjs",
+      "blob": "533417a40c2672348b1e970e5de7089f518dc8ae",
+      "bytes": 3264
+    },
+    {
+      "path": "scripts/test-analytics-encrypted-backup.cjs",
+      "blob": "2b45576a61e50eae880292e6abeaf9a20c7628a1",
+      "bytes": 7716
+    },
+    {
+      "path": "scripts/test-analytics-fed-release-xml.py",
+      "blob": "49502447085b4d4e545c4719c87c445a24ae8bff",
+      "bytes": 3982
+    },
+    {
+      "path": "scripts/test-analytics-historical-cpi-chain-v026.cjs",
+      "blob": "abcfc25d68ce00a5628ad3dd0bc3a5c3d3522f97",
+      "bytes": 9821
+    },
+    {
+      "path": "scripts/test-analytics-lifecycle.cjs",
+      "blob": "409fff77b2caadee2dfd48b582460c3ee72482a0",
+      "bytes": 7333
+    },
+    {
+      "path": "scripts/test-analytics-mvp-bridge.cjs",
+      "blob": "c0beccfd0a4d822fa73a019ee1cfd5a44087911b",
+      "bytes": 8147
+    },
+    {
+      "path": "scripts/test-analytics-mvp-browser.py",
+      "blob": "ca92c52d127c04a62a08588cd0ffb2f7247a0f35",
+      "bytes": 16694
+    },
+    {
+      "path": "scripts/test-analytics-mvp-full-load.py",
+      "blob": "1fd936be9cb225924be4096c0844bc10ac875238",
+      "bytes": 3345
+    },
+    {
+      "path": "scripts/test-analytics-mvp-local-web.py",
+      "blob": "9cb32dccbff2923c0ee0ff32f857e83e94e8f481",
+      "bytes": 4601
+    },
+    {
+      "path": "scripts/test-analytics-observed-coverage-preflight.cjs",
+      "blob": "bea0b1d4b3a9c322fc40366878164b699f7e3b71",
+      "bytes": 2872
+    },
+    {
+      "path": "scripts/test-analytics-observed-draft.cjs",
+      "blob": "d5532514025fa9b8efe7367f75d49ff6bc902f90",
+      "bytes": 4817
+    },
+    {
+      "path": "scripts/test-analytics-observed-provenance-contract-v016.cjs",
+      "blob": "da9682a9a3edf8daf76f6dfb78e27f3fa5d896f3",
+      "bytes": 10554
+    },
+    {
+      "path": "scripts/test-analytics-observed-static-inmemory.py",
+      "blob": "863461cceeb6c7cc29c4b03622d0a2f34f45293b",
+      "bytes": 6068
+    },
+    {
+      "path": "scripts/test-analytics-observed-ui-browser.py",
+      "blob": "607df381a32f2ecfdfb87d5889133dfb17ce4996",
+      "bytes": 9543
+    },
+    {
+      "path": "scripts/test-analytics-official-cpi-evidence-v027.cjs",
+      "blob": "8bc88ea694e176af79e46ff4446a34dde2bb7ac9",
+      "bytes": 7476
+    },
+    {
+      "path": "scripts/test-analytics-offline-preview-v032.cjs",
+      "blob": "ffb237d74d2ece274f21642489187f478e00dfda",
+      "bytes": 10481
+    },
+    {
+      "path": "scripts/test-analytics-offline-preview-v033.py",
+      "blob": "a0c39cffde407497050002e3ddccbd9a1bc5fece",
+      "bytes": 11731
+    },
+    {
+      "path": "scripts/test-analytics-offline-preview-v034.py",
+      "blob": "c88fadcf3afe50ee976e94ecdc72c0ff1fd8e02f",
+      "bytes": 16137
+    },
+    {
+      "path": "scripts/test-analytics-owner-evidence-v035.py",
+      "blob": "38cc1e64a38aa54d68c47b424cb42f1a3df878c0",
+      "bytes": 6971
+    },
+    {
+      "path": "scripts/test-analytics-pension-exclusive-contract-v023.cjs",
+      "blob": "57aa20b290924eb561e193167bf9f874d7838710",
+      "bytes": 4997
+    },
+    {
+      "path": "scripts/test-analytics-portfolio-compare.cjs",
+      "blob": "1fa1e8c301440cf56f3e0f54690f7dddaa3da267",
+      "bytes": 2881
+    },
+    {
+      "path": "scripts/test-analytics-portfolio-input-audit.cjs",
+      "blob": "a3b7a935bf2cf17386dcee3db43491a949a6bb7b",
+      "bytes": 6720
+    },
+    {
+      "path": "scripts/test-analytics-portfolio-input-rolling.cjs",
+      "blob": "dd1e3e90a23485a1ff7f62e4f9128fb63700a085",
+      "bytes": 3515
+    },
+    {
+      "path": "scripts/test-analytics-portfolio-ledger-audit.cjs",
+      "blob": "7ed901a379d06471c31577daa704bc5847fedc62",
+      "bytes": 5000
+    },
+    {
+      "path": "scripts/test-analytics-portfolio.cjs",
+      "blob": "83f8694bf9280a65070937d986f21c8e93b6a15d",
+      "bytes": 6452
+    },
+    {
+      "path": "scripts/test-analytics-private-backup-bridge-v18.cjs",
+      "blob": "06bd79a031aab30f70c0784b347af060056cf5c2",
+      "bytes": 4646
+    },
+    {
+      "path": "scripts/test-analytics-private-cpi-benchmark-v14.cjs",
+      "blob": "73f49a9f55588da96c14f99084430a13d3bbb7b7",
+      "bytes": 3857
+    },
+    {
+      "path": "scripts/test-analytics-private-cpi-rolling-v13.cjs",
+      "blob": "8e5f48cba63806bf41c83b1e0950e4493ce9ba17",
+      "bytes": 9019
+    },
+    {
+      "path": "scripts/test-analytics-private-evidence-restore.cjs",
+      "blob": "d636f26b535cb3740fe58b2944b2911799b81b8b",
+      "bytes": 10328
+    },
+    {
+      "path": "scripts/test-analytics-private-five-asset-connection-preflight.cjs",
+      "blob": "4c90d818600dca75fe294b2b43bd346247a6c830",
+      "bytes": 8767
+    },
+    {
+      "path": "scripts/test-analytics-private-handoff-v12.cjs",
+      "blob": "4869b2c29b007593a91bd373ed7422d15c87ecd5",
+      "bytes": 6704
+    },
+    {
+      "path": "scripts/test-analytics-private-historical-adapter.cjs",
+      "blob": "9c73f5a38582affac3b9311a631662b187a828e8",
+      "bytes": 6079
+    },
+    {
+      "path": "scripts/test-analytics-private-intake-byte-gate.cjs",
+      "blob": "e992c189d2269aa10a7e7a0d44e1df6e85fe4a7a",
+      "bytes": 3134
+    },
+    {
+      "path": "scripts/test-analytics-private-jp-cpi-parity.cjs",
+      "blob": "39036c5f12f865aa6bd2b32f0f322ad5c8bfe08a",
+      "bytes": 4353
+    },
+    {
+      "path": "scripts/test-analytics-private-jpy-e2e.cjs",
+      "blob": "7c1551561abf77f359b10631661e3fec2d374fc7",
+      "bytes": 12438
+    },
+    {
+      "path": "scripts/test-analytics-private-jpy-v10-cli.cjs",
+      "blob": "b8dddd192e96f8ebc93a362a70cdf4b7468cae00",
+      "bytes": 744
+    },
+    {
+      "path": "scripts/test-analytics-private-normalization.cjs",
+      "blob": "843901a707dc6b4a95fab35dc7ea778374389289",
+      "bytes": 9373
+    },
+    {
+      "path": "scripts/test-analytics-private-provenance-boundary-v017.cjs",
+      "blob": "e6069528c53571c5806ed642bdd479af0922ebbe",
+      "bytes": 6526
+    },
+    {
+      "path": "scripts/test-analytics-private-readiness-v20.cjs",
+      "blob": "b314fffd2e2e6aaaf98168d0bc68fc0a02848b2a",
+      "bytes": 4633
+    },
+    {
+      "path": "scripts/test-analytics-private-shiller-jpy-adapter.cjs",
+      "blob": "01e98b70023814d8a51c75018806f3aeb733ae1a",
+      "bytes": 12204
+    },
+    {
+      "path": "scripts/test-analytics-private-shiller-recovery-v19.cjs",
+      "blob": "b5161a97fd9989bc2936278c2a30c54bf3414c64",
+      "bytes": 6382
+    },
+    {
+      "path": "scripts/test-analytics-public-shiller-candidate-v20.cjs",
+      "blob": "f250f7e284716d4b8facf547c33b572e745e0d7f",
+      "bytes": 5772
+    },
+    {
+      "path": "scripts/test-analytics-public-shiller-withdrawal-v21.cjs",
+      "blob": "9a0044c90378ff7b630d855df3670a67234df154",
+      "bytes": 4633
+    },
+    {
+      "path": "scripts/test-analytics-public-withdrawal-boundary-v22.cjs",
+      "blob": "7b43d381bccca675f76056064bc210434f89dc5d",
+      "bytes": 6559
+    },
+    {
+      "path": "scripts/test-analytics-restored-evidence-inventory.cjs",
+      "blob": "7283ca5a7771dcdd4a9a63c8470f213a548aa3a7",
+      "bytes": 4286
+    },
+    {
+      "path": "scripts/test-analytics-rolling-compare-display-fixture.cjs",
+      "blob": "d2cb3c3536b533ce05c0be82863b15625c2ea7a0",
+      "bytes": 4170
+    },
+    {
+      "path": "scripts/test-analytics-rolling-cpi-benchmark.cjs",
+      "blob": "6a07c594eaf297c92566c8d1c31537f5a1b49d61",
+      "bytes": 7971
+    },
+    {
+      "path": "scripts/test-analytics-rolling-demo-mode.cjs",
+      "blob": "d96d29808cb0a064d09948f44f9658510680f0f8",
+      "bytes": 3419
+    },
+    {
+      "path": "scripts/test-analytics-rolling-display-fixture.cjs",
+      "blob": "f0beebd8e413c04bfabdd64d2a520136c56e9c34",
+      "bytes": 3697
+    },
+    {
+      "path": "scripts/test-analytics-rolling-lifecycle.cjs",
+      "blob": "415c4e62584c3e470d589703e70806cc72c22ec2",
+      "bytes": 6153
+    },
+    {
+      "path": "scripts/test-analytics-rolling-plan-compare.cjs",
+      "blob": "11e521c156943e06f02041e7b800d0a6a6723170",
+      "bytes": 3648
+    },
+    {
+      "path": "scripts/test-analytics-rolling-portfolio-cpi.cjs",
+      "blob": "d8b0a28d1d86b259ed366519d8efee514ba26e56",
+      "bytes": 7905
+    },
+    {
+      "path": "scripts/test-analytics-rolling-portfolio.cjs",
+      "blob": "31586f536f17e341b9c451919b8e72e04d0b3596",
+      "bytes": 14051
+    },
+    {
+      "path": "scripts/test-analytics-rolling-preview-browser.py",
+      "blob": "8b83e8236bdb637788d7a79a9e24b448bbd659eb",
+      "bytes": 5011
+    },
+    {
+      "path": "scripts/test-analytics-scenario-compare.cjs",
+      "blob": "284296fb2dca47b5bb50c35b929a495cc0896da7",
+      "bytes": 5347
+    },
+    {
+      "path": "scripts/test-analytics-usd-return-candidate.cjs",
+      "blob": "46a08aa50e94def949adc92019bc40be6da35047",
+      "bytes": 3988
+    }
+  ],
+  "stages": {
+    "node": [
+      "scripts/test-analytics-candidate-cpi-integration.cjs",
+      "scripts/test-analytics-cashflow-core.cjs",
+      "scripts/test-analytics-cashflow-cpi-phase-v024.cjs",
+      "scripts/test-analytics-cpi-asof-cli-v025.cjs",
+      "scripts/test-analytics-cpi-chain-cli-v026.cjs",
+      "scripts/test-analytics-cpi-consecutive-v028.cjs",
+      "scripts/test-analytics-cpi-intraday-v029.cjs",
+      "scripts/test-analytics-cpi-published-vintages-v025.cjs",
+      "scripts/test-analytics-cpi-reference-capture-v030.cjs",
+      "scripts/test-analytics-cpi-reference-restore-v030.cjs",
+      "scripts/test-analytics-domestic-index-candidate.cjs",
+      "scripts/test-analytics-encrypted-backup.cjs",
+      "scripts/test-analytics-historical-cpi-chain-v026.cjs",
+      "scripts/test-analytics-lifecycle.cjs",
+      "scripts/test-analytics-mvp-bridge.cjs",
+      "scripts/test-analytics-observed-coverage-preflight.cjs",
+      "scripts/test-analytics-observed-draft.cjs",
+      "scripts/test-analytics-observed-provenance-contract-v016.cjs",
+      "scripts/test-analytics-official-cpi-evidence-v027.cjs",
+      "scripts/test-analytics-offline-preview-v032.cjs",
+      "scripts/test-analytics-pension-exclusive-contract-v023.cjs",
+      "scripts/test-analytics-portfolio-compare.cjs",
+      "scripts/test-analytics-portfolio-input-audit.cjs",
+      "scripts/test-analytics-portfolio-input-rolling.cjs",
+      "scripts/test-analytics-portfolio-ledger-audit.cjs",
+      "scripts/test-analytics-portfolio.cjs",
+      "scripts/test-analytics-private-backup-bridge-v18.cjs",
+      "scripts/test-analytics-private-cpi-benchmark-v14.cjs",
+      "scripts/test-analytics-private-cpi-rolling-v13.cjs",
+      "scripts/test-analytics-private-evidence-restore.cjs",
+      "scripts/test-analytics-private-five-asset-connection-preflight.cjs",
+      "scripts/test-analytics-private-handoff-v12.cjs",
+      "scripts/test-analytics-private-historical-adapter.cjs",
+      "scripts/test-analytics-private-intake-byte-gate.cjs",
+      "scripts/test-analytics-private-jp-cpi-parity.cjs",
+      "scripts/test-analytics-private-jpy-e2e.cjs",
+      "scripts/test-analytics-private-jpy-v10-cli.cjs",
+      "scripts/test-analytics-private-normalization.cjs",
+      "scripts/test-analytics-private-provenance-boundary-v017.cjs",
+      "scripts/test-analytics-private-readiness-v20.cjs",
+      "scripts/test-analytics-private-shiller-jpy-adapter.cjs",
+      "scripts/test-analytics-private-shiller-recovery-v19.cjs",
+      "scripts/test-analytics-public-shiller-candidate-v20.cjs",
+      "scripts/test-analytics-public-shiller-withdrawal-v21.cjs",
+      "scripts/test-analytics-public-withdrawal-boundary-v22.cjs",
+      "scripts/test-analytics-restored-evidence-inventory.cjs",
+      "scripts/test-analytics-rolling-compare-display-fixture.cjs",
+      "scripts/test-analytics-rolling-cpi-benchmark.cjs",
+      "scripts/test-analytics-rolling-demo-mode.cjs",
+      "scripts/test-analytics-rolling-display-fixture.cjs",
+      "scripts/test-analytics-rolling-lifecycle.cjs",
+      "scripts/test-analytics-rolling-plan-compare.cjs",
+      "scripts/test-analytics-rolling-portfolio-cpi.cjs",
+      "scripts/test-analytics-rolling-portfolio.cjs",
+      "scripts/test-analytics-scenario-compare.cjs",
+      "scripts/test-analytics-usd-return-candidate.cjs"
+    ],
+    "python": [
+      "scripts/test-analytics-cpi-schema-v035.py",
+      "scripts/test-analytics-fed-release-xml.py",
+      "scripts/test-analytics-owner-evidence-v035.py"
+    ],
+    "browser_optional": [
+      "scripts/test-analytics-mvp-browser.py",
+      "scripts/test-analytics-mvp-full-load.py",
+      "scripts/test-analytics-mvp-local-web.py",
+      "scripts/test-analytics-observed-static-inmemory.py",
+      "scripts/test-analytics-observed-ui-browser.py",
+      "scripts/test-analytics-offline-preview-v033.py",
+      "scripts/test-analytics-offline-preview-v034.py",
+      "scripts/test-analytics-rolling-preview-browser.py"
+    ],
+    "build_check": [
+      "scripts/build-analytics-observed-readiness.cjs",
+      "--check"
+    ]
+  }
+}
