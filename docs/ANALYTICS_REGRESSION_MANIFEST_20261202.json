@@ -284,14 +284,14 @@
       "bytes": 6108
     },
     {
-      "path": "docs/ANALYTICS_ROLLING_UI_V0_5.md",
-      "blob": "8c3a3453ba60eea6712e02ef630931b28973bb38",
-      "bytes": 2461
-    },
-    {
       "path": "docs/ANALYTICS_ROLLING_UI_V0_5_STATUS.md",
       "blob": "0617478aa68e9a91a19e759f01f8532182edc282",
       "bytes": 2497
+    },
+    {
+      "path": "docs/ANALYTICS_ROLLING_UI_V0_5.md",
+      "blob": "8c3a3453ba60eea6712e02ef630931b28973bb38",
+      "bytes": 2461
     },
     {
       "path": "docs/ANALYTICS_SCENARIO_COMPARISON_V0_2.md",
@@ -304,14 +304,14 @@
       "bytes": 1865
     },
     {
-      "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_BOUNDARY_V022_AGGREGATES.json",
-      "blob": "b27ea2d6898468adedcd992b1f6decbf86ae08f0",
-      "bytes": 4850
-    },
-    {
       "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_BOUNDARY_V0_22.md",
       "blob": "89c33700fc74dd7bd1ca66b5d4d09bb93825d78f",
       "bytes": 4382
+    },
+    {
+      "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_BOUNDARY_V022_AGGREGATES.json",
+      "blob": "b27ea2d6898468adedcd992b1f6decbf86ae08f0",
+      "bytes": 4850
     },
     {
       "path": "docs/ANALYTICS_SHILLER_USD_WITHDRAWAL_STRESS_V0_21.md",
@@ -392,6 +392,11 @@
       "path": "examples/cpi-chain-v026-SYNTHETIC.json",
       "blob": "97036045aad8243382228cec1be7771b1605c2cc",
       "bytes": 2346
+    },
+    {
+      "path": "index.html",
+      "blob": "f1c0159042662cab2b78666463b0d8164004dd9a",
+      "bytes": 13697
     },
     {
       "path": "lab/analytics/research-preview.html",
@@ -674,9 +679,9 @@
       "bytes": 4604
     },
     {
-      "path": "research/analytics/K_Aito_Analytics_Offline_Preview_v032.html",
-      "blob": "911f1df27b2ae2e4cd1d2c02b1622d54f5dc263b",
-      "bytes": 79546
+      "path": "money/index.html",
+      "blob": "f5f3c372712308619822a9ffda6f5228aa5da111",
+      "bytes": 8069
     },
     {
       "path": "research/analytics/analytics-mvp.browser.js",
@@ -722,6 +727,11 @@
       "path": "research/analytics/bls_private_bundle_public_key_20261111.pem",
       "blob": "afb21881dee992a2b1729decde62f3cb20c37bd1",
       "bytes": 625
+    },
+    {
+      "path": "research/analytics/K_Aito_Analytics_Offline_Preview_v032.html",
+      "blob": "911f1df27b2ae2e4cd1d2c02b1622d54f5dc263b",
+      "bytes": 79546
     },
     {
       "path": "research/analytics/offline-preview-v032.browser.js",
@@ -1306,6 +1316,9 @@
     "build_check": [
       "scripts/build-analytics-observed-readiness.cjs",
       "--check"
+    ],
+    "browser_prepare": [
+      "scripts/build-analytics-mvp.cjs"
     ]
   }
 }
