@@ -22,3 +22,6 @@
 共通基盤: KAITO_PRIVACY_HANDOFF_20261204.md、KAITO_COMMON_PRIVACY_TEXT_DRAFT_V2_20261204.md。実引継ぎ未実施。
 A05: PRIVACY_CONSENT_POLICY_DRAFT_20261203.md、R03_PRODUCTION_ACCEPTANCE_20261203.md、PRIVACY_OPERATIONS_RUNBOOK_20261203.md、HOSTED_STAGING_APPROVAL_20261202.md。本番環境がないため実運用受入未着手。R07–09は実回答なし、R10は仮案のみ。
 本判断記録は追加の研究機能・課金・データ収集を許可しない。main/gh-pagesへの変更なし。次の実作業は上記判断の確定後。不要な合成検査を反復しない。
+
+## 2026-12-04 JST — final live navigation acceptance (supersedes pending/cancelled status above)
+Run [47164896373](https://github.com/k-ait0/k-aito-com/actions/runs/47164896373), job 144462166728 completed success. Chromium/WebKit × 320×568, 390×844, 768×1024, 1280×800 = 8/8 PASS. Live unique link, section disclaimers, previous prototype link, no horizontal overflow, keyboard focus/Enter, target HTTP 200, robots/CSP headers, exact RC SHA-256, start question 1/30, back navigation and no page errors verified in tested configurations. Previous cancelled attempts are historical, superseded by this passing test. T09–T11 approved scope is technically accepted; no new changes to main or public app. Browser emulation is not universal device certification; indexing compliance is not guaranteed. No data collection or production research infrastructure authorization.
