@@ -18,6 +18,14 @@ assert db.read_text().count("export async function expireStylebSynthetic(")==1
 with db.open("a") as f:f.write("\n"+replay)
 s=(own/"test-styleb-old-backup-replay-ci.mjs").read_text()
 s=replace(s,"const f=fixture();const r=await d270Accept(pool,f);assert.equal(r.status,201);records.push({f,token:r.body.deletionToken});","const token=randomBytes(32).toString('hex');const f={...fixture(),deletionCommitment:hash(token)};const r=await d270Accept(pool,f);assert.equal(r.status,201);assert.equal(Object.hasOwn(r.body,'deletionToken'),false);records.push({f,token});")
+# Preserve PostgreSQL's full microsecond precision in signed journal entries.
+# Do not convert timestamptz through JavaScript Date.
+s=replace(s,''' const deleted=(await pool.query('SELECT deleted_at FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=$1',[ids[0]])).rows[0].deleted_at.toISOString();
+ const entries=[{id:ids[0],kind:'WITHDRAWAL',at:deleted},{id:ids[1],kind:'EXPIRY',at:now.toISOString()}];''',r''' const stamps=await pool.query("SELECT submission_id,to_char(deleted_at AT TIME ZONE 'UTC','YYYY-MM-DD HH24:MI:SS.US') AS utc_stamp FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=ANY($1::uuid[])",[ids.slice(0,2)]);
+ const deletedAt=new Map(stamps.rows.map(r=>[r.submission_id,r.utc_stamp.replace(' ','T')+'Z']));
+ assert.equal(deletedAt.size,2);
+ for(const at of deletedAt.values())assert.match(at,/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/);
+ const entries=[{id:ids[0],kind:'WITHDRAWAL',at:deletedAt.get(ids[0])},{id:ids[1],kind:'EXPIRY',at:deletedAt.get(ids[1])}];''')
 s=replace(s,"'styleb_snapshots','daily_question_counts','daily_type_counts'","'styleb_snapshots','daily_question_counts','daily_type_counts','d267_synthetic_receipts'")
 s=replace(s,''' assert.equal((await restored.query("SELECT count(*)::int AS n FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=$1",[ids[1]])).rows[0].n,0);''',''' const tombs=await restored.query("SELECT state,payload_sha256,deletion_token_sha256,deleted_at FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=ANY($1::uuid[])",[ids.slice(0,2)]);
  assert.equal(tombs.rowCount,2);
