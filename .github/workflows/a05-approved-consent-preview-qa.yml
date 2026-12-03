@@ -1,0 +1,22 @@
+name: A05 approved policy consent preview QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-approved-consent-preview-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p /tmp/a05-consent
+          npm install --prefix /tmp/a05-consent --no-save --no-audit --no-fund playwright@1.57.0
+          cp review-artifacts/a05-styleb-v22-rc-browser-qa/approved-consent-preview.html review-artifacts/a05-styleb-v22-rc-browser-qa/test-approved-consent-preview.cjs /tmp/a05-consent/
+      - run: docker pull mcr.microsoft.com/playwright:v1.57.0-noble
+      - run: docker run --rm --init --ipc=host -v /tmp/a05-consent:/qa:ro -w /qa mcr.microsoft.com/playwright:v1.57.0-noble node test-approved-consent-preview.cjs approved-consent-preview.html

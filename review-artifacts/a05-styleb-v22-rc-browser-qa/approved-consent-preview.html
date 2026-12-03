@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>A05-R 研究協力・撤回 操作見本</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#203047;font:16px/1.65 system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:20px 16px 48px}section{background:white;border:1px solid #dbe3ed;border-radius:12px;padding:20px;margin:16px 0}h1{font-size:23px}h2{font-size:18px}p,ul{margin:8px 0 16px}small{display:block;color:#536478}button{font:inherit;min-height:44px;border:1px solid #35658c;border-radius:8px;padding:8px 16px;background:#fff;color:#234d73;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #2869bd;outline-offset:3px}.check{display:flex;gap:10px;align-items:flex-start;padding:12px 0}.check input{width:22px;height:22px;flex:none}#status{overflow-wrap:anywhere}.notice{padding:12px;background:#eef3fa;border-left:3px solid #466a94} [hidden]{display:none!important}
+</style></head><body><main><h1>研究協力・回答の撤回</h1>
+<p class="notice"><strong>未公開の操作見本・実際の提供は行いません。</strong> 架空の結果と無効な受付情報だけを使用します。研究用の回答収集は停止しています。</p>
+<section aria-labelledby="result-title"><h2 id="result-title">診断結果の例</h2><p>北極星（架空の結果）</p><p>研究協力の有無は結果に影響しません。</p></section>
+<section aria-labelledby="consent-title"><h2 id="consent-title">任意の研究協力（操作見本）</h2><p>目的：設問の分かりやすさ、回答傾向、診断方法の改善。</p>
+<details><summary>取得項目・保存・撤回の方針</summary><ul><li>出題版、設問ID・順序、回答とスキップ理由、補助Y/N、診断の参考指標、同意版・日時・受付ID</li><li>氏名、連絡先、生年月日、実年齢、位置情報、自由記述を研究回答として取得しません。</li><li>個別回答は受領から90日以内。撤回または期限到達で削除し、集計からも除外します。</li><li>削除用情報は利用者が保管。受付記録、ログ、バックアップの保存期限と正式窓口は未確定です。</li></ul><p>正式な研究説明と窓口は公開前に確定します。現在は実際の同意を取得しません。</p></details>
+<label class="check"><input id="adult" type="checkbox" autocomplete="off"><span>18歳以上であることを確認する操作例</span></label>
+<label class="check"><input id="agree" type="checkbox" autocomplete="off"><span>研究利用への任意同意の操作例（実際の同意ではありません）</span></label>
+<button id="prepare" disabled>削除用情報を準備する</button>
+<div id="credential" hidden><p>削除時に必要な受付IDと秘密キー（この見本では無効）</p><p id="rid" style="overflow-wrap:anywhere;user-select:all"></p><p id="secret" style="overflow-wrap:anywhere;user-select:all"></p>
+<p>本番では送信前に安全な場所へ保管してください。第三者には渡さないでください。この見本では保存する必要はありません。</p>
+<label class="check"><input id="saved" type="checkbox" autocomplete="off"><span>保管を確認した操作例</span></label>
+<button id="submit" disabled>同意して提供する（模擬）</button>
+<button id="fail" disabled>受付応答が消失した場合を試す</button></div>
+<button id="decline">提供しない</button>
+<p id="status" role="status" aria-live="polite" tabindex="-1">提供しない状態でも結果を閲覧できます。</p>
+<div id="withdrawal" hidden><button id="remove">撤回する（模擬）</button></div>
+</section><button id="restart">操作見本をリセット</button></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let phase='READY', receipt=null, generation=0;
+const ready=()=>$('adult').checked&&$('agree').checked;
+const allowed=()=>phase==='PREPARED'&&ready()&&$('saved').checked&&receipt!==null;
+function draw(){
+ const editable=['READY','GENERATING','PREPARED'].includes(phase);
+ $('adult').disabled=$('agree').disabled=!editable;
+ $('prepare').disabled=phase!=='READY'||!ready();
+ $('credential').hidden=receipt===null;
+ $('saved').disabled=phase!=='PREPARED';
+ $('submit').disabled=$('fail').disabled=!allowed();
+ $('decline').disabled=!editable;
+ $('withdrawal').hidden=!['ACCEPTED','UNCERTAIN'].includes(phase);
+ $('rid').textContent=receipt?'見本受付ID：'+receipt.id:'';
+ $('secret').textContent=receipt?'見本削除キー：'+receipt.secret:'';
+}
+function announce(s){$('status').textContent=s;$('status').focus()}
+function clear(){generation++;receipt=null;phase='READY';$('saved').checked=false;draw()}
+function reset(){clear();$('adult').checked=$('agree').checked=false;draw();announce('提供しない状態でも結果を閲覧できます。')}
+function change(){if(!ready())clear();draw()}
+$('adult').addEventListener('change',change);$('agree').addEventListener('change',change);$('saved').addEventListener('change',draw);
+$('prepare').addEventListener('click',async()=>{
+ if(phase!=='READY'||!ready())return;
+ const g=++generation;phase='GENERATING';draw();
+ try{
+  if(!isSecureContext||!crypto.subtle)throw Error('Secure context required');
+  const secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+  const commitment=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret))),x=>x.toString(16).padStart(2,'0')).join('');
+  if(g!==generation||phase!=='GENERATING'||!ready())return;
+  receipt={id:crypto.randomUUID(),retryKey:crypto.randomUUID(),secret,commitment};
+  phase='PREPARED';draw();announce('削除用情報の準備例が完了しました。まだ提供していません。');
+ }catch{if(g!==generation)return;clear();announce('安全な乱数生成が利用できません。提供操作を停止しました。')}
+});
+function simulate(lost){
+ if(!allowed())return;
+ phase=lost?'UNCERTAIN':'ACCEPTED';draw();
+ announce(lost?'受付応答を受け取れなかった操作例です。削除用情報は保持されています。実際の送信はありません。':'提供完了の操作例です。実際の送信はありません。');
+}
+$('submit').addEventListener('click',()=>simulate(false));$('fail').addEventListener('click',()=>simulate(true));
+$('remove').addEventListener('click',()=>{if(!['ACCEPTED','UNCERTAIN'].includes(phase)||!receipt)return;generation++;receipt=null;phase='DELETED';$('adult').checked=$('agree').checked=$('saved').checked=false;draw();announce('撤回の操作例が完了しました。実際の回答は保存されていません。')});
+$('decline').addEventListener('click',reset);$('restart').addEventListener('click',reset);reset();
+</script></body></html>
