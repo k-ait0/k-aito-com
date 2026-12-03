@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,7 +17,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --prefix /tmp/a05nav --no-save --no-audit --no-fund playwright@1.57.0
-      - run: /tmp/a05nav/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Pull pinned Playwright browser runtime
+        run: docker pull mcr.microsoft.com/playwright:v1.57.0-noble
       - name: Verify live navigation
         shell: bash
         run: |
@@ -66,4 +67,4 @@ jobs:
             assert.equal(count,8);console.log('PASS total',count);
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
-          node /tmp/a05nav/qa.cjs
+          docker run --rm --init --ipc=host -v /tmp/a05nav:/qa:ro -w /qa mcr.microsoft.com/playwright:v1.57.0-noble node qa.cjs
