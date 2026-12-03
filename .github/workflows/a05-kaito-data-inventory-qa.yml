@@ -1,0 +1,25 @@
+name: K Aito static data handling inventory
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths: ['.github/workflows/a05-kaito-data-inventory-qa.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: draft
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dd1fb8af6c106b6d31870dcac9307659bba7ee7
+          path: site
+      - run: python3 draft/review-artifacts/a05-styleb-v22-rc-browser-qa/audit-kaito-data-handling.py site inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kaito-static-data-inventory
+          path: inventory.json
+          retention-days: 7
