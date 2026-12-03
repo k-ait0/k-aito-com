@@ -6,3 +6,6 @@
 
 ## 初回不合格と修正
 Run 47158693313 failed exact receipt comparison: PostgreSQL deleted_at has microseconds; node-postgres Date/toISOString truncated to milliseconds. Preserve exact UTC timestamp text with six fractional digits from DB for both withdrawal and expiry, sign that text, pass unchanged as SQL parameter. Keep exact eight-table comparison; no tolerance or exclusions. Repeat CI triggered. No change to original sources or live release.
+
+## 修正後の受入結果
+Run 47159945000 completed success, job 144444318089. The exact eight-table comparison (including receipt rows) passed without reduced timestamp precision, alongside six replay refusals after restoration, repeat no-op, and 3 -> 1 submissions/2 classifications/30 core exposures. Client-held credential and expiry-receipt scenarios also passed in the composed run. First failure 47158693313 is retained as historical evidence; fixed in 8f8fce006492f7f7a3a8f78de0bb87adc931d9f9. Synthetic-only acceptance; durable production journal and retention periods not implemented or approved.
