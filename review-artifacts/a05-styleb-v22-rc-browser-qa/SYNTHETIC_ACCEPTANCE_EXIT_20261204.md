@@ -25,3 +25,6 @@ A05: PRIVACY_CONSENT_POLICY_DRAFT_20261203.md、R03_PRODUCTION_ACCEPTANCE_202612
 
 ## 2026-12-04 JST — final live navigation acceptance (supersedes pending/cancelled status above)
 Run [47164896373](https://github.com/k-ait0/k-aito-com/actions/runs/47164896373), job 144462166728 completed success. Chromium/WebKit × 320×568, 390×844, 768×1024, 1280×800 = 8/8 PASS. Live unique link, section disclaimers, previous prototype link, no horizontal overflow, keyboard focus/Enter, target HTTP 200, robots/CSP headers, exact RC SHA-256, start question 1/30, back navigation and no page errors verified in tested configurations. Previous cancelled attempts are historical, superseded by this passing test. T09–T11 approved scope is technically accepted; no new changes to main or public app. Browser emulation is not universal device certification; indexing compliance is not guaranteed. No data collection or production research infrastructure authorization.
+
+## 方針承認後の状態（2026-12-04 JST）
+D-P01〜04は明示承認済み（POLICY_APPROVAL_DP01_DP04_20261204.md）。上記の承認待ち記述を更新する。墓標保存期間・実連絡先等は未確定。D-P05/06未承認、課金・実回答収集なし。PRODUCTION_CANDIDATE_CONTRACT_20261204.md に準備範囲を定義。

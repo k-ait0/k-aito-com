@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "scope": "A05-R production candidate planning; not deployable",
+  "approval": {
+    "dateJst": "2026-12-04",
+    "policyIds": [
+      "D-P01",
+      "D-P02",
+      "D-P03",
+      "D-P04"
+    ],
+    "paidInfrastructure": false,
+    "realResponseCollection": false
+  },
+  "commonPrivacy": {
+    "shared": true,
+    "operator": null,
+    "contact": null,
+    "policyVersion": null
+  },
+  "consent": {
+    "minAgeYears": 18,
+    "ageVerification": "self-attestation-proposed",
+    "defaultOptIn": false,
+    "explicitSubmit": true,
+    "resultIndependent": true,
+    "storeBirthDate": false,
+    "storeActualAge": false
+  },
+  "retention": {
+    "individualMaximumHours": 2160,
+    "removeAggregateContribution": true,
+    "independentAggregateRetention": false,
+    "receiptRetentionHours": null,
+    "backupMaximumAgeHours": null,
+    "submissionIntentMaximumAgeMinutes": null,
+    "accessLogRetentionHours": null
+  },
+  "deletion": {
+    "credentialBytes": 32,
+    "clientGenerated": true,
+    "postCommitment": "SHA-256",
+    "retainClearedReceipt": true,
+    "restoreReapplyDeletion": true,
+    "durableJournalVerified": false
+  },
+  "production": {
+    "collectionEnabled": false,
+    "hostingApproval": false,
+    "realIdentityProviderVerified": false,
+    "acceptanceGatesPassed": [],
+    "requiredGates": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13"
+    ]
+  }
+}
