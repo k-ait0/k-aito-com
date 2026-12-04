@@ -1,0 +1,21 @@
+name: A05 approved policy preparation boundary QA
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths:
+      - '.github/workflows/a05-approved-policy-gate-qa.yml'
+      - 'review-artifacts/a05-styleb-v22-rc-browser-qa/approved-policy-gate.mjs'
+      - 'review-artifacts/a05-styleb-v22-rc-browser-qa/test-approved-policy-gate.mjs'
+      - 'review-artifacts/a05-styleb-v22-rc-browser-qa/policy-baseline-approved-20261204.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node review-artifacts/a05-styleb-v22-rc-browser-qa/test-approved-policy-gate.mjs
