@@ -7,7 +7,8 @@
       "D-P01",
       "D-P02",
       "D-P03",
-      "D-P04"
+      "D-P04",
+      "D-P04-R"
     ],
     "paidInfrastructure": false,
     "realResponseCollection": false
@@ -31,10 +32,13 @@
     "individualMaximumHours": 2160,
     "removeAggregateContribution": true,
     "independentAggregateRetention": false,
-    "receiptRetentionHours": null,
-    "backupMaximumAgeHours": null,
-    "submissionIntentMaximumAgeMinutes": null,
-    "accessLogRetentionHours": null
+    "receiptRetentionHours": 336,
+    "backupMaximumAgeHours": 168,
+    "submissionIntentMaximumAgeMinutes": 15,
+    "accessLogRetentionHours": 168,
+    "individualTargetHours": 1968,
+    "journalRetentionHours": 336,
+    "recoveryMarginHours": 24
   },
   "deletion": {
     "credentialBytes": 32,

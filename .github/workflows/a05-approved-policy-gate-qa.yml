@@ -7,6 +7,8 @@ on:
       - 'review-artifacts/a05-styleb-v22-rc-browser-qa/approved-policy-gate.mjs'
       - 'review-artifacts/a05-styleb-v22-rc-browser-qa/test-approved-policy-gate.mjs'
       - 'review-artifacts/a05-styleb-v22-rc-browser-qa/policy-baseline-approved-20261204.json'
+      - 'review-artifacts/a05-styleb-v22-rc-browser-qa/synthetic-submission-intent.mjs'
+      - 'review-artifacts/a05-styleb-v22-rc-browser-qa/test-synthetic-submission-intent.mjs'
 permissions:
   contents: read
 jobs:
@@ -19,3 +21,4 @@ jobs:
         with:
           node-version: '22'
       - run: node review-artifacts/a05-styleb-v22-rc-browser-qa/test-approved-policy-gate.mjs
+      - run: node review-artifacts/a05-styleb-v22-rc-browser-qa/test-synthetic-submission-intent.mjs
