@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {LIMITS as L,lifecycleDeadlines,restoreEligibility,tombstoneDecision} from './synthetic-lifecycle-boundaries.mjs';
+const t=Date.UTC(2026,11,4),d=86400000;
+assert.deepEqual(lifecycleDeadlines(t),{activeDeleteBy:t+82*d,allCopiesDeleteBy:t+90*d});
+assert.equal(L.answer+L.backup+L.recovery,L.answerAllCopies);
+assert.equal(restoreEligibility(t+7*d-1,t,t+7*d-1000),'AGE_ELIGIBLE_ONLY');
+assert.equal(restoreEligibility(t+7*d,t,t+7*d-1000),'REJECT_EXPIRED_BACKUP');
+assert.equal(restoreEligibility(t+d,t,t),'REJECT_EXPIRED_RESTORE');
+assert.equal(restoreEligibility(t,t+1,t),'REJECT_INVALID_CLOCK');
+assert.equal(restoreEligibility(t,NaN,t),'REJECT_INVALID_CLOCK');
+const evidence={backupsDestroyed:true,restoreCandidatesDestroyedOrReconciled:true,oldIntentsExpired:true,journalReplicasAccountedFor:true,completeInventory:true};
+assert.equal(tombstoneDecision(t+14*d-1,t,evidence),'RETAIN_UNTIL_DEADLINE');
+assert.equal(tombstoneDecision(t+14*d,t,evidence),'ELIGIBLE_FOR_ERASURE_ONLY');
+for(const k of Object.keys(evidence))assert.equal(tombstoneDecision(t+14*d,t,{...evidence,[k]:false}),'STOP_INTAKE_AND_REMEDIATE',k);
+assert.equal(tombstoneDecision(t+14*d,t,null),'STOP_INTAKE_AND_REMEDIATE');
+assert.equal(tombstoneDecision(t,t+1,evidence),'STOP_INTAKE_AND_REMEDIATE');
+assert.equal(L.intent,900000);assert.equal(L.accessLog,7*d);assert.equal(L.journal,14*d);
+console.log('PASS 82/90-day deadlines, 7-day backup boundary, 24-hour restore boundary, 14-day erasure decision and missing evidence stop');

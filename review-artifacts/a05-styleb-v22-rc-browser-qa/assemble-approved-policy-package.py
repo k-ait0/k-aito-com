@@ -11,9 +11,9 @@ if out.exists():raise SystemExit("Output must be new")
 def invoke(name,*args):
     subprocess.run(["python3",str(own/name),*map(str,args)],check=True)
 invoke("assemble-styleb-staging.py","--research",a.research,"--rc",a.rc,"--out",out)
-for name in ("patch-styleb-deletion-commitment-ci.py","patch-styleb-expiry-replay-ci.py","patch-styleb-restored-expiry-ci.py"):
+for name in ("patch-styleb-deletion-commitment-ci.py","patch-styleb-expiry-replay-ci.py","patch-styleb-restored-expiry-ci.py","patch-approved-retention-82-ci.py"):
     invoke(name,out)
-for name in ("policy-baseline-approved-20261204.json","approved-policy-gate.mjs","test-approved-policy-gate.mjs","approved-consent-preview.html"):
+for name in ("policy-baseline-approved-20261204.json","approved-policy-gate.mjs","test-approved-policy-gate.mjs","approved-consent-preview.html","synthetic-submission-intent.mjs","test-synthetic-submission-intent.mjs","synthetic-lifecycle-boundaries.mjs","test-synthetic-lifecycle-boundaries.mjs"):
     shutil.copyfile(own/name,out/"scripts"/name)
 subprocess.run(["node",str(out/"scripts/test-approved-policy-gate.mjs")],check=True)
 # Preserve all original checks and add the policy check before DB schema creation.
@@ -21,7 +21,7 @@ runner=out/"run.sh"
 s=runner.read_text()
 anchor='for f in schema_draft_v1.sql'
 assert s.count(anchor)==1
-s=s.replace(anchor,'node scripts/test-approved-policy-gate.mjs\n'+anchor)
+s=s.replace(anchor,'node scripts/test-approved-policy-gate.mjs\nnode scripts/test-synthetic-submission-intent.mjs\nnode scripts/test-synthetic-lifecycle-boundaries.mjs\n'+anchor)
 runner.write_text(s)
 # Include the restore code/test and policy artifacts in the checked manifest.
 manifest={"scope":"SYNTHETIC_ONLY_NO_PRODUCTION","files":{}}
