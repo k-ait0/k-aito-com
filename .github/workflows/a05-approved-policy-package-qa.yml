@@ -57,6 +57,10 @@ jobs:
           set -euo pipefail
           export A05_STYLEB_EXACT_HTML=/tmp/a05-staging/rc/index.html
           node /tmp/a05-staging/scripts/test-styleb-old-backup-replay-ci.mjs
+      - name: Verify signed intent at database intake boundary
+        run: |
+          export A05_STYLEB_EXACT_HTML=/tmp/a05-staging/rc/index.html
+          node /tmp/a05-staging/scripts/test-synthetic-intent-intake.mjs
 
 # DP04-R integrated 82-day and lifecycle boundary rehearsal.
 

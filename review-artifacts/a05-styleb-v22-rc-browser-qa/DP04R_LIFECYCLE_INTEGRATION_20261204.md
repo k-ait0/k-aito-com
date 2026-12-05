@@ -5,3 +5,6 @@
 
 ## 2026-12-06 JST 初回不合格と修正
 Run 47282474358: manifest 34 files, policy 29 cases, intent, lifecycle boundaries, synthetic HTTP expiry all passed. Restore test did not execute because the fixture generator truncated the closing quote in pg_dump. Replace the whole statement with an insertion plus the exact unchanged pg_dump statement. Add node --check for all assembled .mjs files before schema setup. No acceptance criteria relaxed. Integrated run remains unaccepted until the new run succeeds. No provider, main, public app or real data changes.
+
+## 2026-12-06 修正後合格
+Run 47571264850 success. 34 files, exact 82-day cutoff, 1ms newer record retained, exact eight-table comparison, six replay refusals. Initial syntax failure superseded. Synthetic integration passed; no provider enforcement.
