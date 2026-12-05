@@ -13,8 +13,10 @@ replace(root/"scripts/test-styleb-staging-rehearsal.mjs","expiryClock.getTime()-
 # Restore fixture: age at exactly 82 days and one millisecond newer.
 test=root/"scripts/test-styleb-old-backup-replay-ci.mjs"
 replace(test,"now.getTime()-91*86400000","now.getTime()-82*86400000")
-replace(test," backup=docker(['pg_dump'",''' await pool.query('UPDATE a05_analytics.assessment_submissions SET received_at=$1,consent_at=$1 WHERE submission_id=$2',[new Date(old.getTime()+1),ids[2]]);
- backup=docker(['pg_dump''')
+# Insert a separate complete statement, preserving the original backup command exactly.
+anchor=" backup=docker(['pg_dump','-U','ci','-d','a05_d270_ci','-Fc']);"
+insert=" await pool.query('UPDATE a05_analytics.assessment_submissions SET received_at=$1,consent_at=$1 WHERE submission_id=$2',[new Date(old.getTime()+1),ids[2]]);"
+replace(test,anchor,insert+"\n"+anchor)
 # Assert actual expiry cutoff, in addition to existing exact counts and row comparisons.
 replace(test," assert.equal((await expireStylebSynthetic(pool,now)).expired,1);"," const expiry=await expireStylebSynthetic(pool,now);assert.equal(expiry.expired,1);assert.equal(expiry.cutoff,old.toISOString());")
 replace(test," console.log('PASS recovered withdrawal and expiry receipts"," console.log('PASS exact 82-day cutoff and 1ms newer answer retained');\n console.log('PASS recovered withdrawal and expiry receipts")

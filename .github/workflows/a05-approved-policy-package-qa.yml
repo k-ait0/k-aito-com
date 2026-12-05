@@ -59,3 +59,5 @@ jobs:
           node /tmp/a05-staging/scripts/test-styleb-old-backup-replay-ci.mjs
 
 # DP04-R integrated 82-day and lifecycle boundary rehearsal.
+
+# Fix restore fixture generation; parse every module before DB operations.

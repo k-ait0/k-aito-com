@@ -23,6 +23,10 @@ anchor='for f in schema_draft_v1.sql'
 assert s.count(anchor)==1
 s=s.replace(anchor,'node scripts/test-approved-policy-gate.mjs\nnode scripts/test-synthetic-submission-intent.mjs\nnode scripts/test-synthetic-lifecycle-boundaries.mjs\n'+anchor)
 runner.write_text(s)
+# Parse every generated JS module before running any database fixture.
+for js in sorted((out/"scripts").glob("*.mjs")):
+    subprocess.run(["node","--check",str(js)],check=True)
+print("PASS syntax check of all assembled JavaScript modules")
 # Include the restore code/test and policy artifacts in the checked manifest.
 manifest={"scope":"SYNTHETIC_ONLY_NO_PRODUCTION","files":{}}
 for f in sorted(out.rglob("*")):
