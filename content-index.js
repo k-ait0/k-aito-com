@@ -13,6 +13,11 @@ const shelves = [
 ];
 
 const entries = [
+  {id:"ai-revenue-reality-01",thumbnail:{src:"/assets/notebook-photo.webp",alt:"机に置かれたノートとコーヒーの写真"},title:"AIで稼ぐ、の実態——個人がAIを使って得た収益を、数字で見る（第1回）",state:"RESEARCH",shelf:"business",date:"2026.12.06",url:"/notes/ai-revenue-reality-01/",tags:["AI","収益化","調査"],summary:"AIで稼ぐ、の実態を数字で見る。アフィリエイト、電子書籍、動画、ストック素材、半自律エージェントの収益事例を、検証区分つきで横断した調査記録。",body:[
+    ["p","どのチャネルも分布は極端で、中央値はほぼゼロ〜月数千円。上位数％だけが生活費級になる。AIは「作るコスト」を下げたが、「集客・信頼・流通」のボトルネックは下げていない。"],
+    ["p","アフィリエイト運営者の調査では月1,000円未満が52.5%。顔出しなし動画チャンネル257件の実測では中央値0ドル。一方で、会社員が週末のみで続けたストック素材は3年目に年約50万円を公開している。"],
+    ["p","「AIエージェントが自律的に稼いだ」検証可能な事例は、今回の調査では見つからなかった。数字には本文確認・二次集計・自己申告・未確認の検証区分を付けた。"]
+  ]},
   {id:"media-public-interest-sankei-building",title:"報道は誰のためにあるのか――サンケイビル売却と「知る権利」",state:"THINK",shelf:"thinking",date:"2026.10.08",url:"/notes/media-public-interest-sankei-building/",tags:["報道","知る権利","フジ・メディアHD","企業統治"],summary:"サンケイビル売却を入口に、報道の独立性と人々の知る権利について考える。"},
   {id:"kidp-002-whynot",title:"「解決策」より先に「困りごと」を集めたらどうなる？――WHYNOTを設計してみた",state:"MAKING",shelf:"business",date:"2026.10.07",url:"/notes/kidp-002-whynot/",tags:["KIDP","WHYNOT","Prototype","Problem"],summary:"日常の「これ面倒」をProblemとして集め、AIで構造化し、次に作るものへつなぐConcept Prototype。",body:[
     ["p","Idea-firstではなくProblem-first。LikeではなくSAME。ProblemとSolutionを分離し、Build Scoreを事業価値から切り離した。"],
