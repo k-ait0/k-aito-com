@@ -65,3 +65,5 @@ jobs:
 # DP04-R integrated 82-day and lifecycle boundary rehearsal.
 
 # Fix restore fixture generation; parse every module before DB operations.
+
+# Verify withdrawal before or concurrent with first synthetic acceptance.

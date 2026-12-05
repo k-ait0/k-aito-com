@@ -33,5 +33,35 @@ try{
  const signed=timed.issue(body);
  const req={token:signed.token,payload:{...body,submissionId:signed.submissionId,idempotencyKey:signed.idempotencyKey}};
  assert.equal((await timed.accept(req)).status,403);assert.equal(reads,4);assert.equal(await count(),before);
+ // Reset to a valid synthetic clock for cancellation fixtures.
+ now=new Date();
+ const cancel=issue();
+ assert.equal(await api.withdraw({token:cancel.token,deletionSecret:'0'.repeat(64)}),false);
+ assert.equal(await api.withdraw({token:cancel.token,deletionSecret:body.deletionCommitment}),false);
+ assert.equal(await api.withdraw({token:cancel.token,deletionSecret:secret}),true);
+ assert.equal(await api.withdraw({token:cancel.token,deletionSecret:secret}),true);
+ assert.equal((await api.accept(cancel)).status,409);
+ assert.equal(await count(),before);
+ const first=issue();assert.equal((await api.accept(first)).status,201);
+ assert.equal(await api.withdraw({token:first.token,deletionSecret:secret}),true);
+ assert.equal((await api.accept(first)).status,409);
+ const races=[];
+ for(let i=0;i<8;i++){
+  const r=issue();
+  const accept=()=>api.accept(r),withdraw=()=>api.withdraw({token:r.token,deletionSecret:secret});
+  const outcomes=i%2===0?await Promise.all([accept(),withdraw()]):await Promise.all([withdraw(),accept()]);
+  const [accepted,withdrawn]=i%2===0?outcomes:outcomes.slice().reverse();
+  assert.ok([201,409].includes(accepted.status));assert.equal(withdrawn,true);
+  assert.equal((await api.accept(r)).status,409);races.push(r.payload.submissionId);
+ }
+ const checked=[cancel.payload.submissionId,first.payload.submissionId,...races];
+ const tombs=await pool.query('SELECT state,payload_sha256,deletion_token_sha256,deleted_at FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=ANY($1::uuid[])',[checked]);
+ assert.equal(tombs.rowCount,10);
+ for(const row of tombs.rows){assert.equal(row.state,'DELETED');assert.equal(row.payload_sha256,null);assert.equal(row.deletion_token_sha256,null);assert.ok(row.deleted_at)}
+ for(const table of ['assessment_submissions','question_exposures','classification_snapshots','axis_snapshots','styleb_snapshots']){
+  const n=await pool.query('SELECT count(*)::int AS n FROM a05_analytics.'+table+' WHERE submission_id=ANY($1::uuid[])',[checked]);assert.equal(n.rows[0].n,0,table);
+ }
+ assert.equal(await count(),before);
+ console.log('PASS pre-acceptance withdrawal, accepted withdrawal, 8 concurrent races, 10 cleared receipts, no raw or derived rows');
  console.log('PASS signed intake: missing/modified intent rejected, one write on retry, withdrawn replay denied, exact expiry and lock-time expiry no write');
 }finally{await pool.end()}
