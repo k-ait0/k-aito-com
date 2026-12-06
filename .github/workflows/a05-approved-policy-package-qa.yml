@@ -81,3 +81,5 @@ jobs:
 # Preserve exact UTC microsecond format without nested regex escaping.
 
 # Verify committed independent checkpoint before acknowledging synthetic deletion.
+
+# Fix SQL dollar quoting in the checkpoint fault-injection fixture.

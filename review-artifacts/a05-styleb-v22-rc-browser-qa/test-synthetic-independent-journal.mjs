@@ -67,7 +67,7 @@ try{
  // checkpoint transaction fails. Its inserted journal row must also roll back.
  const completion=createSyntheticDeletionCompletion({source,sink,intake:api});
  const waiting=issue();assert.equal((await api.accept(waiting)).status,201);
- await sink.query("CREATE FUNCTION ci_journal.fail_checkpoint() RETURNS trigger LANGUAGE plpgsql AS $ BEGIN RAISE EXCEPTION 'CI checkpoint failure'; END $");
+ await sink.query("CREATE FUNCTION ci_journal.fail_checkpoint() RETURNS trigger LANGUAGE plpgsql AS $ci_fault$ BEGIN RAISE EXCEPTION 'CI checkpoint failure'; END $ci_fault$");
  await sink.query("CREATE TRIGGER fail_checkpoint BEFORE INSERT OR UPDATE ON ci_journal.checkpoint FOR EACH ROW EXECUTE FUNCTION ci_journal.fail_checkpoint()");
  try{
   assert.deepEqual(await completion.remove(waiting.payload.submissionId,secret),{state:'PENDING_REPLICATION'});
