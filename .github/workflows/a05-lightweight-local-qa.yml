@@ -17,3 +17,20 @@ jobs:
         with:
           node-version: '22'
       - run: node --experimental-sqlite review-artifacts/a05-styleb-v22-rc-browser-qa/lightweight-local/test-local.mjs
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c3bf1f57623f915b855242c43a8c9ae8b2b0a3
+          path: pinned-research
+      - uses: actions/checkout@v4
+        with:
+          ref: 220c11ff218892bd0bc2de822bd961b95808e21f
+          path: pinned-rc
+      - name: Generate portable scoring modules from pinned research
+        run: node review-artifacts/a05-styleb-v22-rc-browser-qa/lightweight-local/build-portable-scoring.mjs pinned-research pinned-rc review-artifacts/a05-styleb-v22-rc-browser-qa/lightweight-local/generated
+      - name: Compare original research and released Style B with portable modules
+        env:
+          A05_D270_SANDBOX_MODE: synthetic-ephemeral-ci
+          PGDATABASE: a05_d270_ci
+          PGHOST: 127.0.0.1
+          A05_STYLEB_EXACT_HTML: pinned-rc/projects/kidp/life-design-lab/a05-styleb-v22/index.html
+        run: node review-artifacts/a05-styleb-v22-rc-browser-qa/lightweight-local/test-portable-scoring.mjs pinned-research
