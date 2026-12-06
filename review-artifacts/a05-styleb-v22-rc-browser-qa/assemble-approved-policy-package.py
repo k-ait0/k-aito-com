@@ -13,8 +13,9 @@ def invoke(name,*args):
 invoke("assemble-styleb-staging.py","--research",a.research,"--rc",a.rc,"--out",out)
 for name in ("patch-styleb-deletion-commitment-ci.py","patch-styleb-expiry-replay-ci.py","patch-styleb-restored-expiry-ci.py","patch-approved-retention-82-ci.py","patch-synthetic-intent-intake-ci.py","patch-synthetic-intent-withdrawal-ci.py"):
     invoke(name,out)
-for name in ("policy-baseline-approved-20261204.json","approved-policy-gate.mjs","test-approved-policy-gate.mjs","approved-consent-preview.html","synthetic-submission-intent.mjs","test-synthetic-submission-intent.mjs","synthetic-lifecycle-boundaries.mjs","test-synthetic-lifecycle-boundaries.mjs","synthetic-intent-intake.mjs","test-synthetic-intent-intake.mjs"):
+for name in ("policy-baseline-approved-20261204.json","approved-policy-gate.mjs","test-approved-policy-gate.mjs","approved-consent-preview.html","synthetic-submission-intent.mjs","test-synthetic-submission-intent.mjs","synthetic-lifecycle-boundaries.mjs","test-synthetic-lifecycle-boundaries.mjs","synthetic-intent-intake.mjs","test-synthetic-intent-intake.mjs","test-synthetic-deletion-outbox.mjs"):
     shutil.copyfile(own/name,out/"scripts"/name)
+shutil.copyfile(own/"synthetic-deletion-outbox.sql",out/"sql/synthetic-deletion-outbox.sql")
 subprocess.run(["node",str(out/"scripts/test-approved-policy-gate.mjs")],check=True)
 # Preserve all original checks and add the policy check before DB schema creation.
 runner=out/"run.sh"
@@ -22,6 +23,8 @@ s=runner.read_text()
 anchor='for f in schema_draft_v1.sql'
 assert s.count(anchor)==1
 s=s.replace(anchor,'node scripts/test-approved-policy-gate.mjs\nnode scripts/test-synthetic-submission-intent.mjs\nnode scripts/test-synthetic-lifecycle-boundaries.mjs\n'+anchor)
+assert s.count("styleb-reporting-role-draft.sql; do")==1
+s=s.replace("styleb-reporting-role-draft.sql; do","styleb-reporting-role-draft.sql synthetic-deletion-outbox.sql; do")
 runner.write_text(s)
 # Parse every generated JS module before running any database fixture.
 for js in sorted((out/"scripts").glob("*.mjs")):
