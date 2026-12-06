@@ -4,3 +4,6 @@
 
 ## 初回不合格と修正 (2026-12-06)
 Run 47627495533: 43ファイル、既存回帰と独立チェックポイント完了確認までPASS。保守再開後の受付で consent_precedes_received (SQLSTATE 23514) が発生。テストでアプリ時計のみ2時間進め、DBの実時刻より同意時刻が未来になった。DB制約は正常に働いている。検査時刻を進めず、合成保守heartbeatのverified_atだけを2時間前に設定し、鮮度境界で拒否・生回答0件を検査。その後の再開、同意時刻制約、既存障害検査は維持。新CI未確認。課金・実回答収集・公開版変更なし。
+
+## 修正後合格
+Run 47627658692 success. 43 files, default closed, success allows signed intake, evidence failure stops, withdrawal remains available, stale verification rejected, concurrent job excluded. 14-day erasure regression passed. Synthetic only. Transition checkpoint: PRODUCTION_TRANSITION_CHECKPOINT_20261206.md.

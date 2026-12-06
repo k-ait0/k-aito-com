@@ -1,0 +1,40 @@
+{
+  "asOfJst": "2026-12-06",
+  "synthetic": {
+    "status": "ACCEPTED",
+    "commit": "77fbda7341ac9a598fc0fe8ec10d77243dcec012",
+    "runId": 47627658692,
+    "manifestFiles": 43,
+    "implementationItems": 11,
+    "passedItems": 11
+  },
+  "production": {
+    "status": "NO_GO",
+    "gatesPassed": [],
+    "requiredGates": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13"
+    ],
+    "hostingApproved": false,
+    "collectionApproved": false,
+    "collectionEnabled": false,
+    "providerEnforcementVerified": false,
+    "realIdentityProviderVerified": false,
+    "physicalFailureDomainVerified": false,
+    "operatorVerified": false,
+    "contactVerified": false
+  },
+  "nextMilestone": "M01-M02",
+  "scope": "Evidence ledger only; not a runtime authorization"
+}
