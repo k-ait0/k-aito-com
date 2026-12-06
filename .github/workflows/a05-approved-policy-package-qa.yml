@@ -79,3 +79,5 @@ jobs:
 # Verify withdrawal before or concurrent with first synthetic acceptance.
 
 # Preserve exact UTC microsecond format without nested regex escaping.
+
+# Verify committed independent checkpoint before acknowledging synthetic deletion.

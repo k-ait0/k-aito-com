@@ -5,7 +5,8 @@ import pg from 'pg';
 import {drawResearchHoldFilteredManifest} from './a05-d224-hold-filtered-sampler.mjs';
 import {d270Delete,replaySyntheticJournalRows,D270_MARKER,D270_QUESTIONNAIRE,D270_CONSENT} from './a05-d270-classifier-db.mjs';
 import {createSyntheticIntentIntake} from './synthetic-intent-intake.mjs';
-import {replicateSyntheticJournal,loadSyntheticJournal} from './synthetic-independent-journal.mjs';
+import {replicateSyntheticJournal,loadSyntheticJournal,confirmSyntheticDeletion} from './synthetic-independent-journal.mjs';
+import {createSyntheticDeletionCompletion} from './synthetic-deletion-completion.mjs';
 assert.equal(process.env.PGHOST,'127.0.0.1');assert.equal(process.env.PGDATABASE,'a05_d270_ci');assert.equal(process.env.A05_D270_SANDBOX_MODE,'synthetic-ephemeral-ci');assert.ok(process.env.PG_CONTAINER);
 const source=new pg.Pool({max:3}),sink=new pg.Pool({database:'a05_styleb_journal_ci',max:2}),restored=new pg.Pool({database:'a05_styleb_journal_restore_ci',max:2});
 const key=randomBytes(32),secret=randomBytes(32).toString('hex'),now=new Date();
@@ -20,7 +21,7 @@ const made=[];
 const create=name=>{docker(['createdb','-U','ci',name]);made.push(name)};
 try{
  create('a05_styleb_journal_ci');
- await sink.query('CREATE SCHEMA ci_journal; CREATE TABLE ci_journal.deletions(submission_id uuid PRIMARY KEY,idempotency_key uuid NOT NULL UNIQUE,deleted_at timestamptz NOT NULL)');
+ await sink.query('CREATE SCHEMA ci_journal; CREATE TABLE ci_journal.deletions(submission_id uuid PRIMARY KEY,idempotency_key uuid NOT NULL UNIQUE,deleted_at timestamptz NOT NULL); CREATE TABLE ci_journal.checkpoint(singleton boolean PRIMARY KEY CHECK(singleton),row_count integer NOT NULL CHECK(row_count>=0),sha256 text NOT NULL CHECK(length(sha256)=64))');
  const initial=await replicateSyntheticJournal(source,sink);
  assert.deepEqual(await replicateSyntheticJournal(source,sink),initial);
  const active=issue(),early=issue();
@@ -62,6 +63,34 @@ try{
  const restoredApi=createSyntheticIntentIntake({pool:restored,key,clock:()=>now});
  for(const r of [active,early])assert.equal((await restoredApi.accept(r)).status,409);
  console.log('PASS separate journal replication, idempotent sync, stale/tampered checkpoint rejection, restore active and missing receipts, nine tables exact, two delayed submissions rejected');
+ // A committed deletion is not reported as replicated when the independent
+ // checkpoint transaction fails. Its inserted journal row must also roll back.
+ const completion=createSyntheticDeletionCompletion({source,sink,intake:api});
+ const waiting=issue();assert.equal((await api.accept(waiting)).status,201);
+ await sink.query("CREATE FUNCTION ci_journal.fail_checkpoint() RETURNS trigger LANGUAGE plpgsql AS $ BEGIN RAISE EXCEPTION 'CI checkpoint failure'; END $");
+ await sink.query("CREATE TRIGGER fail_checkpoint BEFORE INSERT OR UPDATE ON ci_journal.checkpoint FOR EACH ROW EXECUTE FUNCTION ci_journal.fail_checkpoint()");
+ try{
+  assert.deepEqual(await completion.remove(waiting.payload.submissionId,secret),{state:'PENDING_REPLICATION'});
+  const deleted=await source.query("SELECT state FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=$1",[waiting.payload.submissionId]);assert.equal(deleted.rows[0].state,'DELETED');
+  assert.deepEqual(await loadSyntheticJournal(sink,checkpoint),rows);
+  assert.deepEqual(await confirmSyntheticDeletion(source,sink,waiting.payload.submissionId),{state:'PENDING_REPLICATION'});
+ }finally{
+  await sink.query('DROP TRIGGER fail_checkpoint ON ci_journal.checkpoint');
+  await sink.query('DROP FUNCTION ci_journal.fail_checkpoint()');
+ }
+ const ack=await confirmSyntheticDeletion(source,sink,waiting.payload.submissionId);assert.equal(ack.state,'REPLICATED');assert.equal(ack.checkpoint.count,checkpoint.count+1);
+ // Missing checkpoint must fail closed even when the journal rows are intact.
+ await sink.query('DELETE FROM ci_journal.checkpoint');
+ await assert.rejects(loadSyntheticJournal(sink,ack.checkpoint),/checkpoint mismatch/);
+ assert.deepEqual(await replicateSyntheticJournal(source,sink),ack.checkpoint);
+ const pending=issue();
+ assert.deepEqual(await completion.withdraw({token:pending.token,deletionSecret:'0'.repeat(64)}),{state:'NOT_CONFIRMED'});
+ assert.deepEqual(await confirmSyntheticDeletion(source,sink,pending.payload.submissionId),{state:'NOT_CONFIRMED'});
+ const canceled=await completion.withdraw({token:pending.token,deletionSecret:secret});assert.equal(canceled.state,'REPLICATED');assert.equal(canceled.checkpoint.count,ack.checkpoint.count+1);
+ assert.equal((await api.accept(pending)).status,409);
+ assert.deepEqual(await completion.withdraw({token:pending.token,deletionSecret:secret}),canceled);
+ console.log('PASS checkpoint commit before deletion acknowledgement, checkpoint failure rolls back sink, source deletion pending, internal reconciliation, missing checkpoint rejection, authenticated cancellation acknowledgement');
+
 }finally{
  await restored.end();await sink.end();await source.end();
  for(const name of made.reverse())docker(['dropdb','-U','ci',name]);

@@ -4,3 +4,6 @@ CIは同一PostgreSQLコンテナ内の別DBを利用するため物理的障害
 
 ## 初回不合格と修正 (2026-12-06)
 Run 47625282027: 40-file manifest, syntax, existing regression, outbox transaction and replication/checkpoint checks passed; replay stopped before the intended database guard because a generated regex matched literal backslashes instead of digits. Replace with explicit digit and dot character classes, avoiding Python/JS nested escaping. Add positive PostgreSQL UTC microsecond format check and three negative-format assertions, retaining the original restore database guard, exact nine-table comparison, replay rejection and no production intake. New run pending. No criteria relaxed or provider changes.
+
+## 修正後合格
+Run 47625424809 success. 40 files, nine tables exact, missing pre-acceptance receipt restored, two delayed submissions rejected. Synthetic only.
