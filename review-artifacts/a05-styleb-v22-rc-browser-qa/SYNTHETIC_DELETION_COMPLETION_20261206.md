@@ -5,3 +5,6 @@
 
 ## 初回不合格・修正 (2026-12-06)
 Run 47626105462: 41ファイル、既存全回帰、独立DB復元9テーブル一致までPASS。新規チェックポイント障害注入のCREATE FUNCTIONでSQLSTATE 42601、単一の$が残ったため実行不能。JavaScriptの文字列置換時の$$展開が原因。名前付きドル引用符をコールバック置換で保持し修正。障害検査・判定基準は変更しない。再検査未確認。
+
+## 修正後合格
+Run 47626539815 success. 41 files, committed independent checkpoint before acknowledgement, fault rollback, pending status, internal reconciliation, missing checkpoint denial. Synthetic only.

@@ -5,7 +5,7 @@ import pg from 'pg';
 import {drawResearchHoldFilteredManifest} from './a05-d224-hold-filtered-sampler.mjs';
 import {d270Delete,replaySyntheticJournalRows,D270_MARKER,D270_QUESTIONNAIRE,D270_CONSENT} from './a05-d270-classifier-db.mjs';
 import {createSyntheticIntentIntake} from './synthetic-intent-intake.mjs';
-import {replicateSyntheticJournal,loadSyntheticJournal,confirmSyntheticDeletion} from './synthetic-independent-journal.mjs';
+import {replicateSyntheticJournal,loadSyntheticJournal,confirmSyntheticDeletion,eraseSyntheticJournalDue} from './synthetic-independent-journal.mjs';
 import {createSyntheticDeletionCompletion} from './synthetic-deletion-completion.mjs';
 assert.equal(process.env.PGHOST,'127.0.0.1');assert.equal(process.env.PGDATABASE,'a05_d270_ci');assert.equal(process.env.A05_D270_SANDBOX_MODE,'synthetic-ephemeral-ci');assert.ok(process.env.PG_CONTAINER);
 const source=new pg.Pool({max:3}),sink=new pg.Pool({database:'a05_styleb_journal_ci',max:2}),restored=new pg.Pool({database:'a05_styleb_journal_restore_ci',max:2});
@@ -17,11 +17,11 @@ const docker=(args,input)=>{
  const r=spawnSync('docker',['exec',...(input?['-i']:[]),process.env.PG_CONTAINER,...args],{input,maxBuffer:32*1024*1024});
  assert.equal(r.status,0,'Disposable DB command failed');return r.stdout;
 };
-const made=[];
+const made=[];let restoredEnded=false;
 const create=name=>{docker(['createdb','-U','ci',name]);made.push(name)};
 try{
  create('a05_styleb_journal_ci');
- await sink.query('CREATE SCHEMA ci_journal; CREATE TABLE ci_journal.deletions(submission_id uuid PRIMARY KEY,idempotency_key uuid NOT NULL UNIQUE,deleted_at timestamptz NOT NULL); CREATE TABLE ci_journal.checkpoint(singleton boolean PRIMARY KEY CHECK(singleton),row_count integer NOT NULL CHECK(row_count>=0),sha256 text NOT NULL CHECK(length(sha256)=64))');
+ await sink.query('CREATE SCHEMA ci_journal; CREATE TABLE ci_journal.deletions(submission_id uuid PRIMARY KEY,idempotency_key uuid NOT NULL UNIQUE,deleted_at timestamptz NOT NULL); CREATE TABLE ci_journal.checkpoint(singleton boolean PRIMARY KEY CHECK(singleton),row_count integer NOT NULL CHECK(row_count>=0),sha256 text NOT NULL CHECK(length(sha256)=64),erasure_pending boolean NOT NULL DEFAULT false)');
  const initial=await replicateSyntheticJournal(source,sink);
  assert.deepEqual(await replicateSyntheticJournal(source,sink),initial);
  const active=issue(),early=issue();
@@ -90,8 +90,42 @@ try{
  assert.equal((await api.accept(pending)).status,409);
  assert.deepEqual(await completion.withdraw({token:pending.token,deletionSecret:secret}),canceled);
  console.log('PASS checkpoint commit before deletion acknowledgement, checkpoint failure rolls back sink, source deletion pending, internal reconciliation, missing checkpoint rejection, authenticated cancellation acknowledgement');
+ // Offline maintenance rehearsal. Evidence below is synthetic, not a real
+ // assertion about provider copies. Drop the isolated restore candidate.
+ await restored.end();restoredEnded=true;
+ docker(['dropdb','-U','ci','a05_styleb_journal_restore_ci']);
+ made.splice(made.indexOf('a05_styleb_journal_restore_ci'),1);
+ const evidence={offlineMaintenance:true,backupsDestroyed:true,restoreCandidatesDestroyedOrReconciled:true,oldIntentsExpired:true,journalReplicasAccountedFor:true,completeInventory:true};
+ const beforeErase=canceled.checkpoint;
+ assert.deepEqual(await eraseSyntheticJournalDue(source,sink,new Date(),{...evidence,backupsDestroyed:false}),{state:'STOP_INTAKE_AND_REMEDIATE'});
+ const t=new Date(),day=86400000;
+ assert.equal((await eraseSyntheticJournalDue(source,sink,t,evidence)).state,'NO_DUE_RECORDS');
+ assert.deepEqual(await replicateSyntheticJournal(source,sink),beforeErase);
+ const future=new Date(t.getTime()+14*day+1000);
+ const erased=await eraseSyntheticJournalDue(source,sink,future,evidence);
+ assert.equal(erased.state,'ERASED');assert.equal(erased.erased,beforeErase.count);assert.equal(erased.checkpoint.count,0);
+ assert.deepEqual(await loadSyntheticJournal(sink,erased.checkpoint),[]);
+ assert.equal((await source.query("SELECT count(*)::int AS n FROM a05_analytics.d267_synthetic_receipts WHERE state='DELETED'")).rows[0].n,0);
+ assert.equal((await source.query('SELECT count(*)::int AS n FROM a05_analytics.ci_deletion_outbox')).rows[0].n,0);
+ await assert.rejects(loadSyntheticJournal(sink,beforeErase),/checkpoint mismatch/);
+ const expiredApi=createSyntheticIntentIntake({pool:source,key,clock:()=>future});
+ for(const r of [active,early,pending])assert.equal((await expiredApi.accept(r)).status,403);
+ assert.equal((await eraseSyntheticJournalDue(source,sink,future,evidence)).state,'NO_DUE_RECORDS');
+ // Inject failure after source erasure, before sink commit. Marker must survive.
+ const failed=issue();
+ assert.equal((await completion.withdraw({token:failed.token,deletionSecret:secret})).state,'REPLICATED');
+ const failureCheckpoint=await replicateSyntheticJournal(source,sink);
+ await sink.query("CREATE FUNCTION ci_journal.fail_erasure() RETURNS trigger LANGUAGE plpgsql AS $ci_erase$ BEGIN RAISE EXCEPTION 'CI erasure failure'; END $ci_erase$");
+ await sink.query('CREATE TRIGGER fail_erasure BEFORE DELETE ON ci_journal.deletions FOR EACH ROW EXECUTE FUNCTION ci_journal.fail_erasure()');
+ assert.deepEqual(await eraseSyntheticJournalDue(source,sink,future,evidence),{state:'ERASURE_PENDING_STOP'});
+ assert.equal((await source.query('SELECT count(*)::int AS n FROM a05_analytics.ci_deletion_outbox')).rows[0].n,0);
+ assert.equal((await sink.query('SELECT erasure_pending FROM ci_journal.checkpoint')).rows[0].erasure_pending,true);
+ await assert.rejects(replicateSyntheticJournal(source,sink),/Erasure maintenance pending/);
+ await assert.rejects(loadSyntheticJournal(sink,failureCheckpoint),/Erasure maintenance pending/);
+ console.log('PASS synthetic 14-day erasure, missing evidence no write, young rows retained, expired intent rejection after erasure, partial erasure blocks replication and restoration');
+
 
 }finally{
- await restored.end();await sink.end();await source.end();
+ if(!restoredEnded)await restored.end();await sink.end();await source.end();
  for(const name of made.reverse())docker(['dropdb','-U','ci',name]);
 }

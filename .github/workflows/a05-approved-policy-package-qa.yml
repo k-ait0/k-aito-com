@@ -83,3 +83,5 @@ jobs:
 # Verify committed independent checkpoint before acknowledging synthetic deletion.
 
 # Fix SQL dollar quoting in the checkpoint fault-injection fixture.
+
+# Rehearse bounded synthetic journal erasure and persistent maintenance stop on split failure.
