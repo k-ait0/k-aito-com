@@ -123,8 +123,11 @@ try{
  const r2=newRequest();assert.equal((await gated.accept(r2)).status,403);
  assert.equal(await gated.withdraw({token:r1.token,deletionSecret:secret}),true);
  assert.equal((await runSyntheticMaintenance({source,sink,clock:()=>gateNow,evidence})).state,'READY');
- gateNow=new Date(gateNow.getTime()+MAX_VERIFICATION_AGE_MS);
+ // Keep the acceptance and PostgreSQL clocks consistent. Simulate a stale
+ // verification by aging the synthetic heartbeat, not the consent timestamp.
+ await source.query('UPDATE a05_analytics.ci_maintenance_state SET verified_at=$1 WHERE singleton=true',[new Date(gateNow.getTime()-MAX_VERIFICATION_AGE_MS)]);
  const r3=newRequest();assert.equal((await gated.accept(r3)).status,403);
+ assert.equal((await source.query('SELECT count(*)::int AS n FROM a05_analytics.assessment_submissions WHERE submission_id=$1',[r3.payload.submissionId])).rows[0].n,0);
  const hold=await source.connect();
  try{
   await hold.query('SELECT pg_advisory_lock(267,2)');

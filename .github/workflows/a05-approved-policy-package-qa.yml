@@ -87,3 +87,5 @@ jobs:
 # Rehearse bounded synthetic journal erasure and persistent maintenance stop on split failure.
 
 # Rehearse maintenance orchestration and default-closed signed intake lease.
+
+# Test stale maintenance heartbeat without future-dating synthetic consent.
