@@ -7,6 +7,7 @@ import {d270Delete,replaySyntheticJournalRows,D270_MARKER,D270_QUESTIONNAIRE,D27
 import {createSyntheticIntentIntake} from './synthetic-intent-intake.mjs';
 import {replicateSyntheticJournal,loadSyntheticJournal,confirmSyntheticDeletion,eraseSyntheticJournalDue} from './synthetic-independent-journal.mjs';
 import {createSyntheticDeletionCompletion} from './synthetic-deletion-completion.mjs';
+import {runSyntheticMaintenance,syntheticMaintenanceAllows,MAX_VERIFICATION_AGE_MS} from './synthetic-maintenance.mjs';
 assert.equal(process.env.PGHOST,'127.0.0.1');assert.equal(process.env.PGDATABASE,'a05_d270_ci');assert.equal(process.env.A05_D270_SANDBOX_MODE,'synthetic-ephemeral-ci');assert.ok(process.env.PG_CONTAINER);
 const source=new pg.Pool({max:3}),sink=new pg.Pool({database:'a05_styleb_journal_ci',max:2}),restored=new pg.Pool({database:'a05_styleb_journal_restore_ci',max:2});
 const key=randomBytes(32),secret=randomBytes(32).toString('hex'),now=new Date();
@@ -111,6 +112,30 @@ try{
  const expiredApi=createSyntheticIntentIntake({pool:source,key,clock:()=>future});
  for(const r of [active,early,pending])assert.equal((await expiredApi.accept(r)).status,403);
  assert.equal((await eraseSyntheticJournalDue(source,sink,future,evidence)).state,'NO_DUE_RECORDS');
+ // Maintenance candidate uses the same lock-time gate as signed acceptance.
+ let gateNow=new Date(now), gated=createSyntheticIntentIntake({pool:source,key,clock:()=>gateNow,maintenanceGuard:syntheticMaintenanceAllows});
+ const newRequest=()=>{const x={...body,consent:{...body.consent,consentAt:new Date(gateNow.getTime()-1000).toISOString()}};const i=gated.issue(x);return {token:i.token,payload:{...x,submissionId:i.submissionId,idempotencyKey:i.idempotencyKey}}};
+ const r0=newRequest();assert.equal((await gated.accept(r0)).status,403);
+ const ready=await runSyntheticMaintenance({source,sink,clock:()=>gateNow,evidence});assert.equal(ready.state,'READY');
+ const r1=newRequest();assert.equal((await gated.accept(r1)).status,201);
+ // Failed evidence keeps gate closed; withdrawals are never blocked by this gate.
+ assert.equal((await runSyntheticMaintenance({source,sink,clock:()=>gateNow,evidence:{...evidence,completeInventory:false}})).state,'STOPPED');
+ const r2=newRequest();assert.equal((await gated.accept(r2)).status,403);
+ assert.equal(await gated.withdraw({token:r1.token,deletionSecret:secret}),true);
+ assert.equal((await runSyntheticMaintenance({source,sink,clock:()=>gateNow,evidence})).state,'READY');
+ gateNow=new Date(gateNow.getTime()+MAX_VERIFICATION_AGE_MS);
+ const r3=newRequest();assert.equal((await gated.accept(r3)).status,403);
+ const hold=await source.connect();
+ try{
+  await hold.query('SELECT pg_advisory_lock(267,2)');
+  assert.deepEqual(await runSyntheticMaintenance({source,sink,clock:()=>gateNow,evidence}),{state:'BUSY'});
+ }finally{await hold.query('SELECT pg_advisory_unlock(267,2)');hold.release()}
+ assert.equal((await runSyntheticMaintenance({source,sink,clock:()=>gateNow,evidence})).state,'READY');
+ const r4=newRequest();assert.equal((await gated.accept(r4)).status,201);
+ assert.equal(await gated.withdraw({token:r4.token,deletionSecret:secret}),true);
+ // Clear the maintenance fixtures before the existing split-erasure fault test.
+ assert.equal((await runSyntheticMaintenance({source,sink,clock:()=>new Date(future.getTime()+3*day),evidence})).state,'READY');
+ console.log('PASS maintenance default closed, successful job enables signed intake, missing evidence stops intake, withdrawal remains available, stale verification rejected, concurrent job excluded');
  // Inject failure after source erasure, before sink commit. Marker must survive.
  const failed=issue();
  assert.equal((await completion.withdraw({token:failed.token,deletionSecret:secret})).state,'REPLICATED');

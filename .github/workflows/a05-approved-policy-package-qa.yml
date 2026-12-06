@@ -85,3 +85,5 @@ jobs:
 # Fix SQL dollar quoting in the checkpoint fault-injection fixture.
 
 # Rehearse bounded synthetic journal erasure and persistent maintenance stop on split failure.
+
+# Rehearse maintenance orchestration and default-closed signed intake lease.

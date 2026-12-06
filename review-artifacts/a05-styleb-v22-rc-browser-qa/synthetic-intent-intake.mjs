@@ -11,7 +11,7 @@ function binding(payload){
  return {commitment:body.deletionCommitment,payloadDigest:createHash('sha256').update(JSON.stringify(canonical(body))).digest('hex'),questionnaireVersion:'FIXTURE_D270_BANK',consentVersion:'FIXTURE_D270_CONSENT'};
 }
 const deny=()=>({status:403,body:{error:'Invalid or expired synthetic intent'}});
-export function createSyntheticIntentIntake({pool,key,clock=()=>new Date()}){
+export function createSyntheticIntentIntake({pool,key,clock=()=>new Date(),maintenanceGuard=null}){
  if(process.env.A05_D270_SANDBOX_MODE!=='synthetic-ephemeral-ci'||process.env.PGHOST!=='127.0.0.1'||process.env.PGDATABASE!=='a05_d270_ci')throw Error('Disposable loopback CI only');
  if(!Buffer.isBuffer(key)||key.length!==32)throw Error('Ephemeral key required');
  const secret=Buffer.from(key);
@@ -46,7 +46,10 @@ export function createSyntheticIntentIntake({pool,key,clock=()=>new Date()}){
    }catch{return deny()}
    // Bind a private copy to avoid mutation across asynchronous lock acquisition.
    const copy=structuredClone(payload);
-   return d270Accept(pool,copy,clock(),()=>verifySyntheticIntent(secret,token,expected,clock().getTime()));
+   return d270Accept(pool,copy,clock(),async db=>{
+    if(maintenanceGuard!==null&&await maintenanceGuard(db,clock())!==true)return false;
+    return verifySyntheticIntent(secret,token,expected,clock().getTime());
+   });
   }
  });
 }
