@@ -45,6 +45,13 @@ try{
  docker(['pg_restore','-U','ci','-d','a05_styleb_journal_restore_ci','--exit-on-error'],backup);
  const present=await restored.query('SELECT submission_id FROM a05_analytics.assessment_submissions WHERE submission_id=$1',[active.payload.submissionId]);assert.equal(present.rowCount,1);
  const absent=await restored.query('SELECT submission_id FROM a05_analytics.d267_synthetic_receipts WHERE submission_id=$1',[victim]);assert.equal(absent.rowCount,0);
+ // Valid PostgreSQL UTC microsecond strings must reach the database guard.
+ assert.ok(rows.length>0);
+ for(const row of rows)assert.match(row.deleted_at,/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}$/);
+ for(const bad of ['invalid','2026-12-06 00:00:00.123','2026-12-06T00:00:00.123456Z']){
+  const malformed=rows.map((r,i)=>i===0?{...r,deleted_at:bad}:r);
+  await assert.rejects(replaySyntheticJournalRows(restored,malformed),/Invalid journal rows/);
+ }
  await assert.rejects(replaySyntheticJournalRows(source,rows),/Separate journal restore database/);
  assert.equal((await replaySyntheticJournalRows(restored,rows)).affected,2);
  assert.equal((await replaySyntheticJournalRows(restored,rows)).affected,0);

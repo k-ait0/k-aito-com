@@ -77,3 +77,5 @@ jobs:
 # Fix restore fixture generation; parse every module before DB operations.
 
 # Verify withdrawal before or concurrent with first synthetic acceptance.
+
+# Preserve exact UTC microsecond format without nested regex escaping.

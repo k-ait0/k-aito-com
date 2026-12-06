@@ -8,7 +8,7 @@ assert "export async function replaySyntheticJournalRows(" not in s
 p.write_text(s+'''
 export async function replaySyntheticJournalRows(pool,rows){
  ciOnly();
- if(!Array.isArray(rows)||rows.some(r=>!r||!uuid.test(r.submission_id)||!uuid.test(r.idempotency_key)||r.submission_id===r.idempotency_key||typeof r.deleted_at!=="string"||!/^\\\\d{4}-\\\\d{2}-\\\\d{2} \\\\d{2}:\\\\d{2}:\\\\d{2}\\\\.\\\\d{6}$/.test(r.deleted_at))||new Set(rows.map(r=>r.submission_id)).size!==rows.length||new Set(rows.map(r=>r.idempotency_key)).size!==rows.length)throw Error("Invalid journal rows");
+ if(!Array.isArray(rows)||rows.some(r=>!r||!uuid.test(r.submission_id)||!uuid.test(r.idempotency_key)||r.submission_id===r.idempotency_key||typeof r.deleted_at!=="string"||!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{6}$/.test(r.deleted_at))||new Set(rows.map(r=>r.submission_id)).size!==rows.length||new Set(rows.map(r=>r.idempotency_key)).size!==rows.length)throw Error("Invalid journal rows");
  return transaction(pool,async db=>{
   if((await db.query("SELECT current_database() AS name")).rows[0].name!=="a05_styleb_journal_restore_ci")throw Error("Separate journal restore database required");
   let affected=0;
