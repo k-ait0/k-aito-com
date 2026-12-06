@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {createLocalCandidate} from './candidate.mjs';
+// D1-shaped SQLite adapter, NOT the Cloudflare runtime.
+const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+sql.prepare('INSERT INTO control VALUES(1,?,0,NULL)').run('FIXTURE_A');
+const execute=(s,args,read)=>{const st=sql.prepare(s);if(read)return {results:st.all(...args),meta:{changes:0}};return {results:[],meta:{changes:Number(st.run(...args).changes)}}};
+const db={prepare(s){return {bind(...args){return {s,args,first:async()=>sql.prepare(s).get(...args),run:async()=>execute(s,args,false)}}}},async batch(stmts){sql.exec('BEGIN IMMEDIATE');try{const r=stmts.map(x=>execute(x.s,x.args,/^SELECT/i.test(x.s)));sql.exec('COMMIT');return r}catch(e){sql.exec('ROLLBACK');throw e}}};
+let t=1800000000000;
+const key=crypto.getRandomValues(new Uint8Array(32)),secret='b'.repeat(64);
+const commitment=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret))),x=>x.toString(16).padStart(2,'0')).join('');
+const body={fixture:'SYNTHETIC_ONLY',version:'FIXTURE_30_V1',ageConfirmed:true,consented:true,answers:Array(30).fill(5),commitment};
+const api=await createLocalCandidate({db,key,generationId:'FIXTURE_A',now:()=>t,mode:'LOCAL_SYNTHETIC_ONLY'});
+assert.equal((await api.issue(body)).status,503);
+assert.equal((await api.maintain()).ready,true);
+for(const change of [{consented:false},{ageConfirmed:false},{answers:[1]},{name:'fake'},{fixture:'REAL'}])await assert.rejects(api.issue({...body,...change}));
+const issue=async()=>{const r=await api.issue(body);assert.equal(r.status,200);return r.body};
+const x=await issue();
+assert.equal((await api.accept({...body,answers:Array(30).fill(6)},x.token)).status,403);
+assert.equal((await api.accept(body,x.token+'x')).status,403);
+assert.equal((await api.accept(body,x.token)).status,201);assert.equal((await api.accept(body,x.token)).status,200);
+assert.equal(await api.count(),1);
+assert.equal((await api.remove(x.id,commitment)).status,403);
+assert.equal((await api.remove(x.id,secret)).status,200);assert.equal(await api.count(),0);
+assert.equal((await api.accept(body,x.token)).status,409);
+const y=await issue();assert.equal((await api.cancel(y.token,secret)).status,200);assert.equal((await api.accept(body,y.token)).status,409);
+const z=await issue();assert.equal((await api.accept(body,z.token)).status,201);assert.equal((await api.cancel(z.token,secret)).status,200);
+for(let i=0;i<8;i++){const r=await issue();const a=()=>api.accept(body,r.token),c=()=>api.cancel(r.token,secret);await Promise.all(i%2?[a(),c()]:[c(),a()]);assert.equal((await api.accept(body,r.token)).status,409)}
+assert.equal(await api.count(),0);
+assert.equal(sql.prepare("SELECT count(*) n FROM receipts WHERE state='DELETED' AND (answers IS NOT NULL OR commitment IS NOT NULL OR digest IS NOT NULL)").get().n,0);
+const expiry=await issue();t=expiry.expires;assert.equal((await api.accept(body,expiry.token)).status,403);
+await api.maintain();const stale=await issue();sql.prepare('UPDATE control SET verified_ms=?').run(t-7200000);assert.equal((await api.accept(body,stale.token)).status,503);
+await api.maintain();
+const r=await issue();assert.equal((await api.accept(body,r.token)).status,201);
+const used=sql.prepare('SELECT n FROM daily_counts WHERE day=?').get(Math.floor(t/86400000)).n;
+for(let i=used;i<100;i++){const a=await issue();assert.equal((await api.accept(body,a.token)).status,201)}
+const overflow=await issue();assert.equal((await api.accept(body,overflow.token)).status,503);
+assert.equal(sql.prepare('SELECT n FROM daily_counts WHERE day=?').get(Math.floor(t/86400000)).n,100);
+t+=81*86400000;const done=await api.maintain();assert.ok(done.expired>0);assert.equal(await api.count(),0);
+assert.equal((await api.accept(body,r.token)).status,403);
+t+=6*86400000;assert.ok((await api.maintain()).erased>0);assert.equal(sql.prepare('SELECT count(*) n FROM receipts').get().n,0);
+const old=await issue();sql.prepare("UPDATE control SET generation='FIXTURE_B',ready=0").run();
+assert.equal((await api.accept(body,old.token)).status,503);
+assert.equal((await api.maintain()).ready,false);
+const next=await createLocalCandidate({db,key,generationId:'FIXTURE_B',now:()=>t,mode:'LOCAL_SYNTHETIC_ONLY'});
+await next.maintain();assert.equal((await next.accept(body,old.token)).status,403);
+console.log('PASS SQLite fixture: strict consent, signed intent, retry, withdrawal, 8 interleavings, 100/day cap, stale gate, 81/6-day targets, generation rejection');

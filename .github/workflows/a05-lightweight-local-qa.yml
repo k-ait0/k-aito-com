@@ -1,0 +1,19 @@
+name: A05 lightweight local SQLite fixture
+on:
+  push:
+    branches: ['review/a05-styleb-v22-rc-browser-qa-20261201']
+    paths:
+      - 'review-artifacts/a05-styleb-v22-rc-browser-qa/lightweight-local/**'
+      - '.github/workflows/a05-lightweight-local-qa.yml'
+permissions:
+  contents: read
+jobs:
+  local-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-sqlite review-artifacts/a05-styleb-v22-rc-browser-qa/lightweight-local/test-local.mjs
